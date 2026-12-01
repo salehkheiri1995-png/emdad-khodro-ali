@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+body {
+  background: #f4f7fa;
+  color: #0b1b2b;
+  line-height: 1.7;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "kern" 1, "calt" 1, "liga" 1;
+  font-variant-ligatures: contextual;
+}
+
+::selection {
+  background: #f59e0b;
+  color: #0b1b2b;
+}
+
+:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 3px;
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold transition-all duration-200;
+  }
+
+  .btn-primary {
+    @apply btn bg-amber text-ink shadow-lg shadow-amber/20 ring-1 ring-inset ring-white/25 hover:-translate-y-0.5 hover:bg-amber/90;
+  }
+
+  .btn-dark {
+    @apply btn bg-white/10 text-white ring-1 ring-inset ring-white/25 hover:bg-white/20;
+  }
+
+  .btn-outline {
+    @apply btn border border-ink/15 bg-white text-ink hover:border-amber hover:text-ink;
+  }
+
+  .section {
+    @apply py-16 sm:py-24;
+  }
+
+  .eyebrow {
+    @apply mb-3 inline-flex items-center gap-2 text-xs font-extrabold tracking-wide;
+    color: #b45309;
+  }
+
+  .eyebrow-light {
+    color: #fcd34d;
+  }
+
+  .card {
+    @apply rounded-2xl border border-ink/5 bg-white shadow-card;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-ink/10 bg-white px-4 py-3 text-sm text-ink placeholder:text-ink/65 focus:border-amber focus:outline-none focus:ring-2 focus:ring-amber/20;
+  }
+
+  .label {
+    @apply mb-2 block text-sm font-semibold text-ink/70;
+  }
+}
+
+.grid-pattern {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 54px 54px;
+}
+
+.call-pulse::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: #f59e0b;
+  animation: pulseRing 2s ease-out infinite;
+  z-index: -1;
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(0.9); opacity: 0.55; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
