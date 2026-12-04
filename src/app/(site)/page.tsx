@@ -17,7 +17,8 @@ import LeadForm from "@/components/LeadForm";
 import ServiceCard from "@/components/ServiceCard";
 import { getAreas, getFaqs, getPosts, getServices, getSettings } from "@/lib/data";
 import { faqSchema } from "@/lib/schema";
-import { displayPhone, formatDate, telHref, whatsappHref } from "@/lib/utils";
+import { displayPhone, formatDate, telHref, toPersianDigits, whatsappHref } from "@/lib/utils";
+import { safeImageSrc } from "@/lib/images";
 import PersianPhone from "@/components/PersianPhone";
 
 export const dynamic = "force-dynamic";
@@ -86,16 +87,16 @@ export default async function HomePage() {
             <div className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-bl from-amber/20 via-transparent to-teal/15 blur-2xl" aria-hidden="true" />
             <div className="relative rounded-3xl border border-white/15 bg-white/10 p-5 shadow-float backdrop-blur-xl sm:p-7">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-white/60">وضعیت اعزام امدادگر</span>
+                <span className="text-xs font-bold text-white/60">پوشش خدمات امداد</span>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-teal/15 px-3 py-1 text-[11px] font-bold text-teal">
                   <span className="h-1.5 w-1.5 rounded-full bg-teal" />
-                  آماده اعزام
+                  شبانه‌روزی
                 </span>
               </div>
 
               <div className="relative my-6 aspect-[16/7] w-full overflow-hidden rounded-2xl border border-white/10">
                 <Image
-                  src={settings.heroImage || "/images/hero.webp"}
+                  src={safeImageSrc(settings.heroImage, "/images/hero.webp")}
                   alt={`${settings.businessName} — ${settings.tagline}`}
                   fill
                   priority
@@ -106,11 +107,11 @@ export default async function HomePage() {
 
               <div className="rounded-2xl bg-ink/40 p-4">
                 <div className="flex items-center justify-between text-xs font-semibold text-white/60">
-                  <span>میانگین زمان رسیدن در هشت رود</span>
-                  <span className="text-amber">سریع</span>
+                  <span>محدوده خدمت</span>
+                  <span className="text-amber">۲۴/۷</span>
                 </div>
-                <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-white/10">
-                  <div className="h-full w-4/5 rounded-full bg-gradient-to-l from-amber to-amber/60" />
+                <div className="mt-3 rounded-xl bg-white/5 px-3 py-2 text-[11px] font-semibold leading-5 text-white/70">
+                  هشترود، قره‌آغاج، نظرکهریزی، تیکمه‌داش، بستان‌آباد و آزادراه پیامبر اعظم
                 </div>
                 <p className="mt-3 text-[11px] leading-5 text-white/60">
                   زمان دقیق بر اساس موقعیت و نوع خدمت هنگام تماس اعلام میشود.
@@ -139,9 +140,9 @@ export default async function HomePage() {
         <div className="container-x grid gap-4 py-7 sm:grid-cols-2 lg:grid-cols-4">
           {[
             { value: "۲۴/۷", label: "پاسخگویی شبانه‌روزی" },
-            { value: "۶", label: "خدمت تخصصی امداد" },
-            { value: "۴", label: "شماره تماس فعال" },
-            { value: "۶", label: "مناطق تحت پوشش" },
+            { value: toPersianDigits(String(services.length)), label: "خدمت تخصصی امداد" },
+            { value: toPersianDigits(String(settings.phones.length)), label: "شماره تماس فعال" },
+            { value: toPersianDigits(String(areas.length)), label: "مناطق تحت پوشش" },
           ].map((stat) => (
             <div key={stat.label} className="flex items-center gap-4 px-2">
               <span className="text-3xl font-black text-navy">{stat.value}</span>

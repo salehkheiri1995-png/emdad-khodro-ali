@@ -41,7 +41,7 @@ export default async function AreaPage({ params }: Params) {
       <JsonLd
         data={breadcrumbSchema([
           { name: "خانه", path: "/" },
-          { name: "مناطق تحت پوشش", path: "/about" },
+          { name: "مناطق تحت پوشش", path: "/areas" },
           { name: area.name, path: `/areas/${area.slug}` },
         ])}
       />
@@ -51,7 +51,7 @@ export default async function AreaPage({ params }: Params) {
           <nav className="mb-6 flex flex-wrap items-center gap-2 text-xs text-white/60" aria-label="مسیر صفحه">
             <Link href="/" className="hover:text-amber">خانه</Link>
             <span>/</span>
-            <Link href="/about" className="hover:text-amber">مناطق تحت پوشش</Link>
+            <Link href="/areas" className="hover:text-amber">مناطق تحت پوشش</Link>
             <span>/</span>
             <span className="text-white/80">{area.name}</span>
           </nav>
@@ -94,6 +94,36 @@ export default async function AreaPage({ params }: Params) {
                   </li>
                 ))}
               </ul>
+              <h2 className="mt-10 text-2xl font-black text-ink">مسیرها و نشانه‌های {area.name}</h2>
+              <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                {area.routes?.length ? (
+                  <div className="rounded-xl bg-white p-5 shadow-card">
+                    <h3 className="text-sm font-black text-ink">مسیرهای تحت پوشش</h3>
+                    <ul className="mt-3 space-y-2 text-sm leading-6 text-ink/70">
+                      {area.routes.map((route) => (
+                        <li key={route} className="flex items-start gap-2">
+                          <CheckCircle2 size={16} className="mt-1 shrink-0 text-teal" />
+                          {route}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+                {area.landmarks?.length ? (
+                  <div className="rounded-xl bg-white p-5 shadow-card">
+                    <h3 className="text-sm font-black text-ink">نشانه‌های محلی</h3>
+                    <ul className="mt-3 space-y-2 text-sm leading-6 text-ink/70">
+                      {area.landmarks.map((landmark) => (
+                        <li key={landmark} className="flex items-start gap-2">
+                          <MapPin size={16} className="mt-1 shrink-0 text-amber" />
+                          {landmark}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+              </div>
+
               <h2 className="mt-10 text-2xl font-black text-ink">سایر مناطق تحت پوشش</h2>
               <div className="mt-5 flex flex-wrap gap-2">
                 {others.map((item) => (

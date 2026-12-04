@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle2, PhoneCall, Sparkles } from "lucide-react";
+import BuyPackageButton from "@/components/BuyPackageButton";
 import JsonLd from "@/components/JsonLd";
 import { getPackages, getSettings } from "@/lib/data";
 import { breadcrumbSchema } from "@/lib/schema";
@@ -62,23 +63,40 @@ export default async function PackagesPage() {
                     </li>
                   ))}
                 </ul>
-                <a href={telHref(settings.phonePrimary)} className="btn-primary mt-7 w-full">
-                  <PhoneCall size={17} />
-                  تماس برای خرید
-                </a>
-                <a
-                  href={whatsappHref(settings.whatsapp, `درخواست خرید ${item.name}`)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-outline mt-2 w-full"
-                >
-                  مشاوره در واتساپ
-                </a>
+                {item.amount && item.amount > 0 ? (
+                  <div className="mt-7">
+                    <BuyPackageButton packageId={item.id} label="خرید آنلاین پکیج" />
+                    <a
+                      href={whatsappHref(settings.whatsapp, `درخواست خرید ${item.name}`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-outline mt-2 w-full"
+                    >
+                      مشاوره در واتساپ
+                    </a>
+                  </div>
+                ) : (
+                  <>
+                    <a href={telHref(settings.phonePrimary)} className="btn-primary mt-7 w-full">
+                      <PhoneCall size={17} />
+                      تماس برای خرید
+                    </a>
+                    <a
+                      href={whatsappHref(settings.whatsapp, `درخواست خرید ${item.name}`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-outline mt-2 w-full"
+                    >
+                      مشاوره در واتساپ
+                    </a>
+                  </>
+                )}
               </div>
             ))}
           </div>
           <p className="mt-8 text-center text-xs leading-6 text-ink/65">
-            پرداخت آنلاین پس از فعالسازی درگاه بانکی در دسترس قرار میگیرد. برای ثبت درخواست، با شماره <PersianPhone value={settings.phonePrimary} /> تماس بگیرید.
+            پرداخت آنلاین فقط برای پکیج‌های دارای مبلغ فعال است. برای ثبت درخواست یا مشاوره، با شماره{" "}
+            <PersianPhone value={settings.phonePrimary} /> تماس بگیرید.
           </p>
         </div>
       </section>
