@@ -1,6 +1,5 @@
-import { promises as fs } from "node:fs";
-import path from "node:path";
 import seed from "../../data/db.json";
+import { getSqlite } from "./db";
 import type {
   Area,
   CollectionName,
@@ -13,50 +12,89 @@ import type {
   Settings,
 } from "./types";
 
-const DB_PATH = path.join(process.cwd(), "data", "db.json");
-let queue: Promise<unknown> = Promise.resolve();
+type Row = {
+  collection: CollectionName;
+  id: string;
+  data: string;
+  published: number;
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
+};
 
-function withLock<T>(task: () => Promise<T>): Promise<T> {
-  const result = queue.then(task, task);
-  queue = result.then(
-    () => undefined,
-    () => undefined,
-  );
-  return result;
-}
-
-async function readFile(): Promise<Database> {
-  try {
-    const raw = await fs.readFile(DB_PATH, "utf8");
-    return JSON.parse(raw) as Database;
-  } catch {
-    const fallback = structuredClone(seed) as Database;
-    await persist(fallback);
-    return fallback;
-  }
-}
-
-async function persist(db: Database): Promise<void> {
-  await fs.mkdir(path.dirname(DB_PATH), { recursive: true });
-  const temp = `${DB_PATH}.${process.pid}.tmp`;
-  await fs.writeFile(temp, JSON.stringify(db, null, 2), "utf8");
-  await fs.rename(temp, DB_PATH);
-}
-
-export function getDb(): Promise<Database> {
-  return withLock(() => readFile());
+function parseRow<T>(row: Row): T {
+  return JSON.parse(row.data) as T;
 }
 
 function isPublishable(item: { published?: boolean }): boolean {
   return item.published !== false;
 }
 
+function rowsFor(collection: CollectionName): Row[] {
+  return getSqlite()
+    .prepare("SELECT * FROM items WHERE collection = ? ORDER BY sort_order ASC, rowid ASC")
+    .all(collection) as Row[];
+}
+
+function readSettings(): { settings: Settings; updatedAt: string } {
+  const row = getSqlite()
+    .prepare("SELECT data, updated_at FROM settings WHERE id = 1")
+    .get() as { data: string; updated_at: string } | undefined;
+
+  if (!row) {
+    const fallback = structuredClone(seed.settings) as Settings;
+    const now = new Date().toISOString();
+    getSqlite()
+      .prepare("INSERT INTO settings (id, data, updated_at) VALUES (1, ?, ?)")
+      .run(JSON.stringify(fallback), now);
+    return { settings: fallback, updatedAt: now };
+  }
+
+  return {
+    settings: { ...(seed.settings as Settings), ...(JSON.parse(row.data) as Settings) },
+    updatedAt: row.updated_at,
+  };
+}
+
+export function getSettingsSync(): Settings {
+  return readSettings().settings;
+}
+
 export async function getSettings(): Promise<Settings> {
-  return (await getDb()).settings;
+  return getSettingsSync();
+}
+
+function getAllItems(): Database {
+  const { settings } = readSettings();
+  const all = getSqlite().prepare("SELECT * FROM items").all() as Row[];
+  const grouped = new Map<CollectionName, Row[]>();
+  for (const row of all) {
+    const list = grouped.get(row.collection) ?? [];
+    list.push(row);
+    grouped.set(row.collection, list);
+  }
+
+  const read = <T>(name: CollectionName): T[] =>
+    (grouped.get(name) ?? []).map((row) => parseRow<T>(row));
+
+  return {
+    settings,
+    services: read<Service>("services"),
+    posts: read<Post>("posts"),
+    faqs: read<Faq>("faqs"),
+    areas: read<Area>("areas"),
+    packages: read<Package>("packages"),
+    leads: read<Lead>("leads"),
+    payments: read<Database["payments"][number]>("payments"),
+  };
+}
+
+export async function getDb(): Promise<Database> {
+  return getAllItems();
 }
 
 export async function getServices(includeUnpublished = false): Promise<Service[]> {
-  const items = (await getDb()).services;
+  const items = rowsFor("services").map((row) => parseRow<Service>(row));
   return (includeUnpublished ? items : items.filter(isPublishable)).sort(
     (a, b) => a.order - b.order,
   );
@@ -67,7 +105,7 @@ export async function getServiceBySlug(slug: string): Promise<Service | undefine
 }
 
 export async function getPosts(includeUnpublished = false): Promise<Post[]> {
-  const items = (await getDb()).posts;
+  const items = rowsFor("posts").map((row) => parseRow<Post>(row));
   return (includeUnpublished ? items : items.filter(isPublishable)).sort((a, b) =>
     b.date.localeCompare(a.date),
   );
@@ -78,12 +116,15 @@ export async function getPostBySlug(slug: string): Promise<Post | undefined> {
 }
 
 export async function getFaqs(): Promise<Faq[]> {
-  return (await getDb()).faqs.filter(isPublishable).sort((a, b) => a.order - b.order);
+  return rowsFor("faqs")
+    .map((row) => parseRow<Faq>(row))
+    .filter(isPublishable)
+    .sort((a, b) => a.order - b.order);
 }
 
 export async function getAreas(includeUnpublished = false): Promise<Area[]> {
-  const items = (await getDb()).areas;
-  return (includeUnpublished ? items : items.filter(isPublishable));
+  const items = rowsFor("areas").map((row) => parseRow<Area>(row));
+  return includeUnpublished ? items : items.filter(isPublishable);
 }
 
 export async function getAreaBySlug(slug: string): Promise<Area | undefined> {
@@ -91,19 +132,23 @@ export async function getAreaBySlug(slug: string): Promise<Area | undefined> {
 }
 
 export async function getPackages(): Promise<Package[]> {
-  return (await getDb()).packages.filter(isPublishable);
+  return rowsFor("packages").map((row) => parseRow<Package>(row)).filter(isPublishable);
 }
 
 export async function getLeads(): Promise<Lead[]> {
-  return (await getDb()).leads.sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  return rowsFor("leads")
+    .map((row) => parseRow<Lead>(row))
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
 export async function getCollection<T>(
   name: CollectionName,
   includeUnpublished = false,
 ): Promise<T[]> {
-  const items = (await getDb())[name] as unknown as Array<T & { published?: boolean }>;
-  const visible = includeUnpublished ? items : items.filter(isPublishable);
+  const items = rowsFor(name).map((row) => parseRow<T>(row));
+  const visible = includeUnpublished
+    ? items
+    : (items as Array<T & { published?: boolean }>).filter(isPublishable);
   return visible as T[];
 }
 
@@ -111,12 +156,26 @@ export async function insertItem<T extends { id: string }>(
   name: CollectionName,
   item: T,
 ): Promise<T> {
-  return withLock(async () => {
-    const db = await readFile();
-    (db[name] as unknown as T[]).unshift(item);
-    await persist(db);
-    return item;
-  });
+  const now = new Date().toISOString();
+  const record = { ...item, updatedAt: now } as T & { updatedAt: string };
+  const data = record as unknown as Record<string, unknown>;
+
+  getSqlite()
+    .prepare(
+      `INSERT INTO items (collection, id, data, published, sort_order, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    )
+    .run(
+      name,
+      item.id,
+      JSON.stringify(record),
+      data.published === false ? 0 : 1,
+      Number(data.order ?? 0),
+      String(data.createdAt ?? data.date ?? now),
+      now,
+    );
+
+  return record;
 }
 
 export async function patchItem(
@@ -124,34 +183,52 @@ export async function patchItem(
   id: string,
   patch: Record<string, unknown>,
 ): Promise<Record<string, unknown> | undefined> {
-  return withLock(async () => {
-    const db = await readFile();
-    const list = db[name] as unknown as Array<Record<string, unknown>>;
-    const index = list.findIndex((item) => item.id === id);
-    if (index < 0) return undefined;
-    list[index] = { ...list[index], ...patch, id };
-    await persist(db);
-    return list[index];
-  });
+  const db = getSqlite();
+  const row = db
+    .prepare("SELECT * FROM items WHERE collection = ? AND id = ?")
+    .get(name, id) as Row | undefined;
+  if (!row) return undefined;
+
+  const current = parseRow<Record<string, unknown>>(row);
+  const next = { ...current, ...patch, id, updatedAt: new Date().toISOString() };
+
+  db.prepare(
+    `UPDATE items
+     SET data = ?, published = ?, sort_order = ?, created_at = ?, updated_at = ?
+     WHERE collection = ? AND id = ?`,
+  ).run(
+    JSON.stringify(next),
+    next.published === false ? 0 : 1,
+    Number(next.order ?? 0),
+    String(next.createdAt ?? next.date ?? row.created_at),
+    String(next.updatedAt),
+    name,
+    id,
+  );
+
+  return next;
 }
 
 export async function removeItem(name: CollectionName, id: string): Promise<boolean> {
-  return withLock(async () => {
-    const db = await readFile();
-    const list = db[name] as unknown as Array<{ id: string }>;
-    const next = list.filter((item) => item.id !== id);
-    if (next.length === list.length) return false;
-    (db as unknown as Record<string, unknown>)[name] = next;
-    await persist(db);
-    return true;
-  });
+  const result = getSqlite()
+    .prepare("DELETE FROM items WHERE collection = ? AND id = ?")
+    .run(name, id);
+  return result.changes > 0;
 }
 
 export async function updateSettings(patch: Partial<Settings>): Promise<Settings> {
-  return withLock(async () => {
-    const db = await readFile();
-    db.settings = { ...db.settings, ...patch };
-    await persist(db);
-    return db.settings;
-  });
+  const current = getSettingsSync();
+  const next: Settings = { ...current, ...patch };
+  const now = new Date().toISOString();
+
+  getSqlite()
+    .prepare(
+      `INSERT INTO settings (id, data, updated_at) VALUES (1, ?, ?)
+       ON CONFLICT(id) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at`,
+    )
+    .run(JSON.stringify(next), now);
+
+  return next;
 }
+
+export { seed };

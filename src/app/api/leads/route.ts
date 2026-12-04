@@ -1,8 +1,11 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { randomUUID } from "node:crypto";
 import { isAdmin } from "@/lib/auth";
 import { getLeads, insertItem } from "@/lib/data";
+import { notifyLead } from "@/lib/notify";
 import { clientKey, rateLimit } from "@/lib/rate-limit";
+import { isSameOrigin, sameOriginError } from "@/lib/http";
+import { leadSchema } from "@/lib/validation";
 import type { Lead } from "@/lib/types";
 
 export async function GET() {
@@ -13,6 +16,8 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  if (!isSameOrigin(request)) return sameOriginError();
+
   const limit = rateLimit(clientKey(request, "lead"), 6, 10 * 60 * 1000);
   if (!limit.ok) {
     return NextResponse.json(
@@ -31,33 +36,29 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true }, { status: 201 });
   }
 
-  const name = String(body.name ?? "").trim();
-  const phone = String(body.phone ?? "")
-    .trim()
-    .replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)));
-  const service = String(body.service ?? "").trim();
-  const message = String(body.message ?? "").trim();
-
-  if (name.length < 2) {
-    return NextResponse.json({ error: "نام را کامل وارد کنید." }, { status: 400 });
-  }
-  if (!/^[0-9+\s-]{10,14}$/.test(phone)) {
-    return NextResponse.json({ error: "شماره تماس معتبر وارد کنید." }, { status: 400 });
-  }
-  if (message.length < 5) {
-    return NextResponse.json({ error: "توضیح کوتاه خرابی را وارد کنید." }, { status: 400 });
+  const parsed = leadSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: parsed.error.issues[0]?.message || "اطلاعات وارد شده معتبر نیست." },
+      { status: 400 },
+    );
   }
 
+  const input = parsed.data;
   const lead: Lead = {
     id: randomUUID(),
-    name: name.slice(0, 80),
-    phone: phone.slice(0, 20),
-    service: service.slice(0, 100),
-    message: message.slice(0, 1000),
+    name: input.name.slice(0, 80),
+    phone: input.phone.slice(0, 20),
+    service: input.service.slice(0, 100),
+    message: input.message.slice(0, 1000),
     status: "new",
     createdAt: new Date().toISOString(),
+    source: input.source.slice(0, 120),
+    page: input.page.slice(0, 300),
   };
 
   await insertItem("leads", lead);
+  after(() => notifyLead(lead));
+
   return NextResponse.json({ ok: true, id: lead.id }, { status: 201 });
 }

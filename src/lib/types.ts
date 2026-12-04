@@ -25,6 +25,7 @@ export interface Service {
   published: boolean;
   seoTitle: string;
   seoDescription: string;
+  updatedAt?: string;
 }
 
 export interface Post {
@@ -36,6 +37,7 @@ export interface Post {
   category: string;
   date: string;
   published: boolean;
+  updatedAt?: string;
 }
 
 export interface Faq {
@@ -44,6 +46,7 @@ export interface Faq {
   answer: string;
   order: number;
   published: boolean;
+  updatedAt?: string;
 }
 
 export interface Area {
@@ -51,17 +54,22 @@ export interface Area {
   name: string;
   slug: string;
   description: string;
+  routes?: string[];
+  landmarks?: string[];
   published: boolean;
+  updatedAt?: string;
 }
 
 export interface Package {
   id: string;
   name: string;
   price: string;
+  amount?: number;
   duration: string;
   features: string[];
   popular: boolean;
   published: boolean;
+  updatedAt?: string;
 }
 
 export type LeadStatus = "new" | "contacted" | "done";
@@ -74,6 +82,9 @@ export interface Lead {
   message: string;
   status: LeadStatus;
   createdAt: string;
+  source?: string;
+  page?: string;
+  updatedAt?: string;
 }
 
 export interface Settings {
@@ -85,6 +96,13 @@ export interface Settings {
   phones: string[];
   whatsapp: string;
   address: string;
+  streetAddress: string;
+  city: string;
+  region: string;
+  postalCode: string;
+  country: string;
+  latitude: string;
+  longitude: string;
   hours: string;
   mapUrl: string;
   email: string;
@@ -94,6 +112,15 @@ export interface Settings {
   heroText: string;
   seoTitle: string;
   seoDescription: string;
+  priceRange: string;
+  foundingYear: string;
+  sameAs: string[];
+  instagram: string;
+  telegram: string;
+  reviewUrl: string;
+  googleSiteVerification: string;
+  gaMeasurementId: string;
+  gtmId: string;
 }
 
 export type PaymentStatus = "pending" | "paid" | "failed" | "cancelled";

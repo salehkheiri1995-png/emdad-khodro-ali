@@ -1,51 +1,45 @@
 import { NextResponse } from "next/server";
 import { isAdmin } from "@/lib/auth";
 import { getSettings, updateSettings } from "@/lib/data";
+import { isSameOrigin, sameOriginError } from "@/lib/http";
+import { settingsSchema } from "@/lib/validation";
 import type { Settings } from "@/lib/types";
 
-const allowedKeys: Array<keyof Settings> = [
-  "businessName",
-  "tagline",
-  "description",
-  "manager",
-  "phonePrimary",
-  "phones",
-  "whatsapp",
-  "address",
-  "hours",
-  "mapUrl",
-  "email",
-  "logo",
-  "heroImage",
-  "heroTitle",
-  "heroText",
-  "seoTitle",
-  "seoDescription",
-];
+const arrayKeys = new Set<keyof Settings>(["phones", "sameAs"]);
 
 export async function GET() {
   return NextResponse.json(await getSettings());
 }
 
 export async function PUT(request: Request) {
+  if (!isSameOrigin(request)) return sameOriginError();
   if (!(await isAdmin())) {
     return NextResponse.json({ error: "دسترسی غیرمجاز" }, { status: 401 });
   }
+
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
   if (!body) {
     return NextResponse.json({ error: "درخواست نامعتبر است." }, { status: 400 });
   }
 
-  const patch: Partial<Settings> = {};
-  for (const key of allowedKeys) {
-    if (!(key in body)) continue;
-    if (key === "phones") {
-      const value = Array.isArray(body[key]) ? body[key] : String(body[key] ?? "").split(/[,،]/);
-      patch.phones = value.map((item) => String(item).trim()).filter(Boolean).slice(0, 6);
+  const input: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(body)) {
+    if (!(key in settingsSchema.shape)) continue;
+    if (arrayKeys.has(key as keyof Settings)) {
+      const list = Array.isArray(value) ? value : String(value ?? "").split(/[,،]/);
+      input[key] = list.map((item) => String(item).trim()).filter(Boolean).slice(0, 8);
     } else {
-      (patch[key] as unknown) = String(body[key] ?? "").trim().slice(0, 2000);
+      input[key] = value;
     }
   }
 
-  return NextResponse.json(await updateSettings(patch));
+  const parsed = settingsSchema.safeParse(input);
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: parsed.error.issues[0]?.message || "اطلاعات وارد شده معتبر نیست." },
+      { status: 400 },
+    );
+  }
+
+  return NextResponse.json(await updateSettings(parsed.data as Partial<Settings>));
 }

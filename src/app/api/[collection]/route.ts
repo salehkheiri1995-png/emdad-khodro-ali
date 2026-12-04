@@ -1,81 +1,32 @@
 import { NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
 import { isAdmin } from "@/lib/auth";
-import { getDb, insertItem } from "@/lib/data";
+import { getCollection, getDb, insertItem } from "@/lib/data";
+import { isSameOrigin, sameOriginError } from "@/lib/http";
+import { schemas } from "@/lib/validation";
 import type { CollectionName } from "@/lib/types";
 
-const allowed = new Set<CollectionName>(["services", "posts", "faqs", "areas", "packages", "leads"]);
+const allowed = new Set<CollectionName>([
+  "services",
+  "posts",
+  "faqs",
+  "areas",
+  "packages",
+  "leads",
+]);
 
 type Params = { params: Promise<{ collection: string }> };
 
-function normalize(collection: CollectionName, body: Record<string, unknown>) {
-  const text = (key: string, fallback = "") => String(body[key] ?? fallback).trim();
-  const list = (key: string) => {
-    const value = body[key];
-    if (Array.isArray(value)) return value.map((item) => String(item).trim()).filter(Boolean);
-    return String(value ?? "").split(",").map((item) => item.trim()).filter(Boolean);
-  };
+const slugCollections = new Set<CollectionName>(["services", "posts", "areas"]);
 
-  switch (collection) {
-    case "services":
-      return {
-        title: text("title"),
-        slug: text("slug"),
-        summary: text("summary"),
-        details: text("details"),
-        bullets: list("bullets"),
-        icon: text("icon", "truck"),
-        image: text("image"),
-        order: Number(body.order ?? 99),
-        published: body.published !== false,
-        seoTitle: text("seoTitle"),
-        seoDescription: text("seoDescription"),
-      };
-    case "posts":
-      return {
-        title: text("title"),
-        slug: text("slug"),
-        excerpt: text("excerpt"),
-        content: text("content"),
-        category: text("category", "امداد خودرو"),
-        date: text("date", new Date().toISOString().slice(0, 10)),
-        published: body.published !== false,
-      };
-    case "faqs":
-      return {
-        question: text("question"),
-        answer: text("answer"),
-        order: Number(body.order ?? 99),
-        published: body.published !== false,
-      };
-    case "areas":
-      return {
-        name: text("name"),
-        slug: text("slug"),
-        description: text("description"),
-        published: body.published !== false,
-      };
-    case "packages":
-      return {
-        name: text("name"),
-        price: text("price", "تماس بگیرید"),
-        duration: text("duration"),
-        features: list("features"),
-        popular: body.popular === true,
-        published: body.published !== false,
-      };
-    case "leads":
-      return {
-        name: text("name"),
-        phone: text("phone"),
-        service: text("service"),
-        message: text("message"),
-        status: text("status", "new"),
-        createdAt: new Date().toISOString(),
-      };
-    default:
-      return {};
-  }
+async function slugConflict(
+  collection: CollectionName,
+  slug: string,
+  currentId?: string,
+): Promise<boolean> {
+  if (!slugCollections.has(collection)) return false;
+  const items = await getCollection<{ id: string; slug: string }>(collection, true);
+  return items.some((item) => item.slug === slug && item.id !== currentId);
 }
 
 export async function GET(request: Request, { params }: Params) {
@@ -102,6 +53,8 @@ export async function GET(request: Request, { params }: Params) {
 }
 
 export async function POST(request: Request, { params }: Params) {
+  if (!isSameOrigin(request)) return sameOriginError();
+
   const { collection: raw } = await params;
   if (!allowed.has(raw as CollectionName)) {
     return NextResponse.json({ error: "not found" }, { status: 404 });
@@ -109,11 +62,41 @@ export async function POST(request: Request, { params }: Params) {
   if (!(await isAdmin())) {
     return NextResponse.json({ error: "دسترسی غیرمجاز" }, { status: 401 });
   }
+
   const collection = raw as CollectionName;
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
   if (!body) return NextResponse.json({ error: "درخواست نامعتبر است." }, { status: 400 });
 
-  const entity = { id: randomUUID(), ...normalize(collection, body) };
-  await insertItem(collection, entity);
+  const parsed = schemas[collection].safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: parsed.error.issues[0]?.message || "اطلاعات وارد شده معتبر نیست." },
+      { status: 400 },
+    );
+  }
+
+  const value = parsed.data as Record<string, unknown>;
+  const slug = typeof value.slug === "string" ? value.slug : "";
+  if (slug && (await slugConflict(collection, slug))) {
+    return NextResponse.json(
+      { error: "این شناسه URL قبلاً استفاده شده است." },
+      { status: 409 },
+    );
+  }
+
+  const base = {
+    id: randomUUID(),
+    ...value,
+    updatedAt: new Date().toISOString(),
+  };
+
+  if (collection === "leads") {
+    Object.assign(base, {
+      status: "new",
+      createdAt: new Date().toISOString(),
+    });
+  }
+
+  const entity = await insertItem(collection, base as { id: string });
   return NextResponse.json(entity, { status: 201 });
 }

@@ -1,32 +1,49 @@
+import { getSqlite } from "./db";
+
 type Bucket = { count: number; reset: number };
 
-const buckets = new Map<string, Bucket>();
-const MAX_BUCKETS = 5000;
-
+/**
+ * Persistent, SQLite-backed rate limiter.
+ * Works across process restarts and multiple Next.js workers on the same host.
+ */
 export function rateLimit(
   key: string,
   limit: number,
   windowMs: number,
 ): { ok: boolean; retryAfter: number } {
+  const db = getSqlite();
   const now = Date.now();
-  const bucket = buckets.get(key);
 
-  if (!bucket || bucket.reset <= now) {
-    if (buckets.size >= MAX_BUCKETS) {
-      for (const [name, value] of buckets) {
-        if (value.reset <= now) buckets.delete(name);
-      }
+  const result = db.transaction(() => {
+    const bucket = db
+      .prepare("SELECT count, reset_at FROM rate_limits WHERE key = ?")
+      .get(key) as { count: number; reset_at: number } | undefined;
+
+    if (!bucket || bucket.reset_at <= now) {
+      db.prepare(
+        `INSERT INTO rate_limits (key, count, reset_at) VALUES (?, 1, ?)
+         ON CONFLICT(key) DO UPDATE SET count = 1, reset_at = excluded.reset_at`,
+      ).run(key, now + windowMs);
+      return { ok: true, retryAfter: 0 };
     }
-    buckets.set(key, { count: 1, reset: now + windowMs });
+
+    if (bucket.count >= limit) {
+      return {
+        ok: false,
+        retryAfter: Math.max(1, Math.ceil((bucket.reset_at - now) / 1000)),
+      };
+    }
+
+    db.prepare("UPDATE rate_limits SET count = count + 1 WHERE key = ?").run(key);
     return { ok: true, retryAfter: 0 };
+  })();
+
+  // Opportunistic cleanup; keeps the table small without a cron job.
+  if (Math.random() < 0.01) {
+    db.prepare("DELETE FROM rate_limits WHERE reset_at < ?").run(now - 24 * 60 * 60 * 1000);
   }
 
-  if (bucket.count >= limit) {
-    return { ok: false, retryAfter: Math.max(1, Math.ceil((bucket.reset - now) / 1000)) };
-  }
-
-  bucket.count += 1;
-  return { ok: true, retryAfter: 0 };
+  return result;
 }
 
 export function clientKey(request: Request, scope: string): string {
@@ -38,3 +55,5 @@ export function clientKey(request: Request, scope: string): string {
     "local";
   return `${scope}:${ip}`;
 }
+
+export type { Bucket };
