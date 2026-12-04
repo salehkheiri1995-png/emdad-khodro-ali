@@ -50,20 +50,19 @@ export default async function HomePage() {
           sizes="100vw"
           className="object-cover object-center"
         />
-        {/* پرده سفید شفاف: عکس دیده می‌شود ولی پس‌زمینه روشن و تمیز می‌ماند */}
-        <div className="absolute inset-0 bg-white/90 md:hidden" aria-hidden="true" />
+        {/* بدون پرده تیره؛ فقط یک محو سفید ملایم در لبه‌ها تا عکس واضح بماند */}
         <div
-          className="absolute inset-0 hidden bg-gradient-to-l from-white via-white/90 to-white/45 md:block"
+          className="absolute inset-y-0 right-0 hidden w-2/3 bg-gradient-to-l from-white/70 via-white/30 to-transparent md:block"
           aria-hidden="true"
         />
         <div
-          className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white to-transparent"
+          className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white to-transparent"
           aria-hidden="true"
         />
 
-        <div className="container-x relative py-20 sm:py-28 lg:py-32">
-          <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-amber/40 bg-white/85 px-4 py-2 text-xs font-bold text-ink shadow-sm backdrop-blur">
+        <div className="container-x relative py-14 sm:py-20 lg:py-24">
+          <div className="max-w-2xl rounded-3xl border border-white/70 bg-white/80 p-6 shadow-[0_30px_80px_-40px_rgba(11,27,43,0.45)] backdrop-blur-md sm:p-8">
+            <span className="inline-flex items-center gap-2 rounded-full border border-amber/40 bg-white/90 px-4 py-2 text-xs font-bold text-ink shadow-sm">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-amber" />
