@@ -6,9 +6,9 @@ import JoinForm from "@/components/JoinForm";
 import { breadcrumbSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "همکاری امدادگر و خودروبر | امداد خودرو علی",
+  title: "همکاری امدادگر و خودروبر | امداد خودرو هشترود",
   description:
-    "اگر خودروبر، یدک‌کش، مکانیک سیار یا امدادگر باتری و پنچرگیری هستید، برای همکاری با امداد خودرو علی در هشترود ثبت‌نام کنید.",
+    "اگر خودروبر، یدک‌کش، مکانیک سیار یا امدادگر باتری و پنچرگیری هستید، برای همکاری با امداد خودرو هشترود ثبت‌نام کنید.",
   alternates: { canonical: "/join" },
 };
 

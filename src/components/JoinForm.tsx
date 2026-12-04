@@ -132,7 +132,7 @@ export default function JoinForm() {
       <label className="flex items-start gap-2 text-[11px] leading-5 text-ink/65">
         <input type="checkbox" required className="mt-0.5 h-4 w-4 accent-amber" />
         <span>
-          اطلاعات من برای بررسی همکاری در اختیار امداد خودرو علی قرار گیرد و{" "}
+          اطلاعات من برای بررسی همکاری در اختیار امداد خودرو هشترود قرار گیرد و{" "}
           <a href="/privacy" className="font-bold text-navy underline underline-offset-4">حریم خصوصی</a>{" "}
           را می‌پذیرم.
         </span>

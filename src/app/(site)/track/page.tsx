@@ -10,7 +10,7 @@ import { displayPhone } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "پیگیری درخواست امداد خودرو",
   description:
-    "با کد رهگیری و شماره موبایل، وضعیت درخواست امداد خودرو علی را پیگیری کنید.",
+    "با کد رهگیری و شماره موبایل، وضعیت درخواست امداد خودرو هشترود را پیگیری کنید.",
   alternates: { canonical: "/track" },
   robots: { index: false, follow: true },
 };

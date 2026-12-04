@@ -1,6 +1,7 @@
 export const NAV_ITEMS = [
   { key: "home", href: "/", label: "صفحه نخست" },
   { key: "services", href: "/services", label: "خدمات ما" },
+  { key: "mobile-mechanic", href: "/services/mobile-mechanic", label: "مکانیک سیار" },
   { key: "areas", href: "/areas", label: "مناطق" },
   { key: "packages", href: "/packages", label: "پکیج‌ها" },
   { key: "blog", href: "/blog", label: "وبلاگ" },

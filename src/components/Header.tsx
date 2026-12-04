@@ -40,10 +40,10 @@ export default function Header({ settings }: { settings: Settings }) {
 
   return (
     <header className="sticky top-0 z-50">
-      <div className="hidden bg-ink text-white/75 md:block">
+      <div className="hidden border-b border-ink/5 bg-white text-ink/60 md:block">
         <div className="container-x flex h-9 items-center justify-between text-xs font-semibold">
           <span className="inline-flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-teal" />
+            <span className="h-1.5 w-1.5 rounded-full bg-amber" />
             {settings.hours} — پاسخگویی در تمام روزهای سال
           </span>
           <div className="flex items-center gap-5">
@@ -56,7 +56,7 @@ export default function Header({ settings }: { settings: Settings }) {
                 {link.label}
               </Link>
             ))}
-            <a href={telHref(settings.phonePrimary)} className="transition-colors hover:text-amber">
+            <a href={telHref(settings.phonePrimary)} className="font-bold text-ink transition-colors hover:text-amber">
               تماس فوری: <PersianPhone value={settings.phonePrimary} />
             </a>
           </div>

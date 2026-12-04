@@ -24,7 +24,7 @@ export function localBusinessSchema(settings: Settings, areas: Area[] = []) {
     "@type": "AutoRepair",
     "@id": `${siteUrl()}/#organization`,
     name: settings.businessName,
-    alternateName: "امداد خودرو علی",
+    alternateName: "امداد خودرو شبانه‌روزی هشترود",
     description: settings.description,
     url: siteUrl(),
     telephone: settings.phonePrimary,

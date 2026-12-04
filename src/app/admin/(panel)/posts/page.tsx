@@ -12,7 +12,7 @@ const fields: Field[] = [
     help: "فقط حروف انگلیسی کوچک، عدد و خط تیره. این آدرس در گوگل ثبت می‌شود و بعداً تغییرش ندهید.",
   },
   { key: "category", label: "دسته‌بندی", placeholder: "ایمنی و نگهداری خودرو" },
-  { key: "author", label: "نویسنده", placeholder: "امداد خودرو علی" },
+  { key: "author", label: "نویسنده", placeholder: "امداد خودرو هشترود" },
   {
     key: "date",
     label: "تاریخ انتشار (YYYY-MM-DD)",

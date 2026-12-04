@@ -13,7 +13,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: "خدمات امداد خودرو، خودروبر و مکانیک سیار",
   description:
-    "خدمات امداد خودرو علی در هشترود: خودروبر کفی، یدک‌کش شبانه‌روزی، مکانیک سیار، باتری به باتری، پنچرگیری و حمل خودرو بین‌شهری.",
+    "خدمات امداد خودرو در هشترود: خودروبر کفی، یدک‌کش شبانه‌روزی، مکانیک سیار، باتری به باتری، پنچرگیری و حمل خودرو بین‌شهری.",
   alternates: { canonical: "/services" },
 };
 
@@ -32,7 +32,7 @@ export default async function ServicesPage() {
             <span className="text-white/80">خدمات ما</span>
           </nav>
           <span className="inline-flex rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold text-amber">
-            امداد خودرو علی
+            امداد خودرو هشترود
           </span>
           <h1 className="mt-5 text-4xl font-black tracking-tight sm:text-5xl">خدمات ما</h1>
           <p className="mt-5 max-w-2xl leading-8 text-white/65">

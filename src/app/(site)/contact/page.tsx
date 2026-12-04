@@ -12,7 +12,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: "تماس با ما | شمارههای امداد شبانه‌روزی",
   description:
-    "شمارههای تماس امداد خودرو علی در هشترود، ثبت درخواست امداد و آدرس. پاسخگویی شبانه‌روزی برای خودروبر، یدک‌کش و مکانیک سیار.",
+    "شماره تماس امداد خودرو هشترود، ثبت درخواست امداد و آدرس. پاسخگویی شبانه‌روزی برای خودروبر، یدک‌کش و مکانیک سیار.",
   alternates: { canonical: "/contact" },
 };
 
@@ -34,7 +34,7 @@ export default async function ContactPage() {
             <span>/</span>
             <span className="text-white/80">تماس با ما</span>
           </nav>
-          <h1 className="text-4xl font-black tracking-tight sm:text-5xl">تماس با امداد خودرو علی</h1>
+          <h1 className="text-4xl font-black tracking-tight sm:text-5xl">تماس با امداد خودرو هشترود</h1>
           <p className="mt-5 max-w-2xl leading-8 text-white/65">
             برای دریافت امداد فوری تماس بگیرید یا مشخصات خود را ثبت کنید تا با شما تماس بگیریم. پاسخگویی شبانه‌روزی است.
           </p>
@@ -47,7 +47,7 @@ export default async function ContactPage() {
             <div className="card p-6">
               <h2 className="flex items-center gap-2 text-lg font-black text-ink">
                 <PhoneCall size={20} className="text-amber" />
-                شمارههای تماس امداد
+                شماره تماس امداد
               </h2>
               <div className="mt-4 space-y-2">
                 {settings.phones.map((phone, index) => (
@@ -116,7 +116,7 @@ export default async function ContactPage() {
           <div className="mt-10 overflow-hidden rounded-2xl border border-ink/10 shadow-card">
             <iframe
               src={mapEmbed}
-              title="موقعیت امداد خودرو علی روی نقشه"
+              title="موقعیت امداد خودرو هشترود روی نقشه"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen

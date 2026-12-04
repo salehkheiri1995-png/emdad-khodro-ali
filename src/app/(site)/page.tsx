@@ -8,11 +8,12 @@ import {
   Clock3,
   Handshake,
   MapPin,
+  MessageCircle,
   PhoneCall,
   Search,
   ShieldCheck,
-  Sparkles,
   Truck,
+  Wrench,
 } from "lucide-react";
 import FaqAccordion from "@/components/FaqAccordion";
 import JsonLd from "@/components/JsonLd";
@@ -39,52 +40,56 @@ export default async function HomePage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-ink text-white">
-        <div className="grid-pattern absolute inset-0 opacity-55" aria-hidden="true" />
-        <div className="absolute -left-28 top-8 h-72 w-72 rounded-full bg-amber/15 blur-3xl" aria-hidden="true" />
-        <div className="absolute -right-24 bottom-4 h-56 w-56 rounded-full bg-teal/10 blur-3xl" aria-hidden="true" />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-ink/30" aria-hidden="true" />
+      {/* ── هیرو با عکس تمام‌عرض ───────────────────────────────── */}
+      <section className="relative isolate overflow-hidden bg-ink text-white">
+        <Image
+          src={safeImageSrc(settings.heroImage, "/images/hero.webp")}
+          alt={`${settings.businessName} — ${settings.tagline}`}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-gradient-to-l from-ink/95 via-ink/75 to-ink/35" aria-hidden="true" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-ink/25" aria-hidden="true" />
 
-        <div className="container-x relative grid gap-14 py-16 sm:py-24 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-28">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-xs font-bold ring-1 ring-inset ring-white/15">
+        <div className="container-x relative py-20 sm:py-28 lg:py-32">
+          <div className="max-w-3xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold backdrop-blur">
               <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-teal" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-amber" />
               </span>
-              پاسخگویی ۲۴ ساعته؛ حتی روزهای تعطیل
+              {settings.businessName} — پاسخگویی ۲۴ ساعته
             </span>
 
-            <h1 className="mt-7 text-4xl font-black leading-[1.2] tracking-tight sm:text-5xl lg:text-[3.6rem]">
-              {settings.heroTitle}
+            <h1 className="mt-6 text-[2.15rem] font-black leading-[1.35] tracking-tight sm:text-5xl sm:leading-[1.3] lg:text-[3.4rem]">
+              ما با همکاران خبره و متخصص خودرو،
+              <span className="relative mt-1 block w-fit text-amber">
+                همراه شما هستیم
+                <span
+                  className="absolute inset-x-0 -bottom-1 h-2 -skew-x-6 rounded-full bg-amber/45 sm:h-2.5"
+                  aria-hidden="true"
+                />
+              </span>
             </h1>
-            <p className="mt-6 max-w-xl text-base leading-8 text-white/70 sm:text-lg">
+
+            <p className="mt-6 max-w-2xl text-base leading-8 text-white/75 sm:text-lg">
               {settings.heroText}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href={telHref(settings.phonePrimary)} className="btn-primary text-base">
+              <a href={telHref(settings.phonePrimary)} className="btn-royal text-base">
                 <PhoneCall size={19} />
-                تماس فوری <PersianPhone value={settings.phonePrimary} />
+                تماس فوری با <PersianPhone value={settings.phonePrimary} />
               </a>
-              <a
-                href={whatsappHref(settings.whatsapp)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-dark text-base"
-              >
-                <Sparkles size={19} />
-                ارسال پیام در واتساپ
+              <a href="#services" className="btn-glass text-base">
+                <Wrench size={18} />
+                مشاهده خدمات
               </a>
-              {isNavVisible(settings.hiddenNav, "track") && (
-                <Link href="/track" className="btn-dark text-base">
-                  <Search size={19} />
-                  پیگیری درخواست
-                </Link>
-              )}
             </div>
 
-            <ul className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-sm font-semibold text-white/70">
+            <ul className="mt-9 flex flex-wrap gap-x-7 gap-y-3 text-sm font-semibold text-white/80">
               {["اعزام سریع به محل", "حمل ایمن و اصولی", "پوشش شهری و بین‌شهری"].map((item) => (
                 <li key={item} className="inline-flex items-center gap-2">
                   <CheckCircle2 size={17} className="text-amber" />
@@ -93,137 +98,112 @@ export default async function HomePage() {
               ))}
             </ul>
           </div>
+        </div>
+      </section>
 
-          <div className="relative">
-            <div className="absolute -inset-4 rounded-[2.5rem] bg-gradient-to-bl from-amber/20 via-transparent to-teal/15 blur-2xl" aria-hidden="true" />
-            <div className="relative rounded-3xl border border-white/15 bg-white/10 p-5 shadow-float backdrop-blur-xl sm:p-7">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-white/60">پوشش خدمات امداد</span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-teal/15 px-3 py-1 text-[11px] font-bold text-teal">
-                  <span className="h-1.5 w-1.5 rounded-full bg-teal" />
-                  شبانه‌روزی
-                </span>
-              </div>
-
-              <div className="relative my-6 aspect-[16/7] w-full overflow-hidden rounded-2xl border border-white/10">
-                <Image
-                  src={safeImageSrc(settings.heroImage, "/images/hero.webp")}
-                  alt={`${settings.businessName} — ${settings.tagline}`}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 45vw"
-                  className="object-cover"
-                />
-              </div>
-
-              <div className="rounded-2xl bg-ink/40 p-4">
-                <div className="flex items-center justify-between text-xs font-semibold text-white/60">
-                  <span>محدوده خدمت</span>
-                  <span className="text-amber">۲۴/۷</span>
-                </div>
-                <div className="mt-3 rounded-xl bg-white/5 px-3 py-2 text-[11px] font-semibold leading-5 text-white/70">
-                  هشترود، قره‌آغاج، نظرکهریزی، تیکمه‌داش، بستان‌آباد و آزادراه پیامبر اعظم
-                </div>
-                <p className="mt-3 text-[11px] leading-5 text-white/60">
-                  زمان دقیق بر اساس موقعیت و نوع خدمت هنگام تماس اعلام میشود.
-                </p>
-              </div>
-
-              <div className="mt-5 grid grid-cols-3 gap-2 text-center">
-                {[
-                  { icon: Truck, label: "خودروبر" },
-                  { icon: ShieldCheck, label: "ایمنی" },
-                  { icon: Clock3, label: "شبانه‌روزی" },
-                ].map((item) => (
-                  <div key={item.label} className="rounded-xl bg-white/5 p-3">
-                    <item.icon size={20} className="mx-auto mb-2 text-amber" />
-                    <span className="text-[11px] font-bold text-white/70">{item.label}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <p className="mt-4 text-center text-xs text-white/60">مدیریت: {settings.manager}</p>
+      {/* ── کارت شماره تماس ─────────────────────────────────────── */}
+      <section className="bg-white pb-2 pt-10 sm:pt-14">
+        <div className="container-x">
+          <div className="gold-frame mx-auto max-w-3xl px-6 py-9 text-center sm:px-10 sm:py-10">
+            <h2 className="text-2xl font-black text-amber sm:text-3xl">
+              شماره امداد خودرو {settings.city}
+            </h2>
+            <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-ink/65 sm:text-base">
+              برای دریافت خدمات فوری امداد خودرو در {settings.city}، قره چمن، مراغه و مسیرهای اطراف، همین حالا تماس بگیرید.
+            </p>
+            <a
+              href={telHref(settings.phonePrimary)}
+              className="mt-6 inline-flex w-full max-w-md flex-col items-center gap-1 rounded-2xl bg-gradient-to-b from-[#fbbf24] to-amber px-6 py-4 text-ink shadow-xl shadow-amber/30 ring-1 ring-inset ring-white/40 transition-transform hover:-translate-y-0.5"
+            >
+              <span className="flex items-center gap-3 text-2xl font-black sm:text-3xl" dir="ltr">
+                <PhoneCall size={28} />
+                {displayPhone(settings.phonePrimary)}
+              </span>
+              <span className="text-xs font-bold text-ink/70">تماس فوری (۲۴ ساعته)</span>
+            </a>
           </div>
         </div>
       </section>
 
+      {/* ── نوار آمار ───────────────────────────────────────────── */}
       <section className="border-b border-ink/5 bg-white">
-        <div className="container-x grid gap-4 py-7 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="container-x grid gap-4 py-7 sm:grid-cols-3">
           {[
             { value: "۲۴/۷", label: "پاسخگویی شبانه‌روزی" },
             { value: toPersianDigits(String(services.length)), label: "خدمت تخصصی امداد" },
-            { value: toPersianDigits(String(settings.phones.length)), label: "شماره تماس فعال" },
-            { value: toPersianDigits(String(areas.length)), label: "مناطق تحت پوشش" },
+            { value: toPersianDigits(String(areas.length)), label: "منطقه و مسیر تحت پوشش" },
           ].map((stat) => (
-            <div key={stat.label} className="flex items-center gap-4 px-2">
-              <span className="text-3xl font-black text-navy">{stat.value}</span>
+            <div key={stat.label} className="flex items-center justify-center gap-4 px-2 sm:justify-start">
+              <span className="text-3xl font-black text-amber">{stat.value}</span>
               <span className="text-sm font-semibold leading-6 text-ink/65">{stat.label}</span>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="border-y border-ink/5 bg-white py-8">
+      {/* ── دسترسی سریع ─────────────────────────────────────────── */}
+      <section className="bg-white py-8">
         <div className="container-x">
           <p className="mb-4 text-xs font-black text-ink/55">دسترسی سریع</p>
           <div className="grid gap-4 sm:grid-cols-3">
             {[
-            {
-              key: "contact" as const,
-              href: "/contact",
-              icon: ClipboardCheck,
-              title: "ثبت درخواست امداد",
-              text: "فرم آنلاین یا تماس فوری",
-            },
-            {
-              key: "track" as const,
-              href: "/track",
-              icon: Search,
-              title: "پیگیری درخواست",
-              text: "با کد رهگیری و شماره موبایل",
-            },
-            {
-              key: "join" as const,
-              href: "/join",
-              icon: Handshake,
-              title: "همکاری امدادگر",
-              text: "ثبت‌نام خودروبر و مکانیک سیار",
-            },
-          ]
-            .filter((item) => isNavVisible(settings.hiddenNav, item.key))
-            .map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="group flex items-center gap-4 rounded-2xl border border-ink/10 bg-mist p-5 transition-colors hover:border-amber hover:bg-amber/10"
-            >
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber/15 text-navy transition-colors group-hover:bg-amber">
-                <item.icon size={20} />
-              </span>
-              <span>
-                <span className="block text-sm font-black text-ink">{item.title}</span>
-                <span className="mt-0.5 block text-xs text-ink/60">{item.text}</span>
-              </span>
-            </Link>
-            ))}
+              {
+                key: "contact" as const,
+                href: "/contact",
+                icon: ClipboardCheck,
+                title: "ثبت درخواست امداد",
+                text: "فرم آنلاین یا تماس فوری",
+              },
+              {
+                key: "track" as const,
+                href: "/track",
+                icon: Search,
+                title: "پیگیری درخواست",
+                text: "با کد رهگیری و شماره موبایل",
+              },
+              {
+                key: "join" as const,
+                href: "/join",
+                icon: Handshake,
+                title: "همکاری امدادگر",
+                text: "ثبت‌نام خودروبر و مکانیک سیار",
+              },
+            ]
+              .filter((item) => isNavVisible(settings.hiddenNav, item.key))
+              .map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="group flex items-center gap-4 rounded-2xl border border-amber/25 bg-white p-5 transition-colors hover:border-amber hover:bg-cream"
+                >
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber/15 text-amber transition-colors group-hover:bg-amber group-hover:text-ink">
+                    <item.icon size={20} />
+                  </span>
+                  <span>
+                    <span className="block text-sm font-black text-ink">{item.title}</span>
+                    <span className="mt-0.5 block text-xs text-ink/60">{item.text}</span>
+                  </span>
+                </Link>
+              ))}
           </div>
         </div>
       </section>
 
-      <section id="services" className="section">
+      {/* ── خدمات ───────────────────────────────────────────────── */}
+      <section id="services" className="section bg-white">
         <div className="container-x">
-          <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div className="max-w-2xl text-right">
-              <span className="eyebrow"><span className="h-px w-7 bg-amber" />خدمات ما</span>
-              <h2 className="text-3xl font-black tracking-tight text-ink sm:text-4xl">
-                انتخاب سریع خدمت امداد خودرو
-              </h2>
-              <p className="mt-4 text-ink/70">روی هر خدمت بزنید تا جزئیات و مسیر تماس را ببینید.</p>
-            </div>
-            <Link href="/services" className="btn-outline w-fit">
-              مشاهده همه خدمات
-              <ArrowLeft size={17} />
-            </Link>
+          <div className="mx-auto mb-10 max-w-2xl text-center">
+            <span className="eyebrow justify-center">
+              <span className="h-px w-7 bg-amber" />
+              خدمات ما
+            </span>
+            <h2 className="text-3xl font-black tracking-tight text-ink sm:text-4xl">
+              خدمات امداد خودرو در محل
+            </h2>
+            <span className="mx-auto mt-4 block h-1 w-24 rounded-full bg-amber" aria-hidden="true" />
+            <p className="mt-4 text-ink/65">
+              خودروبر کفی، یدک‌کش، مکانیک سیار، باتری به باتری، پنچرگیری و حمل بین‌شهری — روی هر خدمت بزنید تا جزئیات را ببینید.
+            </p>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
@@ -233,26 +213,27 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* ── درباره ما ───────────────────────────────────────────── */}
       <section className="section bg-white">
         <div className="container-x grid gap-12 lg:grid-cols-2 lg:items-center">
           <div>
             <span className="eyebrow">
               <span className="h-px w-7 bg-amber" />
-              درباره امداد علی
+              درباره {settings.businessName}
             </span>
             <h2 className="text-3xl font-black tracking-tight text-ink sm:text-4xl">
-              همراه مطمئن رانندگان در هشترود و جادههای اطراف
+              همراه مطمئن رانندگان در هشترود و جاده‌های اطراف
             </h2>
             <p className="mt-5 text-base leading-8 text-ink/65">
-              امداد خودرو علی با مدیریت {settings.manager}، برای ارائه خدمات خودروبر، یدک‌کش و مکانیک سیار در هشترود و مسیرهای اطراف فعالیت میکند. هدف ما رسیدن سریع، تصمیمگیری درست در محل و جابهجایی ایمن خودرو است.
+              {settings.businessName} با مدیریت {settings.manager}، برای ارائه خدمات خودروبر، یدک‌کش و مکانیک سیار در هشترود و مسیرهای اطراف فعالیت می‌کند. هدف ما رسیدن سریع، تصمیم‌گیری درست در محل و جابه‌جایی ایمن خودرو است.
             </p>
             <div className="mt-8 grid gap-4 sm:grid-cols-3">
               {[
                 { icon: Clock3, title: "شبانه‌روزی", text: "پاسخگویی در تمام ساعات" },
                 { icon: BadgeCheck, title: "شفافیت", text: "اعلام شرایط پیش از اعزام" },
-                { icon: ShieldCheck, title: "ایمنی", text: "رعایت اصول امداد جادهای" },
+                { icon: ShieldCheck, title: "ایمنی", text: "رعایت اصول امداد جاده‌ای" },
               ].map((item) => (
-                <div key={item.title} className="rounded-xl bg-mist p-4">
+                <div key={item.title} className="rounded-xl border border-amber/25 bg-white p-4">
                   <item.icon size={22} className="mb-3 text-amber" />
                   <h3 className="text-sm font-black text-ink">{item.title}</h3>
                   <p className="mt-1 text-xs leading-5 text-ink/65">{item.text}</p>
@@ -265,13 +246,13 @@ export default async function HomePage() {
             </Link>
           </div>
 
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy to-ink p-8 text-white sm:p-10">
-            <div className="grid-pattern absolute inset-0 opacity-40" aria-hidden="true" />
+          <div className="relative overflow-hidden rounded-3xl border-2 border-amber/40 bg-cream p-8 text-ink sm:p-10">
+            <div className="absolute -left-16 -top-16 h-48 w-48 rounded-full bg-amber/15 blur-2xl" aria-hidden="true" />
             <div className="relative">
               <Truck size={54} strokeWidth={1.2} className="mb-8 text-amber" />
-              <h3 className="text-2xl font-black">برای هر شرایطی، یک راهحل مطمئن</h3>
-              <p className="mt-3 text-sm leading-7 text-white/65">
-                خودرو روشن نمیشود؟ در جاده متوقف شدهاید؟ نیاز به حمل ایمن خودرو دارید؟ تیم امداد علی با تجهیزات مناسب به محل شما اعزام میشود.
+              <h3 className="text-2xl font-black">برای هر شرایطی، یک راه‌حل مطمئن</h3>
+              <p className="mt-3 text-sm leading-7 text-ink/65">
+                خودرو روشن نمی‌شود؟ در جاده متوقف شده‌اید؟ نیاز به حمل ایمن خودرو دارید؟ تیم {settings.businessName} با تجهیزات مناسب به محل شما اعزام می‌شود.
               </p>
               <div className="mt-8 space-y-3">
                 {[
@@ -279,7 +260,7 @@ export default async function HomePage() {
                   "اعزام خودروبر کفی برای حمل ایمن خودرو",
                   "هماهنگی شفاف هزینه پیش از حرکت",
                 ].map((item) => (
-                  <div key={item} className="flex items-start gap-3 text-sm text-white/85">
+                  <div key={item} className="flex items-start gap-3 text-sm font-medium text-ink/80">
                     <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-amber" />
                     {item}
                   </div>
@@ -294,21 +275,25 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="section bg-mist">
+      {/* ── مناطق تحت پوشش ──────────────────────────────────────── */}
+      <section className="section bg-white">
         <div className="container-x">
-          <div className="text-right">
-            <span className="eyebrow"><span className="h-px w-7 bg-amber" />مناطق تحت پوشش</span>
+          <div className="text-center">
+            <span className="eyebrow justify-center">
+              <span className="h-px w-7 bg-amber" />
+              مناطق تحت پوشش
+            </span>
             <h2 className="text-3xl font-black tracking-tight text-ink sm:text-4xl">همیشه نزدیک شما</h2>
-            <p className="mt-4 max-w-2xl text-ink/70">
-              اعزام شبانه‌روزی در هشترود، آزادراه پیامبر اعظم و مسیرهای اطراف.
+            <p className="mx-auto mt-4 max-w-2xl text-ink/70">
+              اعزام شبانه‌روزی در هشترود، قره چمن، مراغه، آزادراه پیامبر اعظم و مسیرهای اطراف.
             </p>
           </div>
-          <div className="mt-9 flex flex-wrap gap-3">
+          <div className="mt-9 flex flex-wrap justify-center gap-3">
             {areas.map((area) => (
               <Link
                 key={area.id}
                 href={`/areas/${area.slug}`}
-                className="inline-flex items-center gap-2 rounded-xl border border-ink/10 bg-white px-4 py-3 text-sm font-bold text-ink transition-all hover:-translate-y-0.5 hover:border-amber hover:shadow-card"
+                className="inline-flex items-center gap-2 rounded-xl border border-amber/30 bg-white px-4 py-3 text-sm font-bold text-ink transition-all hover:-translate-y-0.5 hover:border-amber hover:bg-cream hover:shadow-card"
               >
                 <MapPin size={16} className="text-amber" />
                 {area.name}
@@ -318,22 +303,26 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* ── فرایند درخواست ──────────────────────────────────────── */}
       <section className="section bg-white">
         <div className="container-x">
           <div className="text-center">
-            <span className="eyebrow justify-center"><span className="h-px w-7 bg-amber" />فرایند درخواست</span>
+            <span className="eyebrow justify-center">
+              <span className="h-px w-7 bg-amber" />
+              فرایند درخواست
+            </span>
             <h2 className="text-3xl font-black tracking-tight text-ink sm:text-4xl">سه گام تا رسیدن امدادگر</h2>
             <p className="mt-4 text-ink/70">هماهنگی ساده و سریع، بدون اتلاف وقت در لحظات حساس.</p>
           </div>
           <div className="relative mt-12 grid gap-6 md:grid-cols-3">
             <div className="absolute right-[16%] top-6 hidden h-0.5 w-[68%] bg-amber/25 md:block" aria-hidden="true" />
             {[
-              { step: "۱", title: "تماس با امداد خودرو", text: "با شماره امداد تماس بگیرید و مشکل خودرو را بهطور خلاصه توضیح دهید." },
-              { step: "۲", title: "اعلام موقعیت و نوع خودرو", text: "نشانی دقیق، مدل خودرو و وضعیت خرابی را اعلام تا مناسبترین ناوگان هماهنگ شود." },
-              { step: "۳", title: "اعزام و انجام خدمت", text: "امدادگر به محل میرسد، بررسی اولیه را انجام میدهد و خدمت مورد نیاز را ارائه میکند." },
+              { step: "۱", title: "تماس با امداد خودرو", text: "با شماره امداد تماس بگیرید و مشکل خودرو را به‌طور خلاصه توضیح دهید." },
+              { step: "۲", title: "اعلام موقعیت و نوع خودرو", text: "نشانی دقیق، مدل خودرو و وضعیت خرابی را اعلام تا مناسب‌ترین ناوگان هماهنگ شود." },
+              { step: "۳", title: "اعزام و انجام خدمت", text: "امدادگر به محل می‌رسد، بررسی اولیه را انجام می‌دهد و خدمت مورد نیاز را ارائه می‌کند." },
             ].map((item) => (
-              <div key={item.step} className="card relative z-10 p-6 text-center">
-                <span className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-ink text-lg font-black text-amber">
+              <div key={item.step} className="relative z-10 rounded-2xl border-2 border-amber/25 bg-white p-6 text-center shadow-card">
+                <span className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-amber text-lg font-black text-ink">
                   {item.step}
                 </span>
                 <h3 className="text-base font-black text-ink">{item.title}</h3>
@@ -344,20 +333,24 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="section">
+      {/* ── سوالات متداول ───────────────────────────────────────── */}
+      <section className="section bg-white">
         <div className="container-x grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
           <div>
-            <span className="eyebrow"><span className="h-px w-7 bg-amber" />راهنمای سریع</span>
+            <span className="eyebrow">
+              <span className="h-px w-7 bg-amber" />
+              راهنمای سریع
+            </span>
             <h2 className="text-3xl font-black tracking-tight text-ink sm:text-4xl">
               سوالات متداول امداد خودرو
             </h2>
             <p className="mt-4 leading-8 text-ink/70">
-              پاسخ سوالاتی که پیش از درخواست امداد برای رانندگان پیش میآید.
+              پاسخ سوالاتی که پیش از درخواست امداد برای رانندگان پیش می‌آید.
             </p>
-            <div className="mt-8 rounded-2xl bg-ink p-6 text-white">
+            <div className="mt-8 rounded-2xl border-2 border-amber/40 bg-cream p-6">
               <PhoneCall size={26} className="mb-4 text-amber" />
-              <p className="text-sm leading-7 text-white/70">سوال دیگری دارید؟ با امداد تماس بگیرید.</p>
-              <a href={telHref(settings.phonePrimary)} className="mt-4 inline-block text-xl font-black text-amber" dir="ltr">
+              <p className="text-sm leading-7 text-ink/70">سوال دیگری دارید؟ با امداد تماس بگیرید.</p>
+              <a href={telHref(settings.phonePrimary)} className="mt-4 inline-block text-xl font-black text-ink" dir="ltr">
                 {displayPhone(settings.phonePrimary)}
               </a>
             </div>
@@ -367,12 +360,16 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* ── وبلاگ ───────────────────────────────────────────────── */}
       {isNavVisible(settings.hiddenNav, "blog") && (
         <section className="section bg-white">
           <div className="container-x">
             <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <span className="eyebrow"><span className="h-px w-7 bg-amber" />جدیدترین مقالات</span>
+                <span className="eyebrow">
+                  <span className="h-px w-7 bg-amber" />
+                  جدیدترین مقالات
+                </span>
                 <h2 className="text-3xl font-black tracking-tight text-ink sm:text-4xl">راهنمای رانندگان</h2>
               </div>
               <Link href="/blog" className="btn-outline w-fit">
@@ -422,32 +419,49 @@ export default async function HomePage() {
         </section>
       )}
 
-      <section className="section bg-ink text-white">
-        <div className="container-x grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-start">
-          <div>
-            <span className="eyebrow eyebrow-light"><span className="h-px w-7 bg-amber" />همیشه پاسخگو هستیم</span>
-            <h2 className="text-3xl font-black tracking-tight sm:text-4xl">در مسیر تنها نمانید</h2>
-            <p className="mt-4 max-w-lg leading-8 text-white/65">
-              تیم امداد خودرو علی در تمام ساعات شبانه‌روز آماده اعزام به محل شماست. تماس بگیرید یا درخواست خود را ثبت کنید.
-            </p>
-            <div className="mt-8 space-y-4 rounded-2xl bg-white/5 p-6">
-              <div className="flex items-center justify-between gap-4">
-                <span className="text-sm text-white/60">ساعات پاسخگویی</span>
-                <span className="text-sm font-bold">{settings.hours}</span>
+      {/* ── تماس و ثبت درخواست ──────────────────────────────────── */}
+      <section className="bg-white pb-16 sm:pb-24">
+        <div className="container-x">
+          <div className="rounded-3xl bg-ink px-6 py-12 text-white sm:px-10 sm:py-14">
+            <div className="grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-start">
+              <div>
+                <span className="eyebrow eyebrow-light">
+                  <span className="h-px w-7 bg-amber" />
+                  همیشه پاسخگو هستیم
+                </span>
+                <h2 className="text-3xl font-black tracking-tight sm:text-4xl">در مسیر تنها نمانید</h2>
+                <p className="mt-4 max-w-lg leading-8 text-white/65">
+                  تیم {settings.businessName} در تمام ساعات شبانه‌روز آماده اعزام به محل شماست. تماس بگیرید یا درخواست خود را ثبت کنید.
+                </p>
+                <div className="mt-8 space-y-4 rounded-2xl bg-white/5 p-6">
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="text-sm text-white/60">ساعات پاسخگویی</span>
+                    <span className="text-sm font-bold">{settings.hours}</span>
+                  </div>
+                  <div className="h-px bg-white/10" />
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="text-sm text-white/60">محدوده خدمت رسانی</span>
+                    <span className="text-left text-sm font-bold">هشترود، قره چمن، مراغه و مسیرهای اطراف</span>
+                  </div>
+                  <div className="h-px bg-white/10" />
+                  <a href={telHref(settings.phonePrimary)} className="flex items-center gap-3 text-2xl font-black text-amber" dir="ltr">
+                    <PhoneCall size={24} />
+                    {displayPhone(settings.phonePrimary)}
+                  </a>
+                </div>
+                <a
+                  href={whatsappHref(settings.whatsapp)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/20"
+                >
+                  <MessageCircle size={17} />
+                  ارسال پیام در واتساپ
+                </a>
               </div>
-              <div className="h-px bg-white/10" />
-              <div className="flex items-center justify-between gap-4">
-                <span className="text-sm text-white/60">محدوده خدمت رسانی</span>
-                <span className="text-left text-sm font-bold">هشترود و مسیرهای اطراف</span>
-              </div>
-              <div className="h-px bg-white/10" />
-              <a href={telHref(settings.phonePrimary)} className="flex items-center gap-3 text-2xl font-black text-amber" dir="ltr">
-                <PhoneCall size={24} />
-                {displayPhone(settings.phonePrimary)}
-              </a>
+              <LeadForm services={services} />
             </div>
           </div>
-          <LeadForm services={services} />
         </div>
       </section>
     </>

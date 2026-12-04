@@ -9,9 +9,11 @@ const config: Config = {
         navy: "#123A5A",
         steel: "#1F5578",
         amber: "#F59E0B",
+        royal: "#1D5BD6",
         danger: "#EF4444",
         teal: "#14B8A6",
-        mist: "#F4F7FA",
+        mist: "#FAFAF8",
+        cream: "#FFF8E7",
       },
       fontFamily: {
         sans: ["var(--font-vazirmatn)", "Segoe UI", "Tahoma", "Arial", "sans-serif"],

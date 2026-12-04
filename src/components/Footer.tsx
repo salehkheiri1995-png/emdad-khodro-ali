@@ -99,7 +99,7 @@ export default function Footer({ settings }: { settings: Settings }) {
         </div>
 
         <div>
-          <h3 className="mb-5 text-sm font-black text-white">شماره‌های تماس امداد</h3>
+          <h3 className="mb-5 text-sm font-black text-white">شماره تماس امداد</h3>
           <ul className="space-y-3 text-sm">
             {settings.phones.map((phone) => (
               <li key={phone}>
@@ -149,7 +149,7 @@ export default function Footer({ settings }: { settings: Settings }) {
       <div className="border-t border-white/10">
         <div className="container-x flex flex-col gap-2 py-5 text-xs sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {settings.businessName}. تمامی حقوق محفوظ است.</p>
-          <p>سایت رسمی امداد خودرو علی — هشترود و مسیرهای اطراف</p>
+          <p>سایت رسمی {settings.businessName} — هشترود و مسیرهای اطراف</p>
         </div>
       </div>
     </footer>

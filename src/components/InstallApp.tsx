@@ -63,7 +63,7 @@ export default function InstallApp() {
     <div className="mt-5 rounded-2xl border border-white/15 bg-white/5 p-4">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-sm font-black text-white">نصب اپلیکیشن امداد خودرو علی</p>
+          <p className="text-sm font-black text-white">نصب اپلیکیشن امداد خودرو هشترود</p>
           <p className="mt-1 text-xs leading-6 text-white/60">
             {isIos
               ? "در Safari دکمه Share را بزنید و Add to Home Screen را انتخاب کنید."
