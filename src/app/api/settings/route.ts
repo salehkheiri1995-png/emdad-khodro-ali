@@ -6,7 +6,12 @@ import { revalidateSite } from "@/lib/revalidate";
 import { settingsSchema } from "@/lib/validation";
 import type { Settings } from "@/lib/types";
 
-const arrayKeys = new Set<keyof Settings>(["phones", "sameAs"]);
+const arrayKeys = new Set<keyof Settings>(["phones", "sameAs", "hiddenNav"]);
+const arrayLimits: Partial<Record<keyof Settings, number>> = {
+  phones: 8,
+  sameAs: 10,
+  hiddenNav: 20,
+};
 
 export async function GET() {
   return NextResponse.json(await getSettings());
@@ -28,7 +33,10 @@ export async function PUT(request: Request) {
     if (!(key in settingsSchema.shape)) continue;
     if (arrayKeys.has(key as keyof Settings)) {
       const list = Array.isArray(value) ? value : String(value ?? "").split(/[,،]/);
-      input[key] = list.map((item) => String(item).trim()).filter(Boolean).slice(0, 8);
+      input[key] = list
+        .map((item) => String(item).trim())
+        .filter(Boolean)
+        .slice(0, arrayLimits[key as keyof Settings] ?? 8);
     } else {
       input[key] = value;
     }

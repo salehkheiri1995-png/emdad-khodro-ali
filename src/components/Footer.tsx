@@ -1,21 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Clock3, Instagram, Mail, MapPin, MessageCircle, PhoneCall, Send } from "lucide-react";
+import InstallApp from "./InstallApp";
 import { displayPhone, telHref, whatsappHref } from "@/lib/utils";
 import { safeImageSrc } from "@/lib/images";
+import { visibleNavItems } from "@/lib/nav";
 import type { Settings } from "@/lib/types";
 
-const links = [
-  { href: "/", label: "صفحه نخست" },
-  { href: "/services", label: "خدمات ما" },
-  { href: "/areas", label: "مناطق تحت پوشش" },
-  { href: "/packages", label: "پکیج‌ها" },
-  { href: "/blog", label: "وبلاگ" },
-  { href: "/about", label: "درباره ما" },
-  { href: "/contact", label: "تماس با ما" },
-];
-
 export default function Footer({ settings }: { settings: Settings }) {
+  const navItems = visibleNavItems(settings.hiddenNav);
   const address = [settings.streetAddress, settings.city, settings.region]
     .filter(Boolean)
     .join("، ");
@@ -45,6 +38,7 @@ export default function Footer({ settings }: { settings: Settings }) {
           </div>
           <p className="text-sm leading-7">{settings.description}</p>
           <p className="mt-4 text-xs text-white/60">مدیریت: {settings.manager}</p>
+          <InstallApp />
           <div className="mt-5 flex items-center gap-2">
             {settings.instagram ? (
               <a
@@ -84,7 +78,7 @@ export default function Footer({ settings }: { settings: Settings }) {
         <div>
           <h3 className="mb-5 text-sm font-black text-white">دسترسی سریع</h3>
           <ul className="space-y-3 text-sm">
-            {links.map((link) => (
+            {navItems.map((link) => (
               <li key={link.href}>
                 <Link href={link.href} className="transition-colors hover:text-amber">
                   {link.label}

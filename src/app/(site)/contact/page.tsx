@@ -18,6 +18,10 @@ export const metadata: Metadata = {
 
 export default async function ContactPage() {
   const [settings, services] = await Promise.all([getSettings(), getServices()]);
+  const mapEmbed =
+    settings.latitude && settings.longitude
+      ? `https://maps.google.com/maps?q=${settings.latitude},${settings.longitude}&z=15&output=embed`
+      : "";
 
   return (
     <>
@@ -107,6 +111,19 @@ export default async function ContactPage() {
             </p>
           </div>
         </div>
+
+        {mapEmbed && (
+          <div className="mt-10 overflow-hidden rounded-2xl border border-ink/10 shadow-card">
+            <iframe
+              src={mapEmbed}
+              title="موقعیت امداد خودرو علی روی نقشه"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+              className="h-[360px] w-full border-0"
+            />
+          </div>
+        )}
       </section>
     </>
   );

@@ -4,9 +4,12 @@ import {
   ArrowLeft,
   BadgeCheck,
   CheckCircle2,
+  ClipboardCheck,
   Clock3,
+  Handshake,
   MapPin,
   PhoneCall,
+  Search,
   ShieldCheck,
   Sparkles,
   Truck,
@@ -16,9 +19,11 @@ import JsonLd from "@/components/JsonLd";
 import LeadForm from "@/components/LeadForm";
 import ServiceCard from "@/components/ServiceCard";
 import { getAreas, getFaqs, getPosts, getServices, getSettings } from "@/lib/data";
+import { readingTime } from "@/lib/article";
 import { faqSchema } from "@/lib/schema";
 import { displayPhone, formatDate, telHref, toPersianDigits, whatsappHref } from "@/lib/utils";
 import { safeImageSrc } from "@/lib/images";
+import { isNavVisible } from "@/lib/nav";
 import PersianPhone from "@/components/PersianPhone";
 
 export const revalidate = 300;
@@ -71,6 +76,12 @@ export default async function HomePage() {
                 <Sparkles size={19} />
                 ارسال پیام در واتساپ
               </a>
+              {isNavVisible(settings.hiddenNav, "track") && (
+                <Link href="/track" className="btn-dark text-base">
+                  <Search size={19} />
+                  پیگیری درخواست
+                </Link>
+              )}
             </div>
 
             <ul className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-sm font-semibold text-white/70">
@@ -149,6 +160,53 @@ export default async function HomePage() {
               <span className="text-sm font-semibold leading-6 text-ink/65">{stat.label}</span>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="border-y border-ink/5 bg-white py-8">
+        <div className="container-x">
+          <p className="mb-4 text-xs font-black text-ink/55">دسترسی سریع</p>
+          <div className="grid gap-4 sm:grid-cols-3">
+            {[
+            {
+              key: "contact" as const,
+              href: "/contact",
+              icon: ClipboardCheck,
+              title: "ثبت درخواست امداد",
+              text: "فرم آنلاین یا تماس فوری",
+            },
+            {
+              key: "track" as const,
+              href: "/track",
+              icon: Search,
+              title: "پیگیری درخواست",
+              text: "با کد رهگیری و شماره موبایل",
+            },
+            {
+              key: "join" as const,
+              href: "/join",
+              icon: Handshake,
+              title: "همکاری امدادگر",
+              text: "ثبت‌نام خودروبر و مکانیک سیار",
+            },
+          ]
+            .filter((item) => isNavVisible(settings.hiddenNav, item.key))
+            .map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="group flex items-center gap-4 rounded-2xl border border-ink/10 bg-mist p-5 transition-colors hover:border-amber hover:bg-amber/10"
+            >
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber/15 text-navy transition-colors group-hover:bg-amber">
+                <item.icon size={20} />
+              </span>
+              <span>
+                <span className="block text-sm font-black text-ink">{item.title}</span>
+                <span className="mt-0.5 block text-xs text-ink/60">{item.text}</span>
+              </span>
+            </Link>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -309,40 +367,60 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="section bg-white">
-        <div className="container-x">
-          <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <span className="eyebrow"><span className="h-px w-7 bg-amber" />جدیدترین مقالات</span>
-              <h2 className="text-3xl font-black tracking-tight text-ink sm:text-4xl">راهنمای رانندگان</h2>
-            </div>
-            <Link href="/blog" className="btn-outline w-fit">
-              مشاهده همه مطالب
-              <ArrowLeft size={17} />
-            </Link>
-          </div>
-          <div className="grid gap-5 md:grid-cols-3">
-            {posts.slice(0, 3).map((post) => (
-              <Link key={post.id} href={`/blog/${post.slug}`} className="card group overflow-hidden">
-                <div className="relative h-36 overflow-hidden bg-gradient-to-br from-navy to-ink">
-                  <div className="grid-pattern absolute inset-0 opacity-50" aria-hidden="true" />
-                  <Truck size={64} strokeWidth={1} className="absolute bottom-4 left-6 text-amber/60 transition-transform group-hover:scale-110" />
-                  <span className="absolute right-4 top-4 rounded-lg bg-white/10 px-3 py-1 text-[11px] font-bold text-white">
-                    {post.category}
-                  </span>
-                </div>
-                <div className="p-5">
-                  <p className="text-[11px] font-semibold text-ink/65">{formatDate(post.date)}</p>
-                  <h3 className="mt-2 line-clamp-2 text-base font-black leading-6 text-ink group-hover:text-navy">
-                    {post.title}
-                  </h3>
-                  <p className="mt-2 line-clamp-2 text-sm leading-6 text-ink/65">{post.excerpt}</p>
-                </div>
+      {isNavVisible(settings.hiddenNav, "blog") && (
+        <section className="section bg-white">
+          <div className="container-x">
+            <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <span className="eyebrow"><span className="h-px w-7 bg-amber" />جدیدترین مقالات</span>
+                <h2 className="text-3xl font-black tracking-tight text-ink sm:text-4xl">راهنمای رانندگان</h2>
+              </div>
+              <Link href="/blog" className="btn-outline w-fit">
+                مشاهده همه مطالب
+                <ArrowLeft size={17} />
               </Link>
-            ))}
+            </div>
+            <div className="grid gap-5 md:grid-cols-3">
+              {posts.slice(0, 3).map((post) => (
+                <Link key={post.id} href={`/blog/${post.slug}`} className="card group overflow-hidden">
+                  <div className="relative h-36 overflow-hidden bg-gradient-to-br from-navy to-ink">
+                    {post.coverImage ? (
+                      <Image
+                        src={safeImageSrc(post.coverImage, "/og.png")}
+                        alt={post.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    ) : (
+                      <>
+                        <div className="grid-pattern absolute inset-0 opacity-50" aria-hidden="true" />
+                        <Truck size={64} strokeWidth={1} className="absolute bottom-4 left-6 text-amber/60 transition-transform group-hover:scale-110" />
+                      </>
+                    )}
+                    <span className="absolute right-4 top-4 rounded-lg bg-ink/70 px-3 py-1 text-[11px] font-bold text-white backdrop-blur">
+                      {post.category}
+                    </span>
+                  </div>
+                  <div className="p-5">
+                    <p className="flex items-center gap-2 text-[11px] font-semibold text-ink/65">
+                      <span>{formatDate(post.date)}</span>
+                      <span className="inline-flex items-center gap-1">
+                        <Clock3 size={12} />
+                        {readingTime(post.content)} دقیقه
+                      </span>
+                    </p>
+                    <h3 className="mt-2 line-clamp-2 text-base font-black leading-6 text-ink group-hover:text-navy">
+                      {post.title}
+                    </h3>
+                    <p className="mt-2 line-clamp-2 text-sm leading-6 text-ink/65">{post.excerpt}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <section className="section bg-ink text-white">
         <div className="container-x grid gap-10 lg:grid-cols-[1fr_1fr] lg:items-start">

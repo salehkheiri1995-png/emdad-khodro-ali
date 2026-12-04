@@ -28,6 +28,7 @@ export default async function AdminAreasPage() {
       subtitleKey="slug"
       fields={fields}
       initialItems={areas as unknown as AdminEntity[]}
+      previewBase="/areas"
     />
   );
 }

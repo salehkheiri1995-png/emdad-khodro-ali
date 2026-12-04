@@ -10,12 +10,18 @@ function escapeHtml(value: string): string {
 }
 
 function formatLead(lead: Lead): string {
+  const mapUrl =
+    lead.latitude !== undefined && lead.longitude !== undefined
+      ? `https://maps.google.com/?q=${lead.latitude},${lead.longitude}`
+      : "";
   return [
     "🚨 درخواست امداد جدید",
+    lead.code ? `کد رهگیری: ${lead.code}` : "",
     `نام: ${lead.name}`,
     `تلفن: ${lead.phone}`,
     `خدمت: ${lead.service || "نامشخص"}`,
     `توضیح: ${lead.message}`,
+    mapUrl ? `موقعیت: ${mapUrl}` : "",
     lead.page ? `صفحه: ${lead.page}` : "",
     lead.source ? `منبع: ${lead.source}` : "",
     `زمان: ${new Date(lead.createdAt).toLocaleString("fa-IR")}`,
@@ -64,10 +70,16 @@ async function sendResendEmail(lead: Lead): Promise<void> {
       html: `
         <div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;line-height:1.9">
           <h2>درخواست امداد جدید</h2>
+          ${lead.code ? `<p><strong>کد رهگیری:</strong> ${escapeHtml(lead.code)}</p>` : ""}
           <p><strong>نام:</strong> ${escapeHtml(lead.name)}</p>
           <p><strong>تلفن:</strong> ${escapeHtml(lead.phone)}</p>
           <p><strong>خدمت:</strong> ${escapeHtml(lead.service || "نامشخص")}</p>
           <p><strong>توضیح:</strong> ${escapeHtml(lead.message)}</p>
+          ${
+            lead.latitude !== undefined && lead.longitude !== undefined
+              ? `<p><strong>موقعیت:</strong> <a href="https://maps.google.com/?q=${lead.latitude},${lead.longitude}">مشاهده روی نقشه</a></p>`
+              : ""
+          }
           ${lead.page ? `<p><strong>صفحه:</strong> ${escapeHtml(lead.page)}</p>` : ""}
           ${lead.source ? `<p><strong>منبع:</strong> ${escapeHtml(lead.source)}</p>` : ""}
           <p><strong>زمان:</strong> ${escapeHtml(new Date(lead.createdAt).toLocaleString("fa-IR"))}</p>

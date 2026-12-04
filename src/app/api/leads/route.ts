@@ -1,5 +1,5 @@
 import { NextResponse, after } from "next/server";
-import { randomUUID } from "node:crypto";
+import { randomInt, randomUUID } from "node:crypto";
 import { isAdmin } from "@/lib/auth";
 import { getLeads, insertItem } from "@/lib/data";
 import { notifyLead } from "@/lib/notify";
@@ -13,6 +13,14 @@ export async function GET() {
     return NextResponse.json({ error: "دسترسی غیرمجاز" }, { status: 401 });
   }
   return NextResponse.json(await getLeads());
+}
+
+function createTrackingCode(existing: Set<string>): string {
+  for (let attempt = 0; attempt < 20; attempt += 1) {
+    const code = String(randomInt(100000, 1000000));
+    if (!existing.has(code)) return code;
+  }
+  return String(Date.now()).slice(-6);
 }
 
 export async function POST(request: Request) {
@@ -45,8 +53,15 @@ export async function POST(request: Request) {
   }
 
   const input = parsed.data;
+  const existingCodes = new Set(
+    (await getLeads())
+      .map((item) => item.code)
+      .filter((value): value is string => Boolean(value)),
+  );
+
   const lead: Lead = {
     id: randomUUID(),
+    code: createTrackingCode(existingCodes),
     name: input.name.slice(0, 80),
     phone: input.phone.slice(0, 20),
     service: input.service.slice(0, 100),
@@ -55,10 +70,12 @@ export async function POST(request: Request) {
     createdAt: new Date().toISOString(),
     source: input.source.slice(0, 120),
     page: input.page.slice(0, 300),
+    latitude: input.latitude,
+    longitude: input.longitude,
   };
 
   await insertItem("leads", lead);
   after(() => notifyLead(lead));
 
-  return NextResponse.json({ ok: true, id: lead.id }, { status: 201 });
+  return NextResponse.json({ ok: true, id: lead.id, code: lead.code }, { status: 201 });
 }

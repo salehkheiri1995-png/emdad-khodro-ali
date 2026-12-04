@@ -39,6 +39,7 @@ export default async function AdminServicesPage() {
       endpoint="/api/services"
       fields={fields}
       initialItems={services as unknown as AdminEntity[]}
+      previewBase="/services"
     />
   );
 }

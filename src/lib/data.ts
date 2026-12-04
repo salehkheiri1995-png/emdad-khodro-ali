@@ -108,9 +108,11 @@ export async function getServiceBySlug(slug: string): Promise<Service | undefine
 
 export async function getPosts(includeUnpublished = false): Promise<Post[]> {
   const items = rowsFor("posts").map((row) => parseRow<Post>(row));
-  return (includeUnpublished ? items : items.filter(isPublishable)).sort((a, b) =>
-    b.date.localeCompare(a.date),
-  );
+  const today = new Date().toISOString().slice(0, 10);
+  const visible = includeUnpublished
+    ? items
+    : items.filter((item) => isPublishable(item) && item.date <= today);
+  return visible.sort((a, b) => b.date.localeCompare(a.date));
 }
 
 export async function getPostBySlug(slug: string): Promise<Post | undefined> {
@@ -125,6 +127,10 @@ export async function getFaqs(): Promise<Faq[]> {
 }
 
 export async function getAreas(includeUnpublished = false): Promise<Area[]> {
+  return getAreasSync(includeUnpublished);
+}
+
+export function getAreasSync(includeUnpublished = false): Area[] {
   const items = rowsFor("areas").map((row) => parseRow<Area>(row));
   return includeUnpublished ? items : items.filter(isPublishable);
 }

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check, Loader2 } from "lucide-react";
 import ImageField from "./ImageField";
+import { NAV_ITEMS } from "@/lib/nav";
 import type { Settings } from "@/lib/types";
 
 export default function SettingsForm({ initialSettings }: { initialSettings: Settings }) {
@@ -209,6 +210,45 @@ export default function SettingsForm({ initialSettings }: { initialSettings: Set
                 placeholder="https://balad.ir/..., https://behtarino.com/..."
               />
             </div>
+          </div>
+        </section>
+
+        <section className="card p-5 sm:p-6 lg:col-span-2">
+          <h2 className="mb-1 text-lg font-black text-ink">منوی سایت</h2>
+          <p className="mb-4 text-xs leading-6 text-ink/60">
+            هر آیتم را می‌توانید از هدر و فوتر فعال یا غیرفعال کنید. صفحهٔ آن همچنان با لینک مستقیم در دسترس می‌ماند.
+          </p>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {NAV_ITEMS.map((item) => {
+              const visible = !(form.hiddenNav ?? []).includes(item.key);
+              return (
+                <label
+                  key={item.key}
+                  className="flex items-center justify-between gap-3 rounded-xl border border-ink/10 px-4 py-3 text-sm font-bold text-ink/75"
+                >
+                  <span>{item.label}</span>
+                  <span className="flex items-center gap-2">
+                    <span className={`text-[10px] font-black ${visible ? "text-teal" : "text-danger"}`}>
+                      {visible ? "فعال" : "غیرفعال"}
+                    </span>
+                    <input
+                      type="checkbox"
+                      checked={visible}
+                      onChange={(event) => {
+                        const current = form.hiddenNav ?? [];
+                        update(
+                          "hiddenNav",
+                          event.target.checked
+                            ? current.filter((key) => key !== item.key)
+                            : [...current, item.key],
+                        );
+                      }}
+                      className="h-4 w-4 accent-amber"
+                    />
+                  </span>
+                </label>
+              );
+            })}
           </div>
         </section>
 

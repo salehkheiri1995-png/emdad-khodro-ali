@@ -1,11 +1,7 @@
 import Link from "next/link";
 import { Home, PhoneCall, Search } from "lucide-react";
-import { getSettings } from "@/lib/data";
-import { displayPhone, telHref } from "@/lib/utils";
 
-export default async function NotFound() {
-  const settings = await getSettings();
-
+export default function NotFound() {
   return (
     <section className="flex min-h-[60vh] items-center justify-center bg-mist px-5 py-20">
       <div className="max-w-lg text-center">
@@ -23,10 +19,10 @@ export default async function NotFound() {
             <Search size={18} />
             خدمات ما
           </Link>
-          <a href={telHref(settings.phonePrimary)} className="btn-outline" dir="ltr">
+          <Link href="/contact" className="btn-outline">
             <PhoneCall size={18} />
-            {displayPhone(settings.phonePrimary)}
-          </a>
+            تماس با ما
+          </Link>
         </div>
       </div>
     </section>

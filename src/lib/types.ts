@@ -37,6 +37,13 @@ export interface Post {
   category: string;
   date: string;
   published: boolean;
+  coverImage?: string;
+  tags?: string[];
+  author?: string;
+  featured?: boolean;
+  seoTitle?: string;
+  seoDescription?: string;
+  canonical?: string;
   updatedAt?: string;
 }
 
@@ -76,6 +83,7 @@ export type LeadStatus = "new" | "contacted" | "done";
 
 export interface Lead {
   id: string;
+  code?: string;
   name: string;
   phone: string;
   service: string;
@@ -84,6 +92,8 @@ export interface Lead {
   createdAt: string;
   source?: string;
   page?: string;
+  latitude?: number;
+  longitude?: number;
   updatedAt?: string;
 }
 
@@ -121,6 +131,7 @@ export interface Settings {
   googleSiteVerification: string;
   gaMeasurementId: string;
   gtmId: string;
+  hiddenNav: string[];
 }
 
 export type PaymentStatus = "pending" | "paid" | "failed" | "cancelled";

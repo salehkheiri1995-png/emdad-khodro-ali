@@ -7,22 +7,16 @@ import { useEffect, useState } from "react";
 import { Menu, PhoneCall, X } from "lucide-react";
 import { cn, telHref } from "@/lib/utils";
 import { safeImageSrc } from "@/lib/images";
+import { UTILITY_NAV_KEYS, visibleNavItems } from "@/lib/nav";
 import PersianPhone from "./PersianPhone";
 import type { Settings } from "@/lib/types";
-
-const links = [
-  { href: "/", label: "صفحه نخست" },
-  { href: "/services", label: "خدمات ما" },
-  { href: "/areas", label: "مناطق" },
-  { href: "/packages", label: "پکیج‌ها" },
-  { href: "/blog", label: "وبلاگ" },
-  { href: "/about", label: "درباره ما" },
-  { href: "/contact", label: "تماس با ما" },
-];
 
 export default function Header({ settings }: { settings: Settings }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const navItems = visibleNavItems(settings.hiddenNav);
+  const mainLinks = navItems.filter((item) => !UTILITY_NAV_KEYS.includes(item.key));
+  const utilityLinks = navItems.filter((item) => UTILITY_NAV_KEYS.includes(item.key));
 
   useEffect(() => {
     if (!open) return;
@@ -52,9 +46,20 @@ export default function Header({ settings }: { settings: Settings }) {
             <span className="h-1.5 w-1.5 rounded-full bg-teal" />
             {settings.hours} — پاسخگویی در تمام روزهای سال
           </span>
-          <a href={telHref(settings.phonePrimary)} className="transition-colors hover:text-amber">
-            تماس فوری: <PersianPhone value={settings.phonePrimary} />
-          </a>
+          <div className="flex items-center gap-5">
+            {utilityLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="hidden transition-colors hover:text-amber lg:inline"
+              >
+                {link.label}
+              </Link>
+            ))}
+            <a href={telHref(settings.phonePrimary)} className="transition-colors hover:text-amber">
+              تماس فوری: <PersianPhone value={settings.phonePrimary} />
+            </a>
+          </div>
         </div>
       </div>
 
@@ -93,13 +98,13 @@ export default function Header({ settings }: { settings: Settings }) {
           </Link>
 
           <nav className="hidden items-center gap-0.5 lg:flex" aria-label="منوی اصلی">
-            {links.map((link) => (
+            {mainLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 aria-current={isActive(link.href) ? "page" : undefined}
                 className={cn(
-                  "rounded-lg px-2.5 py-2 text-[13px] font-bold transition-colors",
+                  "rounded-lg px-2 py-2 text-[12px] font-bold transition-colors",
                   isActive(link.href)
                     ? "bg-navy/5 text-navy"
                     : "text-ink/65 hover:bg-ink/5 hover:text-ink",
@@ -138,7 +143,7 @@ export default function Header({ settings }: { settings: Settings }) {
             aria-label="منوی موبایل"
           >
             <div className="flex flex-col gap-1">
-              {links.map((link) => (
+              {navItems.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}

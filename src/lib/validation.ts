@@ -36,6 +36,31 @@ export const leadSchema = z.object({
   website: z.string().optional().default(""),
   source: text(120).optional().default(""),
   page: text(300).optional().default(""),
+  latitude: z.preprocess(
+    (value) => (value === "" || value === null || value === undefined ? undefined : value),
+    z.coerce.number().min(-90).max(90).optional(),
+  ),
+  longitude: z.preprocess(
+    (value) => (value === "" || value === null || value === undefined ? undefined : value),
+    z.coerce.number().min(-180).max(180).optional(),
+  ),
+});
+
+export const trackSchema = z.object({
+  code: z
+    .string()
+    .trim()
+    .transform((value) => normalizeDigits(value).replace(/\D/g, ""))
+    .refine((value) => /^\d{6}$/.test(value), {
+      message: "کد رهگیری باید ۶ رقم باشد.",
+    }),
+  phone: z
+    .string()
+    .trim()
+    .transform(normalizePhone)
+    .refine((value) => /^0?9\d{9}$/.test(value) || /^0\d{10}$/.test(value), {
+      message: "شماره تماس معتبر وارد کنید.",
+    }),
 });
 
 export const loginSchema = z.object({
@@ -76,6 +101,13 @@ export const postSchema = z.object({
     .regex(/^\d{4}-\d{2}-\d{2}$/, "تاریخ باید YYYY-MM-DD باشد.")
     .default(() => new Date().toISOString().slice(0, 10)),
   published: z.boolean().default(true),
+  coverImage: text(500).default(""),
+  tags: z.array(z.string().trim().min(1).max(60)).max(15).default([]),
+  author: text(120).default(""),
+  featured: z.boolean().default(false),
+  seoTitle: text(200).default(""),
+  seoDescription: text(400).default(""),
+  canonical: text(500).default(""),
 });
 
 export const faqSchema = z.object({
@@ -158,6 +190,7 @@ export const settingsSchema = z
     googleSiteVerification: text(200),
     gaMeasurementId: text(50),
     gtmId: text(50),
+    hiddenNav: z.array(z.string().trim().max(30)).max(20),
   })
   .partial();
 

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Check, Loader2, Pencil, Plus, Trash2, X } from "lucide-react";
+import { Check, ExternalLink, Loader2, Pencil, Plus, Trash2, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import ImageField from "./ImageField";
 
@@ -27,6 +27,7 @@ type Props = {
   initialItems: AdminEntity[];
   titleKey?: string;
   subtitleKey?: string;
+  previewBase?: string;
 };
 
 function defaults(fields: Field[]): Record<string, unknown> {
@@ -83,6 +84,7 @@ export default function EntityManager({
   initialItems,
   titleKey = "title",
   subtitleKey = "slug",
+  previewBase,
 }: Props) {
   const [items, setItems] = useState(initialItems);
   const [open, setOpen] = useState(false);
@@ -278,6 +280,17 @@ export default function EntityManager({
                     </td>
                     <td className="px-5 py-4">
                       <div className="flex items-center gap-1">
+                        {previewBase && typeof item.slug === "string" && item.slug ? (
+                          <a
+                            href={`${previewBase}/${item.slug}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="rounded-lg p-2 text-ink/60 hover:bg-teal/10 hover:text-teal"
+                            aria-label="مشاهده در سایت"
+                          >
+                            <ExternalLink size={16} />
+                          </a>
+                        ) : null}
                         <button type="button" onClick={() => startEdit(item)} className="rounded-lg p-2 text-ink/65 hover:bg-amber/15 hover:text-ink" aria-label="ویرایش">
                           <Pencil size={16} />
                         </button>

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Phone, Trash2 } from "lucide-react";
+import { MapPin, Phone, Trash2 } from "lucide-react";
 import { cn, displayPhone, formatDate, telHref } from "@/lib/utils";
 import type { Lead, LeadStatus } from "@/lib/types";
 
@@ -77,10 +77,11 @@ export default function LeadsManager({ initialLeads }: { initialLeads: Lead[] })
           <p className="p-10 text-center text-sm text-ink/65">درخواستی در این وضعیت وجود ندارد.</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[860px] text-right text-sm">
+            <table className="w-full min-w-[980px] text-right text-sm">
               <thead className="bg-mist text-xs text-ink/65">
                 <tr>
                   <th className="px-5 py-3 font-bold">نام</th>
+                  <th className="px-5 py-3 font-bold">کد رهگیری</th>
                   <th className="px-5 py-3 font-bold">تماس</th>
                   <th className="px-5 py-3 font-bold">خدمت</th>
                   <th className="px-5 py-3 font-bold">توضیح</th>
@@ -95,6 +96,20 @@ export default function LeadsManager({ initialLeads }: { initialLeads: Lead[] })
                   return (
                     <tr key={lead.id} className="align-top hover:bg-mist/50">
                       <td className="whitespace-nowrap px-5 py-4 font-bold text-ink">{lead.name}</td>
+                      <td className="whitespace-nowrap px-5 py-4 text-xs font-black text-navy" dir="ltr">
+                        {lead.code || "—"}
+                        {lead.latitude !== undefined && lead.longitude !== undefined && (
+                          <a
+                            href={`https://maps.google.com/?q=${lead.latitude},${lead.longitude}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="mt-2 flex items-center gap-1 text-[10px] font-bold text-teal"
+                          >
+                            <MapPin size={12} />
+                            موقعیت
+                          </a>
+                        )}
+                      </td>
                       <td className="whitespace-nowrap px-5 py-4">
                         <a href={telHref(lead.phone)} className="inline-flex items-center gap-1.5 text-xs font-bold text-navy" dir="ltr">
                           <Phone size={14} />
