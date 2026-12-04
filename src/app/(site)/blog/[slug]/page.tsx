@@ -43,7 +43,7 @@ export default async function BlogPostPage({ params }: Params) {
 
   return (
     <>
-      <JsonLd data={articleSchema(post)} />
+      <JsonLd data={articleSchema(post, settings)} />
       <JsonLd
         data={breadcrumbSchema([
           { name: "خانه", path: "/" },

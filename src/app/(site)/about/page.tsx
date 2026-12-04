@@ -4,7 +4,7 @@ import { BadgeCheck, Clock3, PhoneCall, ShieldCheck, Truck, UserRound } from "lu
 import JsonLd from "@/components/JsonLd";
 import { getAreas, getSettings } from "@/lib/data";
 import { breadcrumbSchema } from "@/lib/schema";
-import { displayPhone, telHref } from "@/lib/utils";
+import { telHref } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 

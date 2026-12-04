@@ -190,7 +190,12 @@ export async function patchItem(
   if (!row) return undefined;
 
   const current = parseRow<Record<string, unknown>>(row);
-  const next = { ...current, ...patch, id, updatedAt: new Date().toISOString() };
+  const next: Record<string, unknown> = {
+    ...current,
+    ...patch,
+    id,
+    updatedAt: new Date().toISOString(),
+  };
 
   db.prepare(
     `UPDATE items

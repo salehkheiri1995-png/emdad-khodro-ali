@@ -67,7 +67,7 @@ export async function POST(request: Request, { params }: Params) {
   const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
   if (!body) return NextResponse.json({ error: "درخواست نامعتبر است." }, { status: 400 });
 
-  const parsed = schemas[collection].safeParse(body);
+  const parsed = schemas[collection as keyof typeof schemas].safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
       { error: parsed.error.issues[0]?.message || "اطلاعات وارد شده معتبر نیست." },
