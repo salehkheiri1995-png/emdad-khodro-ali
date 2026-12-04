@@ -15,6 +15,7 @@
     "check": "npm run typecheck && npm run lint && npm run test",
     "db:backup": "node scripts/backup-db.mjs",
     "db:normalize": "node scripts/normalize-seed.mjs",
+    "auth:hash": "node scripts/hash-password.mjs",
     "assets": "node scripts/generate-assets.mjs"
   },
   "dependencies": {
