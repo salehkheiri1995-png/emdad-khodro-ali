@@ -17,6 +17,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: ["var(--font-vazirmatn)", "Segoe UI", "Tahoma", "Arial", "sans-serif"],
+        display: ["var(--font-estedad)", "var(--font-vazirmatn)", "Tahoma", "sans-serif"],
       },
       boxShadow: {
         card: "0 10px 40px -18px rgba(11, 27, 43, 0.28)",

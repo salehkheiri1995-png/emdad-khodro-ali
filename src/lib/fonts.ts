@@ -13,3 +13,17 @@ export const vazirmatn = localFont({
   fallback: ["Segoe UI", "Tahoma", "Arial", "sans-serif"],
   preload: true,
 });
+
+export const estedad = localFont({
+  src: [
+    {
+      path: "../../public/fonts/Estedad-Variable.woff2",
+      weight: "100 900",
+      style: "normal",
+    },
+  ],
+  variable: "--font-estedad",
+  display: "swap",
+  fallback: ["Segoe UI", "Tahoma", "Arial", "sans-serif"],
+  preload: true,
+});

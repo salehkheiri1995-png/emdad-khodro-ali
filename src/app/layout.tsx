@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { vazirmatn } from "@/lib/fonts";
+import { estedad, vazirmatn } from "@/lib/fonts";
 import { getSettings } from "@/lib/data";
 import { siteUrl } from "@/lib/utils";
 
@@ -73,7 +73,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fa" dir="rtl" className={vazirmatn.variable}>
+    <html lang="fa" dir="rtl" className={`${vazirmatn.variable} ${estedad.variable}`}>
       <body className="font-sans">{children}</body>
     </html>
   );
