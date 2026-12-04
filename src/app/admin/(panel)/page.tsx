@@ -89,6 +89,13 @@ export default async function AdminDashboardPage() {
               برای فعالسازی پرداخت آنلاین، مقدار ZARINPAL_MERCHANT_ID را در فایل محیطی سرور تنظیم کنید.
             </p>
           </div>
+          <a
+            href="/api/admin/backup"
+            className="mt-3 flex items-center justify-between rounded-xl bg-mist px-4 py-3 text-sm font-bold text-ink/70 hover:bg-amber/15 hover:text-ink"
+          >
+            دانلود نسخه پشتیبان دیتابیس
+            <ArrowLeft size={15} />
+          </a>
         </section>
       </div>
     </div>
