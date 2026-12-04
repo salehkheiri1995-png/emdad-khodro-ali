@@ -131,6 +131,8 @@ npm run check:env      # با متغیرهای production
 npm run start:prod
 ```
 
+> راهنمای گام‌به‌گام استقرار روی VPS (Nginx + PM2 + HTTPS + نکات `.env`) در [`deploy/README.md`](deploy/README.md) قرار دارد. اسکریپت آماده اجرا با PM2: `deploy/start-pm2.sh`.
+
 - پورت پیش‌فرض ۳۰۰۰ است.
 - `DB_PATH` و `UPLOAD_DIR` را روی یک volume پایدار تنظیم کنید.
 - برای دامنه و SSL از Nginx یا Caddy به‌عنوان Reverse Proxy استفاده کنید.
