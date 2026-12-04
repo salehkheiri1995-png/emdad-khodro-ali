@@ -33,6 +33,12 @@ export default function AdminShell({
 
   return (
     <div className="min-h-screen bg-[#f1f4f8]">
+      <a
+        href="#admin-main"
+        className="sr-only focus:not-sr-only focus:fixed focus:right-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-amber focus:px-4 focus:py-2 focus:font-bold"
+      >
+        پرش به محتوای پنل
+      </a>
       {/* Desktop sidebar */}
       <aside className="fixed inset-y-0 right-0 z-40 hidden w-72 border-l border-ink/10 bg-white lg:block">
         <AdminNav settings={settings} />
@@ -95,7 +101,7 @@ export default function AdminShell({
             </a>
           </div>
         </header>
-        <main className="px-5 py-6 sm:px-8 sm:py-8">{children}</main>
+        <main id="admin-main" className="px-5 py-6 sm:px-8 sm:py-8">{children}</main>
       </div>
     </div>
   );

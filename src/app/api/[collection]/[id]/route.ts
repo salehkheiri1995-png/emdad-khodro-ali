@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { isAdmin } from "@/lib/auth";
 import { getCollection, patchItem, removeItem } from "@/lib/data";
 import { isSameOrigin, sameOriginError } from "@/lib/http";
+import { revalidateSite } from "@/lib/revalidate";
 import { leadPatchSchema, schemas } from "@/lib/validation";
 import type { CollectionName } from "@/lib/types";
 
@@ -72,6 +73,7 @@ export async function PATCH(request: Request, { params }: Params) {
 
   const item = await patchItem(collection, id, patch);
   if (!item) return NextResponse.json({ error: "not found" }, { status: 404 });
+  if (collection !== "leads") revalidateSite();
   return NextResponse.json(item);
 }
 
@@ -87,5 +89,6 @@ export async function DELETE(request: Request, { params }: Params) {
   }
   const removed = await removeItem(raw as CollectionName, id);
   if (!removed) return NextResponse.json({ error: "not found" }, { status: 404 });
+  if (raw !== "leads") revalidateSite();
   return NextResponse.json({ ok: true });
 }

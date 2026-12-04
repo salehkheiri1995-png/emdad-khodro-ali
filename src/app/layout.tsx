@@ -23,7 +23,6 @@ export async function generateMetadata(): Promise<Metadata> {
     description: settings.seoDescription,
     keywords: [
       "امداد خودرو هشترود",
-      "امداد خودرو هشترود",
       "خودروبر هشترود",
       "یدک کش هشترود",
       "مکانیک سیار هشترود",

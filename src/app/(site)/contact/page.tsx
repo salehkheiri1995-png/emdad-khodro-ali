@@ -7,7 +7,7 @@ import { getServices, getSettings } from "@/lib/data";
 import { breadcrumbSchema } from "@/lib/schema";
 import { displayPhone, telHref, whatsappHref } from "@/lib/utils";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "تماس با ما | شمارههای امداد شبانه‌روزی",

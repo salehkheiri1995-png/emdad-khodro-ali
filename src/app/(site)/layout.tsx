@@ -7,7 +7,7 @@ import JsonLd from "@/components/JsonLd";
 import { getAreas, getSettings } from "@/lib/data";
 import { localBusinessSchema, websiteSchema } from "@/lib/schema";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },

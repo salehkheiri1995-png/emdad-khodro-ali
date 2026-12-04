@@ -6,7 +6,7 @@ import { getPosts } from "@/lib/data";
 import { breadcrumbSchema } from "@/lib/schema";
 import { formatDate } from "@/lib/utils";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "وبلاگ امداد خودرو | راهنمای رانندگان و ایمنی جاده",

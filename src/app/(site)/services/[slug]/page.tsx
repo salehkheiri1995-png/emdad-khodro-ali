@@ -12,9 +12,14 @@ import { displayPhone, telHref, whatsappHref } from "@/lib/utils";
 import { safeImageSrc } from "@/lib/images";
 import PersianPhone from "@/components/PersianPhone";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 type Params = { params: Promise<{ slug: string }> };
+
+export async function generateStaticParams() {
+  const services = await getServices();
+  return services.map((service) => ({ slug: service.slug }));
+}
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
@@ -28,6 +33,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       title: service.seoTitle || service.title,
       description: service.seoDescription || service.summary,
       url: `/services/${service.slug}`,
+      images: [{ url: "/og.png", width: 1200, height: 630, alt: service.title }],
     },
   };
 }

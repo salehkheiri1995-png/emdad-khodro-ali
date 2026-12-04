@@ -21,7 +21,7 @@ import { displayPhone, formatDate, telHref, toPersianDigits, whatsappHref } from
 import { safeImageSrc } from "@/lib/images";
 import PersianPhone from "@/components/PersianPhone";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export default async function HomePage() {
   const [settings, services, areas, faqs, posts] = await Promise.all([

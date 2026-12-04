@@ -94,7 +94,11 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   compress: true,
-  serverExternalPackages: ["better-sqlite3", "sharp"],
+  output: "standalone",
+  // Trailing slashes are normalised in middleware so legacy WordPress URLs
+  // reach their new destination in a single redirect.
+  skipTrailingSlashRedirect: true,
+  serverExternalPackages: ["sharp"],
   images: {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 60 * 60 * 24 * 365,
@@ -119,14 +123,24 @@ const nextConfig: NextConfig = {
         source: "/api/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
+      {
+        source: "/images/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=2592000, stale-while-revalidate=86400",
+          },
+        ],
+      },
+      {
+        source: "/fonts/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
     ];
   },
   async redirects() {
     return wordpressRedirects;
   },
-  // Always render metadata inside <head> so crawlers and social scrapers see it
-  // without executing JavaScript (disables streamed metadata).
-  htmlLimitedBots: /.*/,
 };
 
 export default nextConfig;

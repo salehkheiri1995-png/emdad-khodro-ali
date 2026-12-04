@@ -7,7 +7,7 @@ import { getAreas, getSettings } from "@/lib/data";
 import { breadcrumbSchema } from "@/lib/schema";
 import { telHref } from "@/lib/utils";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "مناطق تحت پوشش امداد خودرو در هشترود و اطراف",

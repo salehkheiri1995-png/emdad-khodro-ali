@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getSettings } from "@/lib/data";
 import { displayPhone, telHref } from "@/lib/utils";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "قوانین و شرایط استفاده از خدمات",

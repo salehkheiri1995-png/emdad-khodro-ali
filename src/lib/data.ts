@@ -66,7 +66,9 @@ export async function getSettings(): Promise<Settings> {
 
 function getAllItems(): Database {
   const { settings } = readSettings();
-  const all = getSqlite().prepare("SELECT * FROM items").all() as Row[];
+  const all = getSqlite()
+    .prepare("SELECT * FROM items ORDER BY sort_order ASC, rowid ASC")
+    .all() as Row[];
   const grouped = new Map<CollectionName, Row[]>();
   for (const row of all) {
     const list = grouped.get(row.collection) ?? [];

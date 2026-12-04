@@ -1,13 +1,64 @@
 import { mkdirSync, promises as fs } from "node:fs";
 import path from "node:path";
-import Database from "better-sqlite3";
+import { DatabaseSync, backup } from "node:sqlite";
 import seed from "../../data/db.json";
 import type { CollectionName, Database as DatabaseShape } from "./types";
 
 const DEFAULT_DB_PATH = path.join(process.cwd(), "data", "app.db");
 const SEED_VERSION = "1";
 
-let client: Database.Database | null = null;
+type SqlValue = string | number | bigint | null | Uint8Array;
+
+/**
+ * Thin wrapper around Node's built-in SQLite driver.
+ *
+ * We intentionally use `node:sqlite` instead of `better-sqlite3` so the project
+ * installs without a native toolchain (Visual Studio C++ / python) on Windows
+ * and on minimal Linux images. It requires Node.js >= 22.13.
+ */
+class SqliteClient {
+  constructor(private readonly db: DatabaseSync) {}
+
+  exec(sql: string): void {
+    this.db.exec(sql);
+  }
+
+  prepare(sql: string) {
+    const statement = this.db.prepare(sql);
+    return {
+      get: (...params: SqlValue[]) => statement.get(...params),
+      all: (...params: SqlValue[]) => statement.all(...params),
+      run: (...params: SqlValue[]) => statement.run(...params),
+    };
+  }
+
+  /** Mimics better-sqlite3's `db.transaction(fn)()` helper. */
+  transaction<T>(callback: () => T): () => T {
+    return () => {
+      this.db.exec("BEGIN");
+      try {
+        const result = callback();
+        this.db.exec("COMMIT");
+        return result;
+      } catch (error) {
+        this.db.exec("ROLLBACK");
+        throw error;
+      }
+    };
+  }
+
+  async backup(target: string): Promise<void> {
+    await backup(this.db, target);
+  }
+
+  close(): void {
+    this.db.close();
+  }
+}
+
+export type { SqliteClient };
+
+let client: SqliteClient | null = null;
 
 export function getDbPath(): string {
   const configured = process.env.DB_PATH?.trim();
@@ -23,7 +74,7 @@ export function getUploadDir(): string {
   return path.join(path.dirname(getDbPath()), "uploads");
 }
 
-function createSchema(db: Database.Database) {
+function createSchema(db: SqliteClient) {
   db.exec(`
     PRAGMA journal_mode = WAL;
     PRAGMA synchronous = NORMAL;
@@ -63,7 +114,7 @@ function createSchema(db: Database.Database) {
   `);
 }
 
-function seedIfNeeded(db: Database.Database) {
+function seedIfNeeded(db: SqliteClient) {
   const seeded = db.prepare("SELECT value FROM meta WHERE key = ?").get("seed_version") as
     | { value: string }
     | undefined;
@@ -77,7 +128,7 @@ function seedIfNeeded(db: Database.Database) {
   );
   const insertItem = db.prepare(
     `INSERT INTO items (collection, id, data, published, sort_order, created_at, updated_at)
-     VALUES (@collection, @id, @data, @published, @sort_order, @created_at, @updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?)
      ON CONFLICT(collection, id) DO NOTHING`,
   );
 
@@ -98,15 +149,15 @@ function seedIfNeeded(db: Database.Database) {
       const list = (seedData[collection] ?? []) as unknown as Array<Record<string, unknown>>;
       for (const item of list) {
         if (!item || typeof item.id !== "string") continue;
-        insertItem.run({
+        insertItem.run(
           collection,
-          id: item.id,
-          data: JSON.stringify(item),
-          published: item.published === false ? 0 : 1,
-          sort_order: Number(item.order ?? 0),
-          created_at: String(item.createdAt ?? item.date ?? ""),
-          updated_at: String(item.updatedAt ?? now),
-        });
+          item.id,
+          JSON.stringify(item),
+          item.published === false ? 0 : 1,
+          Number(item.order ?? 0),
+          String(item.createdAt ?? item.date ?? ""),
+          String(item.updatedAt ?? now),
+        );
       }
     }
 
@@ -119,15 +170,15 @@ function seedIfNeeded(db: Database.Database) {
   seedAll();
 }
 
-export function getSqlite(): Database.Database {
+export function getSqlite(): SqliteClient {
   if (client) return client;
 
   const dbPath = getDbPath();
-  // better-sqlite3 needs the directory to exist before opening the file.
+  // SQLite needs the directory to exist before opening the file.
   mkdirSync(path.dirname(dbPath), { recursive: true });
   mkdirSync(getUploadDir(), { recursive: true });
 
-  const db = new Database(dbPath);
+  const db = new SqliteClient(new DatabaseSync(dbPath));
   createSchema(db);
   seedIfNeeded(db);
   client = db;

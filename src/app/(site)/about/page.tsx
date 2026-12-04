@@ -6,7 +6,7 @@ import { getAreas, getSettings } from "@/lib/data";
 import { breadcrumbSchema } from "@/lib/schema";
 import { telHref } from "@/lib/utils";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "درباره ما | خودروبر و مکانیک سیار هشترود",

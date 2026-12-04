@@ -3,25 +3,24 @@
   "version": "2.0.0",
   "private": true,
   "engines": {
-    "node": ">=22"
+    "node": ">=22.13.0"
   },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "node scripts/start-standalone.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "check": "npm run typecheck && npm run lint && npm run test",
     "check:env": "node scripts/check-env.mjs",
-    "start:prod": "node scripts/check-env.mjs && next start",
+    "start:prod": "node scripts/start-standalone.mjs",
     "db:backup": "node scripts/backup-db.mjs",
     "db:normalize": "node scripts/normalize-seed.mjs",
     "auth:hash": "node scripts/hash-password.mjs",
     "assets": "node scripts/generate-assets.mjs"
   },
   "dependencies": {
-    "better-sqlite3": "^13.2.0",
     "lucide-react": "^0.468.0",
     "next": "^15.1.3",
     "react": "^19.0.0",
@@ -30,7 +29,6 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^22.10.2",
     "@types/react": "^19.0.2",
     "@types/react-dom": "^19.0.2",
@@ -43,8 +41,6 @@
     "vitest": "^5.1.2"
   },
   "overrides": {
-    "next": {
-      "postcss": "^8.5.34"
-    }
+    "postcss": "$postcss"
   }
 }

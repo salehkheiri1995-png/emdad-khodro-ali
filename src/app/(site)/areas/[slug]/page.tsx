@@ -9,9 +9,14 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { displayPhone, telHref, whatsappHref } from "@/lib/utils";
 import PersianPhone from "@/components/PersianPhone";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 type Params = { params: Promise<{ slug: string }> };
+
+export async function generateStaticParams() {
+  const areas = await getAreas();
+  return areas.map((area) => ({ slug: area.slug }));
+}
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
@@ -21,6 +26,12 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title: `امداد خودرو در ${area.name} | خودروبر و مکانیک سیار`,
     description: `امداد خودرو شبانه‌روزی در ${area.name}: خودروبر، یدک‌کش، مکانیک سیار، باتری به باتری و پنچرگیری. ${area.description}`,
     alternates: { canonical: `/areas/${area.slug}` },
+    openGraph: {
+      title: `امداد خودرو در ${area.name}`,
+      description: `خودروبر، یدک‌کش و مکانیک سیار شبانه‌روزی در ${area.name}.`,
+      url: `/areas/${area.slug}`,
+      images: [{ url: "/og.png", width: 1200, height: 630, alt: `امداد خودرو در ${area.name}` }],
+    },
   };
 }
 

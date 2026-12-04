@@ -8,7 +8,7 @@ import { breadcrumbSchema } from "@/lib/schema";
 import { telHref } from "@/lib/utils";
 import PersianPhone from "@/components/PersianPhone";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "خدمات امداد خودرو، خودروبر و مکانیک سیار",

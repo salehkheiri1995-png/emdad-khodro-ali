@@ -8,9 +8,14 @@ import { articleSchema, breadcrumbSchema } from "@/lib/schema";
 import { displayPhone, formatDate, telHref } from "@/lib/utils";
 import PersianPhone from "@/components/PersianPhone";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 type Params = { params: Promise<{ slug: string }> };
+
+export async function generateStaticParams() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ slug: post.slug }));
+}
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
@@ -26,6 +31,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       description: post.excerpt,
       url: `/blog/${post.slug}`,
       publishedTime: post.date,
+      images: [{ url: "/og.png", width: 1200, height: 630, alt: post.title }],
     },
   };
 }

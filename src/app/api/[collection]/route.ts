@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { isAdmin } from "@/lib/auth";
 import { getCollection, getDb, insertItem } from "@/lib/data";
 import { isSameOrigin, sameOriginError } from "@/lib/http";
+import { revalidateSite } from "@/lib/revalidate";
 import { schemas } from "@/lib/validation";
 import type { CollectionName } from "@/lib/types";
 
@@ -98,5 +99,6 @@ export async function POST(request: Request, { params }: Params) {
   }
 
   const entity = await insertItem(collection, base as { id: string });
+  if (collection !== "leads") revalidateSite();
   return NextResponse.json(entity, { status: 201 });
 }

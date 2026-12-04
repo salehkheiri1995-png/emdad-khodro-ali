@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { isAdmin } from "@/lib/auth";
 import { getSettings, updateSettings } from "@/lib/data";
 import { isSameOrigin, sameOriginError } from "@/lib/http";
+import { revalidateSite } from "@/lib/revalidate";
 import { settingsSchema } from "@/lib/validation";
 import type { Settings } from "@/lib/types";
 
@@ -41,5 +42,7 @@ export async function PUT(request: Request) {
     );
   }
 
-  return NextResponse.json(await updateSettings(parsed.data as Partial<Settings>));
+  const next = await updateSettings(parsed.data as Partial<Settings>);
+  revalidateSite();
+  return NextResponse.json(next);
 }

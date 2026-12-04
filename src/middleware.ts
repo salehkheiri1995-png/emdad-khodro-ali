@@ -1,0 +1,87 @@
+import { NextResponse, type NextRequest } from "next/server";
+
+/**
+ * Legacy WordPress → Next.js redirects.
+ *
+ * `next.config.ts` redirects do not match percent-encoded Persian paths
+ * (browsers always encode them), and trailing-slash normalisation adds an
+ * extra hop. Middleware decodes the path and returns a single 308 straight to
+ * the final destination, which is what search engines expect after a migration.
+ */
+const legacyRedirects: Record<string, string> = {
+  "/خدمات-ما": "/services",
+  "/درباره-ما": "/about",
+  "/تماس-با-ما": "/contact",
+  "/وبلاگ": "/blog",
+
+  "/service/خودروبر-کفی-هشت-رود": "/services/flatbed-tow",
+  "/service/یدک-کش-شبانه-روزی": "/services/tow-truck",
+  "/service/مکانیک-سیار-هشت-رود": "/services/mobile-mechanic",
+  "/service/باتری-به-باتری-سیار": "/services/battery-jump",
+  "/service/پنچرگیری-سیار": "/services/tire-change",
+  "/service/حمل-خودرو-بین-شهری": "/services/intercity-transport",
+
+  "/نکات-ایمنی-رانندگی-در-جاده-های-کوهستان": "/blog/mountain-road-safety",
+  "/نکات-ایمنی-رانندگی-در-جاده-های-کوهستان-2": "/blog/mountain-road-safety",
+  "/نکات-ایمنی-رانندگی-در-جاده-های-کوهستان-3": "/blog/mountain-road-safety",
+  "/چه-زمانی-به-امداد-خودرو-شبانه-روزی-نیاز": "/blog/when-you-need-roadside-help",
+  "/راهنمای-انتخاب-خودروبر-کفی": "/blog/choosing-flatbed-tow",
+  "/مکانیک-سیار-چه-خرابی-هایی-را-در-محل-برطرف": "/blog/what-mobile-mechanic-fixes",
+
+  // ASCII WordPress routes (kept here so trailing slashes redirect in one hop too).
+  "/wp-login.php": "/admin/login",
+  "/sitemap_index.xml": "/sitemap.xml",
+  "/feed": "/rss.xml",
+};
+
+function legacyDestination(pathname: string): string | undefined {
+  const exact = legacyRedirects[pathname];
+  if (exact) return exact;
+
+  if (pathname.startsWith("/category/")) return "/blog";
+  if (pathname.startsWith("/author/")) return "/about";
+  if (pathname.startsWith("/service-category/")) return "/services";
+  if (pathname === "/wp-admin" || pathname.startsWith("/wp-admin/")) return "/admin";
+
+  return undefined;
+}
+
+export function middleware(request: NextRequest) {
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return NextResponse.next();
+  }
+
+  const raw = request.nextUrl.pathname;
+
+  let decoded = raw;
+  try {
+    decoded = decodeURIComponent(raw);
+  } catch {
+    // Keep the raw pathname when it contains a malformed escape sequence.
+  }
+
+  // Normalise trailing slashes here so legacy URLs arrive at their final
+  // destination in a single redirect instead of `.../ -> ... -> destination`.
+  const clean = decoded.length > 1 ? decoded.replace(/\/+$/, "") : decoded;
+  const destination = legacyDestination(clean);
+
+  if (destination) {
+    const url = new URL(destination, request.url);
+    url.search = request.nextUrl.search;
+    return NextResponse.redirect(url, 308);
+  }
+
+  if (clean !== decoded) {
+    const url = new URL(clean, request.url);
+    url.search = request.nextUrl.search;
+    return NextResponse.redirect(url, 308);
+  }
+
+  return NextResponse.next();
+}
+
+export const config = {
+  matcher: [
+    "/((?!_next/static|_next/image|api|images|fonts|favicon.ico|icon.svg|robots.txt|sitemap.xml|rss.xml|manifest.webmanifest).*)",
+  ],
+};
