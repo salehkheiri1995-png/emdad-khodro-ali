@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "امداد خودرو علی | خودروبر و مکانیک سیار هشت رود",
+    name: "امداد خودرو علی | خودروبر و مکانیک سیار هشترود",
     short_name: "امداد علی",
     description:
-      "امداد خودرو شبانه‌روزی، خودروبر، یدک‌کش و مکانیک سیار در هشت رود و مسیرهای اطراف.",
+      "امداد خودرو شبانه‌روزی، خودروبر، یدک‌کش و مکانیک سیار در هشترود و مسیرهای اطراف.",
     start_url: "/",
     display: "standalone",
     background_color: "#F4F7FA",

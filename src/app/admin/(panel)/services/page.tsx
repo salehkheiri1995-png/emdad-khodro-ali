@@ -17,7 +17,7 @@ const iconOptions: Array<{ value: IconName; label: string }> = [
 ];
 
 const fields: Field[] = [
-  { key: "title", label: "عنوان خدمت", placeholder: "خودروبر کفی هشت رود" },
+  { key: "title", label: "عنوان خدمت", placeholder: "خودروبر کفی هشترود" },
   { key: "slug", label: "شناسه URL (انگلیسی)", placeholder: "flatbed-tow", help: "در آدرس صفحه استفاده میشود؛ فقط حروف انگلیسی و خط تیره." },
   { key: "summary", label: "خلاصه خدمت", type: "textarea", rows: 2, full: true },
   { key: "image", label: "تصویر خدمت", type: "image", full: true, help: "عکس را بارگذاری یا لینک تصویر را وارد کنید." },

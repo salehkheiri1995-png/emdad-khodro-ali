@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "خدمات امداد خودرو، خودروبر و مکانیک سیار",
   description:
-    "خدمات امداد خودرو علی در هشت رود: خودروبر کفی، یدک‌کش شبانه‌روزی، مکانیک سیار، باتری به باتری، پنچرگیری و حمل خودرو بین‌شهری.",
+    "خدمات امداد خودرو علی در هشترود: خودروبر کفی، یدک‌کش شبانه‌روزی، مکانیک سیار، باتری به باتری، پنچرگیری و حمل خودرو بین‌شهری.",
   alternates: { canonical: "/services" },
 };
 
@@ -36,7 +36,7 @@ export default async function ServicesPage() {
           </span>
           <h1 className="mt-5 text-4xl font-black tracking-tight sm:text-5xl">خدمات ما</h1>
           <p className="mt-5 max-w-2xl leading-8 text-white/65">
-            خودروبر، یدک‌کش و مکانیک سیار شبانه‌روزی در هشت رود. روی هر خدمت بزنید تا جزئیات، شرایط و مسیر تماس را ببینید.
+            خودروبر، یدک‌کش و مکانیک سیار شبانه‌روزی در هشترود. روی هر خدمت بزنید تا جزئیات، شرایط و مسیر تماس را ببینید.
           </p>
           <a href={telHref(settings.phonePrimary)} className="btn-primary mt-8">
             <PhoneCall size={18} />

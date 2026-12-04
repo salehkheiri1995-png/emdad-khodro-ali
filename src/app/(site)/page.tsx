@@ -183,10 +183,10 @@ export default async function HomePage() {
               درباره امداد علی
             </span>
             <h2 className="text-3xl font-black tracking-tight text-ink sm:text-4xl">
-              همراه مطمئن رانندگان در هشت رود و جادههای اطراف
+              همراه مطمئن رانندگان در هشترود و جادههای اطراف
             </h2>
             <p className="mt-5 text-base leading-8 text-ink/65">
-              امداد خودرو علی با مدیریت {settings.manager}، برای ارائه خدمات خودروبر، یدک‌کش و مکانیک سیار در هشت رود و مسیرهای اطراف فعالیت میکند. هدف ما رسیدن سریع، تصمیمگیری درست در محل و جابهجایی ایمن خودرو است.
+              امداد خودرو علی با مدیریت {settings.manager}، برای ارائه خدمات خودروبر، یدک‌کش و مکانیک سیار در هشترود و مسیرهای اطراف فعالیت میکند. هدف ما رسیدن سریع، تصمیمگیری درست در محل و جابهجایی ایمن خودرو است.
             </p>
             <div className="mt-8 grid gap-4 sm:grid-cols-3">
               {[
@@ -242,7 +242,7 @@ export default async function HomePage() {
             <span className="eyebrow"><span className="h-px w-7 bg-amber" />مناطق تحت پوشش</span>
             <h2 className="text-3xl font-black tracking-tight text-ink sm:text-4xl">همیشه نزدیک شما</h2>
             <p className="mt-4 max-w-2xl text-ink/70">
-              اعزام شبانه‌روزی در هشت رود، آزادراه پیامبر اعظم و مسیرهای اطراف.
+              اعزام شبانه‌روزی در هشترود، آزادراه پیامبر اعظم و مسیرهای اطراف.
             </p>
           </div>
           <div className="mt-9 flex flex-wrap gap-3">
@@ -360,7 +360,7 @@ export default async function HomePage() {
               <div className="h-px bg-white/10" />
               <div className="flex items-center justify-between gap-4">
                 <span className="text-sm text-white/60">محدوده خدمت رسانی</span>
-                <span className="text-left text-sm font-bold">هشت رود و مسیرهای اطراف</span>
+                <span className="text-left text-sm font-bold">هشترود و مسیرهای اطراف</span>
               </div>
               <div className="h-px bg-white/10" />
               <a href={telHref(settings.phonePrimary)} className="flex items-center gap-3 text-2xl font-black text-amber" dir="ltr">

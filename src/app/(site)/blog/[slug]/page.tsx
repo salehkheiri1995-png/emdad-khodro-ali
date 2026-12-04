@@ -80,7 +80,7 @@ export default async function BlogPostPage({ params }: Params) {
             <div className="mt-9 rounded-2xl bg-mist p-6">
               <h2 className="text-lg font-black text-ink">به کمک امداد نیاز دارید؟</h2>
               <p className="mt-2 text-sm leading-7 text-ink/70">
-                امداد خودرو علی شبانه‌روزی در هشت رود و مسیرهای اطراف آماده اعزام است.
+                امداد خودرو علی شبانه‌روزی در هشترود و مسیرهای اطراف آماده اعزام است.
               </p>
               <a href={telHref(settings.phonePrimary)} className="btn-primary mt-4">
                 <PhoneCall size={17} />

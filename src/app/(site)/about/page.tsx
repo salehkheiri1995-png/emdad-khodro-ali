@@ -9,9 +9,9 @@ import { displayPhone, telHref } from "@/lib/utils";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "درباره ما | خودروبر و مکانیک سیار هشت رود",
+  title: "درباره ما | خودروبر و مکانیک سیار هشترود",
   description:
-    "آشنایی با امداد خودرو علی، مدیریت افشین محمدزاده؛ ارائه خدمات خودروبر، یدک‌کش و مکانیک سیار شبانه‌روزی در هشت رود و مسیرهای اطراف.",
+    "آشنایی با امداد خودرو علی، مدیریت افشین محمدزاده؛ ارائه خدمات خودروبر، یدک‌کش و مکانیک سیار شبانه‌روزی در هشترود و مسیرهای اطراف.",
   alternates: { canonical: "/about" },
 };
 
@@ -30,10 +30,10 @@ export default async function AboutPage() {
             <span className="text-white/80">درباره ما</span>
           </nav>
           <h1 className="text-4xl font-black leading-[1.3] tracking-tight sm:text-5xl">
-            امداد خودرو علی؛ همراه شبانه‌روزی شما در هشت رود
+            امداد خودرو علی؛ همراه شبانه‌روزی شما در هشترود
           </h1>
           <p className="mt-6 max-w-2xl leading-8 text-white/65">
-            امداد خودرو علی با مدیریت {settings.manager} برای ارائه خدمات خودروبر، یدک‌کش و مکانیک سیار در هشت رود و مسیرهای اطراف فعالیت میکند. هدف ما رسیدن سریع، تصمیم درست در محل و جابهجایی ایمن خودرو است.
+            امداد خودرو علی با مدیریت {settings.manager} برای ارائه خدمات خودروبر، یدک‌کش و مکانیک سیار در هشترود و مسیرهای اطراف فعالیت میکند. هدف ما رسیدن سریع، تصمیم درست در محل و جابهجایی ایمن خودرو است.
           </p>
         </div>
       </section>
@@ -47,7 +47,7 @@ export default async function AboutPage() {
                 خرابی خودرو همیشه در زمان و مکان مناسبی اتفاق نمیافتد. در جاده کوهستانی، نیمهشب یا زمانی که خانواده در خودرو منتظر است، داشتن یک شماره مطمئن میتواند تفاوت بزرگی ایجاد کند.
               </p>
               <p>
-                امداد خودرو علی با تمرکز بر منطقه هشت رود و مسیرهای اطراف، خدمات خودروبر کفی، یدک‌کشی، مکانیک سیار، باتری به باتری، پنچرگیری و حمل بین‌شهری خودرو را ارائه میدهد. در هر درخواست، ابتدا شرایط خودرو و موقعیت مکانی بررسی میشود و سپس مناسبترین روش امداد انتخاب میگردد.
+                امداد خودرو علی با تمرکز بر منطقه هشترود و مسیرهای اطراف، خدمات خودروبر کفی، یدک‌کشی، مکانیک سیار، باتری به باتری، پنچرگیری و حمل بین‌شهری خودرو را ارائه میدهد. در هر درخواست، ابتدا شرایط خودرو و موقعیت مکانی بررسی میشود و سپس مناسبترین روش امداد انتخاب میگردد.
               </p>
               <p>
                 تعهد ما ساده است: پاسخگویی شبانه‌روزی، اعلام شفاف شرایط خدمت و رعایت اصول ایمنی در حمل و جابهجایی خودرو.
@@ -85,7 +85,7 @@ export default async function AboutPage() {
                 </div>
               </div>
               <p className="mt-4 text-sm leading-7 text-ink/70">
-                پاسخگویی مستقیم، هماهنگی اعزام و پیگیری خدمات امداد خودرو در هشت رود.
+                پاسخگویی مستقیم، هماهنگی اعزام و پیگیری خدمات امداد خودرو در هشترود.
               </p>
               <a href={telHref(settings.phonePrimary)} className="btn-primary mt-5 w-full">
                 <PhoneCall size={17} />
@@ -99,7 +99,7 @@ export default async function AboutPage() {
       <section className="section bg-white">
         <div className="container-x">
           <h2 className="text-2xl font-black text-ink">مناطق تحت پوشش</h2>
-          <p className="mt-3 max-w-2xl text-ink/70">اعزام شبانه‌روزی در هشت رود، آزادراه پیامبر اعظم و مسیرهای اطراف.</p>
+          <p className="mt-3 max-w-2xl text-ink/70">اعزام شبانه‌روزی در هشترود، آزادراه پیامبر اعظم و مسیرهای اطراف.</p>
           <div className="mt-7 flex flex-wrap gap-3">
             {areas.map((area) => (
               <Link key={area.id} href={`/areas/${area.slug}`} className="rounded-xl border border-ink/10 bg-mist px-4 py-3 text-sm font-bold text-ink hover:border-amber">
