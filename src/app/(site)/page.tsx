@@ -41,7 +41,7 @@ export default async function HomePage() {
   return (
     <>
       {/* ── هیرو با عکس تمام‌عرض ───────────────────────────────── */}
-      <section className="relative isolate overflow-hidden bg-ink text-white">
+      <section className="relative isolate overflow-hidden bg-white text-ink">
         <Image
           src={safeImageSrc(settings.heroImage, "/images/hero.webp")}
           alt={`${settings.businessName} — ${settings.tagline}`}
@@ -50,12 +50,20 @@ export default async function HomePage() {
           sizes="100vw"
           className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-l from-ink/95 via-ink/75 to-ink/35" aria-hidden="true" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-ink/25" aria-hidden="true" />
+        {/* پرده سفید شفاف: عکس دیده می‌شود ولی پس‌زمینه روشن و تمیز می‌ماند */}
+        <div className="absolute inset-0 bg-white/90 md:hidden" aria-hidden="true" />
+        <div
+          className="absolute inset-0 hidden bg-gradient-to-l from-white via-white/90 to-white/45 md:block"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white to-transparent"
+          aria-hidden="true"
+        />
 
         <div className="container-x relative py-20 sm:py-28 lg:py-32">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold backdrop-blur">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-amber/40 bg-white/85 px-4 py-2 text-xs font-bold text-ink shadow-sm backdrop-blur">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-amber" />
@@ -63,18 +71,18 @@ export default async function HomePage() {
               {settings.businessName} — پاسخگویی ۲۴ ساعته
             </span>
 
-            <h1 className="mt-6 text-[2.15rem] font-black leading-[1.35] tracking-tight sm:text-5xl sm:leading-[1.3] lg:text-[3.4rem]">
-              ما با همکاران خبره و متخصص خودرو،
-              <span className="relative mt-1 block w-fit text-amber">
-                همراه شما هستیم
+            <h1 className="mt-6 font-display text-[2.1rem] font-black leading-[1.45] tracking-tight text-ink sm:text-5xl sm:leading-[1.35] lg:text-[3.35rem]">
+              هر کجای جاده که بمانید،
+              <span className="relative mt-2 block w-fit text-amber">
+                همان‌جا به دادتان می‌رسیم
                 <span
-                  className="absolute inset-x-0 -bottom-1 h-2 -skew-x-6 rounded-full bg-amber/45 sm:h-2.5"
+                  className="absolute inset-x-0 -bottom-1 h-2 -skew-x-6 rounded-full bg-amber/40 sm:h-2.5"
                   aria-hidden="true"
                 />
               </span>
             </h1>
 
-            <p className="mt-6 max-w-2xl text-base leading-8 text-white/75 sm:text-lg">
+            <p className="mt-6 max-w-xl text-base leading-8 text-ink/70 sm:text-lg">
               {settings.heroText}
             </p>
 
@@ -83,13 +91,13 @@ export default async function HomePage() {
                 <PhoneCall size={19} />
                 تماس فوری با <PersianPhone value={settings.phonePrimary} />
               </a>
-              <a href="#services" className="btn-glass text-base">
+              <a href="#services" className="btn-outline text-base shadow-sm">
                 <Wrench size={18} />
                 مشاهده خدمات
               </a>
             </div>
 
-            <ul className="mt-9 flex flex-wrap gap-x-7 gap-y-3 text-sm font-semibold text-white/80">
+            <ul className="mt-9 flex flex-wrap gap-x-7 gap-y-3 text-sm font-semibold text-ink/70">
               {["اعزام سریع به محل", "حمل ایمن و اصولی", "پوشش شهری و بین‌شهری"].map((item) => (
                 <li key={item} className="inline-flex items-center gap-2">
                   <CheckCircle2 size={17} className="text-amber" />
