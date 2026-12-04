@@ -27,7 +27,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...staticRoutes.map((route) => ({
       url: `${base}${route.path === "/" ? "/" : route.path}`,
-      lastModified: new Date(),
       changeFrequency: route.changeFrequency,
       priority: route.priority,
     })),
