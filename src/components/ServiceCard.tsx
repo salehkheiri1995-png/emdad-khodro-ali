@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft } from "lucide-react";
 import IconBadge from "./IconBadge";
+import { safeImageSrc } from "@/lib/images";
 import type { Service } from "@/lib/types";
 
 export default function ServiceCard({ service }: { service: Service }) {
@@ -12,7 +13,7 @@ export default function ServiceCard({ service }: { service: Service }) {
     >
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-mist">
         <Image
-          src={service.image}
+          src={safeImageSrc(service.image, "/images/hero.webp")}
           alt={service.title}
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"

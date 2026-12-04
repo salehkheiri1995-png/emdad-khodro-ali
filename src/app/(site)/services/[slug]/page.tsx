@@ -6,9 +6,10 @@ import { ArrowLeft, CheckCircle2, PhoneCall } from "lucide-react";
 import IconBadge from "@/components/IconBadge";
 import JsonLd from "@/components/JsonLd";
 import LeadForm from "@/components/LeadForm";
-import { getServiceBySlug, getServices, getSettings } from "@/lib/data";
+import { getAreas, getServiceBySlug, getServices, getSettings } from "@/lib/data";
 import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
 import { displayPhone, telHref, whatsappHref } from "@/lib/utils";
+import { safeImageSrc } from "@/lib/images";
 import PersianPhone from "@/components/PersianPhone";
 
 export const dynamic = "force-dynamic";
@@ -33,10 +34,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function ServiceDetailPage({ params }: Params) {
   const { slug } = await params;
-  const [service, services, settings] = await Promise.all([
+  const [service, services, settings, areas] = await Promise.all([
     getServiceBySlug(slug),
     getServices(),
     getSettings(),
+    getAreas(),
   ]);
   if (!service) notFound();
 
@@ -44,7 +46,7 @@ export default async function ServiceDetailPage({ params }: Params) {
 
   return (
     <>
-      <JsonLd data={serviceSchema(service)} />
+      <JsonLd data={serviceSchema(service, settings, areas)} />
       <JsonLd
         data={breadcrumbSchema([
           { name: "خانه", path: "/" },
@@ -65,7 +67,7 @@ export default async function ServiceDetailPage({ params }: Params) {
           </nav>
           <div className="relative mb-10 aspect-[16/9] w-full overflow-hidden rounded-3xl border border-white/10 sm:aspect-[21/9]">
             <Image
-              src={service.image}
+              src={safeImageSrc(service.image, "/images/hero.webp")}
               alt={service.title}
               fill
               priority

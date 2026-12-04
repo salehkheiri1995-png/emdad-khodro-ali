@@ -2,11 +2,17 @@ import Link from "next/link";
 import { MessageCircle, PhoneCall } from "lucide-react";
 import { telHref, whatsappHref } from "@/lib/utils";
 
-export default function FloatingCall({ phone }: { phone: string }) {
+export default function FloatingCall({
+  phone,
+  whatsapp,
+}: {
+  phone: string;
+  whatsapp?: string;
+}) {
   return (
     <div className="fixed bottom-5 left-4 z-40 flex flex-col gap-3 sm:left-6">
       <a
-        href={whatsappHref(phone)}
+        href={whatsappHref(whatsapp || phone)}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="تماس از طریق واتساپ"

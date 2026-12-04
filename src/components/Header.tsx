@@ -1,16 +1,19 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, PhoneCall, X } from "lucide-react";
 import { cn, telHref } from "@/lib/utils";
+import { safeImageSrc } from "@/lib/images";
 import PersianPhone from "./PersianPhone";
 import type { Settings } from "@/lib/types";
 
 const links = [
   { href: "/", label: "صفحه نخست" },
   { href: "/services", label: "خدمات ما" },
+  { href: "/areas", label: "مناطق" },
   { href: "/packages", label: "پکیج‌ها" },
   { href: "/blog", label: "وبلاگ" },
   { href: "/about", label: "درباره ما" },
@@ -20,6 +23,26 @@ const links = [
 export default function Header({ settings }: { settings: Settings }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+
+  useEffect(() => {
+    if (!open) return;
+    const original = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = original;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  function isActive(href: string) {
+    return href === "/"
+      ? pathname === "/"
+      : pathname === href || pathname.startsWith(`${href}/`);
+  }
 
   return (
     <header className="sticky top-0 z-50">
@@ -40,8 +63,14 @@ export default function Header({ settings }: { settings: Settings }) {
           <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
             <span className="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl bg-ink text-amber shadow-md">
               {settings.logo ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={settings.logo} alt={settings.businessName} className="h-full w-full object-contain p-1" />
+                <Image
+                  src={safeImageSrc(settings.logo, "/images/logo-round.webp")}
+                  alt={settings.businessName}
+                  width={44}
+                  height={44}
+                  className="h-full w-full object-contain p-1"
+                  priority
+                />
               ) : (
                 <svg viewBox="0 0 40 40" className="h-7 w-7" aria-hidden="true">
                   <path
@@ -63,14 +92,15 @@ export default function Header({ settings }: { settings: Settings }) {
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="منوی اصلی">
+          <nav className="hidden items-center gap-0.5 lg:flex" aria-label="منوی اصلی">
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
+                aria-current={isActive(link.href) ? "page" : undefined}
                 className={cn(
-                  "rounded-lg px-3 py-2 text-sm font-bold transition-colors",
-                  pathname === link.href
+                  "rounded-lg px-2.5 py-2 text-[13px] font-bold transition-colors",
+                  isActive(link.href)
                     ? "bg-navy/5 text-navy"
                     : "text-ink/65 hover:bg-ink/5 hover:text-ink",
                 )}
@@ -92,6 +122,7 @@ export default function Header({ settings }: { settings: Settings }) {
               type="button"
               aria-label={open ? "بستن منو" : "باز کردن منو"}
               aria-expanded={open}
+              aria-controls="mobile-menu"
               onClick={() => setOpen((value) => !value)}
               className="flex h-11 w-11 items-center justify-center rounded-xl border border-ink/10 text-ink lg:hidden"
             >
@@ -101,16 +132,21 @@ export default function Header({ settings }: { settings: Settings }) {
         </div>
 
         {open && (
-          <nav className="border-t border-ink/5 bg-white px-5 pb-5 pt-2 lg:hidden" aria-label="منوی موبایل">
+          <nav
+            id="mobile-menu"
+            className="border-t border-ink/5 bg-white px-5 pb-5 pt-2 lg:hidden"
+            aria-label="منوی موبایل"
+          >
             <div className="flex flex-col gap-1">
               {links.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
+                  aria-current={isActive(link.href) ? "page" : undefined}
                   className={cn(
                     "rounded-lg px-3 py-3 text-sm font-bold",
-                    pathname === link.href ? "bg-navy/5 text-navy" : "text-ink/70",
+                    isActive(link.href) ? "bg-navy/5 text-navy" : "text-ink/70",
                   )}
                 >
                   {link.label}

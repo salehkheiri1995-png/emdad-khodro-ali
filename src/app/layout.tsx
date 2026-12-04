@@ -7,28 +7,35 @@ import { siteUrl } from "@/lib/utils";
 export const viewport: Viewport = {
   themeColor: "#0B1B2B",
   colorScheme: "light",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
   return {
     metadataBase: new URL(siteUrl()),
+    applicationName: settings.businessName,
     title: {
       default: settings.seoTitle,
       template: `%s | ${settings.businessName}`,
     },
     description: settings.seoDescription,
     keywords: [
+      "امداد خودرو هشترود",
       "امداد خودرو هشت رود",
-      "خودروبر هشت رود",
-      "یدک کش هشت رود",
-      "مکانیک سیار هشت رود",
-      "باتری به باتری هشت رود",
-      "پنچرگیری هشت رود",
+      "خودروبر هشترود",
+      "یدک کش هشترود",
+      "مکانیک سیار هشترود",
+      "باتری به باتری هشترود",
+      "پنچرگیری هشترود",
       "حمل خودرو تبریز",
       "آزادراه پیامبر اعظم امداد خودرو",
     ],
-    alternates: { canonical: "/" },
+    authors: [{ name: settings.manager || settings.businessName }],
+    creator: settings.businessName,
+    publisher: settings.businessName,
+    category: "خودرو و امداد جاده‌ای",
     openGraph: {
       type: "website",
       locale: "fa_IR",
@@ -36,7 +43,14 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: settings.businessName,
       title: settings.seoTitle,
       description: settings.seoDescription,
-      images: [{ url: "/og.png", width: 1200, height: 630, alt: settings.businessName }],
+      images: [
+        {
+          url: "/og.png",
+          width: 1200,
+          height: 630,
+          alt: settings.businessName,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
@@ -45,10 +59,16 @@ export async function generateMetadata(): Promise<Metadata> {
       images: ["/og.png"],
     },
     icons: {
-      icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+      icon: [
+        { url: "/icon.svg", type: "image/svg+xml" },
+        { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      ],
       apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
     },
     robots: { index: true, follow: true },
+    verification: settings.googleSiteVerification
+      ? { google: settings.googleSiteVerification }
+      : undefined,
   };
 }
 
