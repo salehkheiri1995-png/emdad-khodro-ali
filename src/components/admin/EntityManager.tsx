@@ -33,7 +33,15 @@ function defaults(fields: Field[]): Record<string, unknown> {
   return Object.fromEntries(
     fields.map((field) => [
       field.key,
-      field.type === "checkbox" ? true : field.type === "number" ? 1 : field.type === "list" ? "" : "",
+      field.key === "popular"
+        ? false
+        : field.type === "checkbox"
+          ? true
+          : field.type === "number"
+            ? field.key === "amount"
+              ? 0
+              : 1
+            : "",
     ]),
   );
 }

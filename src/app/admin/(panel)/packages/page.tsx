@@ -6,7 +6,8 @@ export const dynamic = "force-dynamic";
 
 const fields: Field[] = [
   { key: "name", label: "نام پکیج" },
-  { key: "price", label: "قیمت", placeholder: "تماس بگیرید" },
+  { key: "price", label: "قیمت (متن نمایشی)", placeholder: "تماس بگیرید" },
+  { key: "amount", label: "مبلغ عددی (ریال) برای پرداخت آنلاین", type: "number" },
   { key: "duration", label: "مدت اعتبار", placeholder: "۱۲ ماهه" },
   { key: "features", label: "امکانات (با ویرگول جدا کنید)", type: "list", full: true },
   { key: "popular", label: "پکیج پیشنهادی", type: "checkbox" },

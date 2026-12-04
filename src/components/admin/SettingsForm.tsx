@@ -93,8 +93,42 @@ export default function SettingsForm({ initialSettings }: { initialSettings: Set
               <input id="email" dir="ltr" className="input" value={form.email} onChange={(e) => update("email", e.target.value)} />
             </div>
             <div>
-              <label className="label" htmlFor="address">آدرس</label>
+              <label className="label" htmlFor="address">آدرس نمایشی</label>
               <input id="address" className="input" value={form.address} onChange={(e) => update("address", e.target.value)} />
+            </div>
+            <div>
+              <label className="label" htmlFor="streetAddress">آدرس دقیق (خیابان/جاده)</label>
+              <input id="streetAddress" className="input" value={form.streetAddress} onChange={(e) => update("streetAddress", e.target.value)} />
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label className="label" htmlFor="city">شهر</label>
+                <input id="city" className="input" value={form.city} onChange={(e) => update("city", e.target.value)} />
+              </div>
+              <div>
+                <label className="label" htmlFor="region">استان</label>
+                <input id="region" className="input" value={form.region} onChange={(e) => update("region", e.target.value)} />
+              </div>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label className="label" htmlFor="postalCode">کد پستی</label>
+                <input id="postalCode" dir="ltr" className="input" value={form.postalCode} onChange={(e) => update("postalCode", e.target.value)} />
+              </div>
+              <div>
+                <label className="label" htmlFor="country">کد کشور</label>
+                <input id="country" dir="ltr" className="input" value={form.country} onChange={(e) => update("country", e.target.value)} />
+              </div>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label className="label" htmlFor="latitude">عرض جغرافیایی</label>
+                <input id="latitude" dir="ltr" className="input" value={form.latitude} onChange={(e) => update("latitude", e.target.value)} placeholder="37.4758" />
+              </div>
+              <div>
+                <label className="label" htmlFor="longitude">طول جغرافیایی</label>
+                <input id="longitude" dir="ltr" className="input" value={form.longitude} onChange={(e) => update("longitude", e.target.value)} placeholder="47.0508" />
+              </div>
             </div>
             <div>
               <label className="label" htmlFor="hours">ساعات پاسخگویی</label>
@@ -117,6 +151,63 @@ export default function SettingsForm({ initialSettings }: { initialSettings: Set
             <div>
               <label className="label" htmlFor="heroImage">تصویر هیرو</label>
               <ImageField value={form.heroImage} onChange={(value) => update("heroImage", value)} help="تصویر بزرگ بالای صفحه اصلی." />
+            </div>
+          </div>
+        </section>
+
+        <section className="card p-5 sm:p-6 lg:col-span-2">
+          <h2 className="mb-4 text-lg font-black text-ink">شبکه‌های اجتماعی، سئو و اندازه‌گیری</h2>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label className="label" htmlFor="instagram">لینک اینستاگرام</label>
+              <input id="instagram" dir="ltr" className="input" value={form.instagram} onChange={(e) => update("instagram", e.target.value)} placeholder="https://instagram.com/..." />
+            </div>
+            <div>
+              <label className="label" htmlFor="telegram">لینک تلگرام</label>
+              <input id="telegram" dir="ltr" className="input" value={form.telegram} onChange={(e) => update("telegram", e.target.value)} placeholder="https://t.me/..." />
+            </div>
+            <div>
+              <label className="label" htmlFor="reviewUrl">لینک ثبت نظر / بلد</label>
+              <input id="reviewUrl" dir="ltr" className="input" value={form.reviewUrl} onChange={(e) => update("reviewUrl", e.target.value)} />
+            </div>
+            <div>
+              <label className="label" htmlFor="priceRange">بازه قیمت (اسکیما)</label>
+              <input id="priceRange" className="input" value={form.priceRange} onChange={(e) => update("priceRange", e.target.value)} placeholder="از ۵۰۰,۰۰۰ تومان" />
+            </div>
+            <div>
+              <label className="label" htmlFor="foundingYear">سال شروع فعالیت</label>
+              <input id="foundingYear" dir="ltr" className="input" value={form.foundingYear} onChange={(e) => update("foundingYear", e.target.value)} placeholder="1395" />
+            </div>
+            <div>
+              <label className="label" htmlFor="googleSiteVerification">کد تأیید Google Search Console</label>
+              <input id="googleSiteVerification" dir="ltr" className="input" value={form.googleSiteVerification} onChange={(e) => update("googleSiteVerification", e.target.value)} />
+            </div>
+            <div>
+              <label className="label" htmlFor="gaMeasurementId">شناسه GA4</label>
+              <input id="gaMeasurementId" dir="ltr" className="input" value={form.gaMeasurementId} onChange={(e) => update("gaMeasurementId", e.target.value)} placeholder="G-XXXXXXXXXX" />
+            </div>
+            <div>
+              <label className="label" htmlFor="gtmId">شناسه Google Tag Manager</label>
+              <input id="gtmId" dir="ltr" className="input" value={form.gtmId} onChange={(e) => update("gtmId", e.target.value)} placeholder="GTM-XXXXXXX" />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="label" htmlFor="sameAs">لینک‌های تأیید هویت (با ویرگول جدا کنید)</label>
+              <input
+                id="sameAs"
+                dir="ltr"
+                className="input"
+                value={(form.sameAs ?? []).join(", ")}
+                onChange={(e) =>
+                  update(
+                    "sameAs",
+                    e.target.value
+                      .split(/[,،]/)
+                      .map((item) => item.trim())
+                      .filter(Boolean),
+                  )
+                }
+                placeholder="https://balad.ir/..., https://behtarino.com/..."
+              />
             </div>
           </div>
         </section>

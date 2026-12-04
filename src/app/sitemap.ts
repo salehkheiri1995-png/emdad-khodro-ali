@@ -7,30 +7,45 @@ export const dynamic = "force-dynamic";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [services, posts, areas] = await Promise.all([getServices(), getPosts(), getAreas()]);
   const base = siteUrl();
-  const staticRoutes = ["", "/services", "/packages", "/blog", "/about", "/contact"];
+
+  const staticRoutes: Array<{
+    path: string;
+    changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
+    priority: number;
+  }> = [
+    { path: "/", changeFrequency: "daily", priority: 1 },
+    { path: "/services", changeFrequency: "weekly", priority: 0.9 },
+    { path: "/areas", changeFrequency: "weekly", priority: 0.85 },
+    { path: "/packages", changeFrequency: "weekly", priority: 0.8 },
+    { path: "/blog", changeFrequency: "weekly", priority: 0.8 },
+    { path: "/about", changeFrequency: "monthly", priority: 0.7 },
+    { path: "/contact", changeFrequency: "monthly", priority: 0.8 },
+    { path: "/privacy", changeFrequency: "yearly", priority: 0.3 },
+    { path: "/terms", changeFrequency: "yearly", priority: 0.3 },
+  ];
 
   return [
     ...staticRoutes.map((route) => ({
-      url: `${base}${route}`,
+      url: `${base}${route.path === "/" ? "/" : route.path}`,
       lastModified: new Date(),
-      changeFrequency: (route === "" ? "daily" : "weekly") as "daily" | "weekly",
-      priority: route === "" ? 1 : 0.8,
+      changeFrequency: route.changeFrequency,
+      priority: route.priority,
     })),
     ...services.map((service) => ({
       url: `${base}/services/${service.slug}`,
-      lastModified: new Date(),
+      lastModified: service.updatedAt ? new Date(service.updatedAt) : undefined,
       changeFrequency: "monthly" as const,
       priority: 0.9,
     })),
     ...posts.map((post) => ({
       url: `${base}/blog/${post.slug}`,
-      lastModified: new Date(post.date),
+      lastModified: new Date(post.updatedAt || post.date),
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
     ...areas.map((area) => ({
       url: `${base}/areas/${area.slug}`,
-      lastModified: new Date(),
+      lastModified: area.updatedAt ? new Date(area.updatedAt) : undefined,
       changeFrequency: "monthly" as const,
       priority: 0.75,
     })),

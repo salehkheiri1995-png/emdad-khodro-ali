@@ -12,6 +12,8 @@ const fields: Field[] = [
     help: "در آدرس صفحه استفاده می‌شود؛ فقط حروف انگلیسی و خط تیره.",
   },
   { key: "description", label: "توضیح منطقه", type: "textarea", rows: 4, full: true },
+  { key: "routes", label: "مسیرهای تحت پوشش (با ویرگول جدا کنید)", type: "list", full: true, placeholder: "جاده هشترود - میانه, جاده هشترود - بستان‌آباد" },
+  { key: "landmarks", label: "نشانه‌های محلی (با ویرگول جدا کنید)", type: "list", full: true, placeholder: "میدان اصلی, جاده صوفیلار" },
   { key: "published", label: "انتشار", type: "checkbox" },
 ];
 
