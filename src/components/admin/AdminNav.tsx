@@ -6,6 +6,7 @@ import {
   BarChart3,
   FileText,
   HelpCircle,
+  Images,
   LayoutDashboard,
   LogOut,
   MapPin,
@@ -34,6 +35,7 @@ const SECTIONS: Section[] = [
     items: [
       { href: "/admin/services", label: "خدمات", icon: Truck },
       { href: "/admin/areas", label: "مناطق", icon: MapPin },
+      { href: "/admin/gallery", label: "گالری تصاویر", icon: Images },
       { href: "/admin/posts", label: "مقالات", icon: FileText },
       { href: "/admin/faqs", label: "سوالات متداول", icon: HelpCircle },
       { href: "/admin/packages", label: "پکیج‌ها", icon: Package },

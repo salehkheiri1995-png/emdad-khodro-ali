@@ -137,6 +137,16 @@ export interface Settings {
 
 export type PaymentStatus = "pending" | "paid" | "failed" | "cancelled";
 
+export interface GalleryPhoto {
+  id: string;
+  src: string;
+  alt: string;
+  caption?: string;
+  order: number;
+  published: boolean;
+  updatedAt?: string;
+}
+
 export interface Payment {
   id: string;
   authority: string;
@@ -156,6 +166,7 @@ export interface Database {
   faqs: Faq[];
   areas: Area[];
   packages: Package[];
+  gallery: GalleryPhoto[];
   leads: Lead[];
   payments: Payment[];
 }
@@ -166,5 +177,6 @@ export type CollectionName =
   | "faqs"
   | "areas"
   | "packages"
+  | "gallery"
   | "leads"
   | "payments";

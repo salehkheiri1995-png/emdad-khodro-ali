@@ -80,7 +80,7 @@ export const serviceSchema = z.object({
   details: text(8000).default(""),
   bullets: z.array(z.string().trim().min(1).max(200)).max(20).default([]),
   icon: z
-    .enum(["truck", "wrench", "battery", "tire", "route", "tow", "shield", "clock", "phone", "map", "fuel", "key"])
+    .enum(["truck", "wrench", "battery", "tire", "route", "tow", "shield", "clock", "phone", "map", "fuel", "key", "search"])
     .default("truck"),
   image: text(500).default(""),
   order: z.coerce.number().int().min(0).max(9999).default(99),
@@ -136,6 +136,14 @@ export const packageSchema = z.object({
   published: z.boolean().default(true),
 });
 
+export const gallerySchema = z.object({
+  src: requiredText(1, 500),
+  alt: requiredText(2, 300),
+  caption: text(300).default(""),
+  order: z.coerce.number().int().min(0).max(9999).default(99),
+  published: z.boolean().default(true),
+});
+
 export const leadPatchSchema = z.object({
   status: z.enum(["new", "contacted", "done"]).optional(),
   name: text(80).optional(),
@@ -150,6 +158,7 @@ export const schemas = {
   faqs: faqSchema,
   areas: areaSchema,
   packages: packageSchema,
+  gallery: gallerySchema,
   leads: leadSchema,
 } as const;
 

@@ -5,7 +5,7 @@ import seed from "../../data/db.json";
 import type { CollectionName, Database as DatabaseShape } from "./types";
 
 const DEFAULT_DB_PATH = path.join(process.cwd(), "data", "app.db");
-const SEED_VERSION = "3";
+const SEED_VERSION = "4";
 
 type SqlValue = string | number | bigint | null | Uint8Array;
 
@@ -141,6 +141,7 @@ function seedIfNeeded(db: SqliteClient) {
       "faqs",
       "areas",
       "packages",
+      "gallery",
       "leads",
       "payments",
     ];

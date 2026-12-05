@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { MapPin, Phone, Trash2 } from "lucide-react";
+import { MapPin, Phone, Trash2, Users } from "lucide-react";
 import { cn, displayPhone, formatDate, telHref } from "@/lib/utils";
 import type { Lead, LeadStatus } from "@/lib/types";
 
@@ -74,7 +74,13 @@ export default function LeadsManager({ initialLeads }: { initialLeads: Lead[] })
 
       <div className="card overflow-hidden">
         {visible.length === 0 ? (
-          <p className="p-10 text-center text-sm text-ink/65">درخواستی در این وضعیت وجود ندارد.</p>
+          <div className="flex flex-col items-center px-6 py-14 text-center">
+            <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-ink/5 text-ink/50">
+              <Users size={24} />
+            </span>
+            <p className="text-sm font-bold text-ink">درخواستی در این وضعیت وجود ندارد.</p>
+            <p className="mt-1 text-xs text-ink/60">با تغییر فیلتر وضعیت، درخواست‌های دیگر را ببینید.</p>
+          </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[980px] text-right text-sm">

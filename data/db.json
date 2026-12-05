@@ -514,5 +514,160 @@
     }
   ],
   "leads": [],
-  "payments": []
+  "payments": [],
+  "gallery": [
+    {
+      "id": "gallery-1",
+      "src": "/images/gallery/gallery-1.webp",
+      "alt": "تصویر 1 از عملیات امداد خودرو، خودروبر و یدک‌کش در هشترود",
+      "caption": "",
+      "order": 1,
+      "published": true,
+      "updatedAt": "2026-12-05T00:00:00.000Z"
+    },
+    {
+      "id": "gallery-2",
+      "src": "/images/gallery/gallery-2.webp",
+      "alt": "تصویر 2 از عملیات امداد خودرو، خودروبر و یدک‌کش در هشترود",
+      "caption": "",
+      "order": 2,
+      "published": true,
+      "updatedAt": "2026-12-05T00:00:00.000Z"
+    },
+    {
+      "id": "gallery-3",
+      "src": "/images/gallery/gallery-3.webp",
+      "alt": "تصویر 3 از عملیات امداد خودرو، خودروبر و یدک‌کش در هشترود",
+      "caption": "",
+      "order": 3,
+      "published": true,
+      "updatedAt": "2026-12-05T00:00:00.000Z"
+    },
+    {
+      "id": "gallery-4",
+      "src": "/images/gallery/gallery-4.webp",
+      "alt": "تصویر 4 از عملیات امداد خودرو، خودروبر و یدک‌کش در هشترود",
+      "caption": "",
+      "order": 4,
+      "published": true,
+      "updatedAt": "2026-12-05T00:00:00.000Z"
+    },
+    {
+      "id": "gallery-5",
+      "src": "/images/gallery/gallery-5.webp",
+      "alt": "تصویر 5 از عملیات امداد خودرو، خودروبر و یدک‌کش در هشترود",
+      "caption": "",
+      "order": 5,
+      "published": true,
+      "updatedAt": "2026-12-05T00:00:00.000Z"
+    },
+    {
+      "id": "gallery-6",
+      "src": "/images/gallery/gallery-6.webp",
+      "alt": "تصویر 6 از عملیات امداد خودرو، خودروبر و یدک‌کش در هشترود",
+      "caption": "",
+      "order": 6,
+      "published": true,
+      "updatedAt": "2026-12-05T00:00:00.000Z"
+    },
+    {
+      "id": "gallery-7",
+      "src": "/images/gallery/gallery-7.webp",
+      "alt": "تصویر 7 از عملیات امداد خودرو، خودروبر و یدک‌کش در هشترود",
+      "caption": "",
+      "order": 7,
+      "published": true,
+      "updatedAt": "2026-12-05T00:00:00.000Z"
+    },
+    {
+      "id": "gallery-8",
+      "src": "/images/gallery/gallery-8.webp",
+      "alt": "تصویر 8 از عملیات امداد خودرو، خودروبر و یدک‌کش در هشترود",
+      "caption": "",
+      "order": 8,
+      "published": true,
+      "updatedAt": "2026-12-05T00:00:00.000Z"
+    },
+    {
+      "id": "gallery-9",
+      "src": "/images/gallery/gallery-9.webp",
+      "alt": "تصویر 9 از عملیات امداد خودرو، خودروبر و یدک‌کش در هشترود",
+      "caption": "",
+      "order": 9,
+      "published": true,
+      "updatedAt": "2026-12-05T00:00:00.000Z"
+    },
+    {
+      "id": "gallery-10",
+      "src": "/images/gallery/gallery-10.webp",
+      "alt": "تصویر 10 از عملیات امداد خودرو، خودروبر و یدک‌کش در هشترود",
+      "caption": "",
+      "order": 10,
+      "published": true,
+      "updatedAt": "2026-12-05T00:00:00.000Z"
+    },
+    {
+      "id": "gallery-11",
+      "src": "/images/gallery/gallery-11.webp",
+      "alt": "تصویر 11 از عملیات امداد خودرو، خودروبر و یدک‌کش در هشترود",
+      "caption": "",
+      "order": 11,
+      "published": true,
+      "updatedAt": "2026-12-05T00:00:00.000Z"
+    },
+    {
+      "id": "gallery-12",
+      "src": "/images/gallery/gallery-12.webp",
+      "alt": "تصویر 12 از عملیات امداد خودرو، خودروبر و یدک‌کش در هشترود",
+      "caption": "",
+      "order": 12,
+      "published": true,
+      "updatedAt": "2026-12-05T00:00:00.000Z"
+    },
+    {
+      "id": "gallery-13",
+      "src": "/images/gallery/gallery-13.webp",
+      "alt": "تصویر 13 از عملیات امداد خودرو، خودروبر و یدک‌کش در هشترود",
+      "caption": "",
+      "order": 13,
+      "published": true,
+      "updatedAt": "2026-12-05T00:00:00.000Z"
+    },
+    {
+      "id": "gallery-14",
+      "src": "/images/gallery/gallery-14.webp",
+      "alt": "تصویر 14 از عملیات امداد خودرو، خودروبر و یدک‌کش در هشترود",
+      "caption": "",
+      "order": 14,
+      "published": true,
+      "updatedAt": "2026-12-05T00:00:00.000Z"
+    },
+    {
+      "id": "gallery-15",
+      "src": "/images/gallery/gallery-15.webp",
+      "alt": "تصویر 15 از عملیات امداد خودرو، خودروبر و یدک‌کش در هشترود",
+      "caption": "",
+      "order": 15,
+      "published": true,
+      "updatedAt": "2026-12-05T00:00:00.000Z"
+    },
+    {
+      "id": "gallery-16",
+      "src": "/images/gallery/gallery-16.webp",
+      "alt": "تصویر 16 از عملیات امداد خودرو، خودروبر و یدک‌کش در هشترود",
+      "caption": "",
+      "order": 16,
+      "published": true,
+      "updatedAt": "2026-12-05T00:00:00.000Z"
+    },
+    {
+      "id": "gallery-17",
+      "src": "/images/gallery/gallery-17.webp",
+      "alt": "تصویر 17 از عملیات امداد خودرو، خودروبر و یدک‌کش در هشترود",
+      "caption": "",
+      "order": 17,
+      "published": true,
+      "updatedAt": "2026-12-05T00:00:00.000Z"
+    }
+  ]
 }

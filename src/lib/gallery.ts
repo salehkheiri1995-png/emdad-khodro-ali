@@ -1,16 +1,17 @@
-export type GalleryPhoto = {
-  src: string;
-  alt: string;
-};
+import type { GalleryPhoto } from "./types";
 
 /**
- * تصاویر واقعی ارسال‌شده از سوی مدیریت مجموعه.
- * برای افزودن یا جابه‌جایی عکس‌ها کافی است همین فهرست را ویرایش کنید.
+ * تصاویر پیش‌فرض گالری. اگر آیتمی در دیتابیس ثبت نشده باشد از این فهرست استفاده می‌شود.
+ * مدیریت تصاویر از پنل: /admin/gallery
  */
-export const galleryPhotos: GalleryPhoto[] = Array.from({ length: 17 }, (_, index) => {
+export const fallbackGalleryPhotos: GalleryPhoto[] = Array.from({ length: 17 }, (_, index) => {
   const n = index + 1;
   return {
+    id: `gallery-${n}`,
     src: `/images/gallery/gallery-${n}.webp`,
     alt: `تصویر ${n} از عملیات امداد خودرو، خودروبر و یدک‌کش در هشترود`,
+    caption: "",
+    order: n,
+    published: true,
   };
 });

@@ -4,7 +4,7 @@ import { Camera, PhoneCall } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
 import PersianPhone from "@/components/PersianPhone";
 import PhotoGallery from "@/components/PhotoGallery";
-import { getSettings } from "@/lib/data";
+import { getGallery, getSettings } from "@/lib/data";
 import { breadcrumbSchema } from "@/lib/schema";
 import { telHref } from "@/lib/utils";
 
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 export default async function GalleryPage() {
-  const settings = await getSettings();
+  const [settings, photos] = await Promise.all([getSettings(), getGallery()]);
 
   return (
     <>
@@ -57,7 +57,7 @@ export default async function GalleryPage() {
 
       <section className="section">
         <div className="container-x">
-          <PhotoGallery />
+          <PhotoGallery photos={photos} />
           <div className="mt-10 rounded-2xl border-2 border-amber/30 bg-cream p-6 text-center sm:p-8">
             <h2 className="text-xl font-black text-ink">خودرو شما هم نیاز به امداد دارد؟</h2>
             <p className="mx-auto mt-2 max-w-xl text-sm leading-7 text-ink/70">

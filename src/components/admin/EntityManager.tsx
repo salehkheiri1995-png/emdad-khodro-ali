@@ -28,6 +28,7 @@ type Props = {
   titleKey?: string;
   subtitleKey?: string;
   previewBase?: string;
+  imageKey?: string;
 };
 
 function defaults(fields: Field[]): Record<string, unknown> {
@@ -85,6 +86,7 @@ export default function EntityManager({
   titleKey = "title",
   subtitleKey = "slug",
   previewBase,
+  imageKey,
 }: Props) {
   const [items, setItems] = useState(initialItems);
   const [open, setOpen] = useState(false);
@@ -163,8 +165,13 @@ export default function EntityManager({
     <div>
       <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black text-ink">{title}</h1>
-          <p className="mt-1 text-sm text-ink/65">{description}</p>
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-2xl font-black text-ink">{title}</h1>
+            <span className="rounded-full bg-ink/5 px-2.5 py-1 text-[11px] font-bold text-ink/60">
+              {sorted.length.toLocaleString("fa-IR")} مورد
+            </span>
+          </div>
+          <p className="mt-1 max-w-2xl text-sm leading-6 text-ink/65">{description}</p>
         </div>
         <button type="button" onClick={startCreate} className="btn-primary">
           <Plus size={17} />
@@ -249,7 +256,17 @@ export default function EntityManager({
 
       <div className="card overflow-hidden">
         {sorted.length === 0 ? (
-          <p className="p-8 text-center text-sm text-ink/65">هنوز موردی ثبت نشده است.</p>
+          <div className="flex flex-col items-center px-6 py-14 text-center">
+            <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-amber/15 text-amber">
+              <Plus size={24} />
+            </span>
+            <p className="text-sm font-bold text-ink">هنوز موردی ثبت نشده است.</p>
+            <p className="mt-1 text-xs text-ink/60">برای شروع، اولین مورد را اضافه کنید.</p>
+            <button type="button" onClick={startCreate} className="btn-outline mt-5">
+              <Plus size={16} />
+              افزودن مورد جدید
+            </button>
+          </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] text-right text-sm">
@@ -264,10 +281,24 @@ export default function EntityManager({
               <tbody className="divide-y divide-ink/5">
                 {sorted.map((item) => (
                   <tr key={item.id} className="hover:bg-mist/50">
-                    <td className="max-w-[320px] px-5 py-4">
-                      <p className="truncate font-bold text-ink">{String(item[titleKey] ?? item.name ?? item.question ?? item.id)}</p>
+                    <td className="max-w-[340px] px-5 py-4">
+                      <div className="flex items-center gap-3">
+                        {imageKey ? (
+                          <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-ink/10 bg-mist">
+                            {String(item[imageKey] ?? "") ? (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img src={String(item[imageKey])} alt="" className="h-full w-full object-cover" />
+                            ) : (
+                              <span className="text-[9px] text-ink/40">بدون عکس</span>
+                            )}
+                          </span>
+                        ) : null}
+                        <p className="truncate font-bold text-ink">
+                          {String(item[titleKey] ?? item.name ?? item.question ?? item.id)}
+                        </p>
+                      </div>
                     </td>
-                    <td className="px-5 py-4 text-xs text-ink/65" dir="ltr">
+                    <td className="max-w-[260px] truncate px-5 py-4 text-xs text-ink/65" dir="ltr">
                       {String(item[subtitleKey] ?? item.category ?? item.duration ?? "—")}
                     </td>
                     <td className="px-5 py-4">

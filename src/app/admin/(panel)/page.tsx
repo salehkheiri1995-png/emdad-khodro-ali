@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, FileText, HelpCircle, MapPin, Package, Phone, Truck, Users } from "lucide-react";
+import { ArrowLeft, FileText, HelpCircle, Images, MapPin, Package, Phone, Truck, Users } from "lucide-react";
 import { getDb } from "@/lib/data";
 import { displayPhone, formatDate, telHref } from "@/lib/utils";
 
@@ -14,6 +14,7 @@ export default async function AdminDashboardPage() {
     { label: "کل درخواستها", value: db.leads.length, icon: Phone, color: "bg-navy/10 text-navy" },
     { label: "خدمات", value: db.services.length, icon: Truck, color: "bg-teal/10 text-teal" },
     { label: "مناطق", value: db.areas.length, icon: MapPin, color: "bg-navy/10 text-navy" },
+    { label: "تصاویر گالری", value: db.gallery.length, icon: Images, color: "bg-amber/15 text-amber" },
     { label: "مقالات", value: db.posts.length, icon: FileText, color: "bg-navy/10 text-navy" },
     { label: "سوالات متداول", value: db.faqs.length, icon: HelpCircle, color: "bg-amber/15 text-amber" },
     { label: "پکیجها", value: db.packages.length, icon: Package, color: "bg-teal/10 text-teal" },
@@ -74,6 +75,7 @@ export default async function AdminDashboardPage() {
             {[
               { href: "/admin/services", label: "افزودن یا ویرایش خدمات" },
               { href: "/admin/areas", label: "مدیریت مناطق تحت پوشش" },
+              { href: "/admin/gallery", label: "افزودن تصویر به گالری" },
               { href: "/admin/posts", label: "نوشتن مقاله جدید" },
               { href: "/admin/settings", label: "ویرایش شمارهها، لوگو و سئو" },
               { href: "/admin/packages", label: "مدیریت پکیجها" },

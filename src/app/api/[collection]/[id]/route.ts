@@ -12,6 +12,7 @@ const allowed = new Set<CollectionName>([
   "faqs",
   "areas",
   "packages",
+  "gallery",
   "leads",
 ]);
 

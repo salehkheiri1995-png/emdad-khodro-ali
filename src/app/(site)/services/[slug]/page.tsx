@@ -7,7 +7,7 @@ import IconBadge from "@/components/IconBadge";
 import JsonLd from "@/components/JsonLd";
 import LeadForm from "@/components/LeadForm";
 import PhotoGallery from "@/components/PhotoGallery";
-import { getAreas, getServiceBySlug, getServices, getSettings } from "@/lib/data";
+import { getAreas, getGallery, getServiceBySlug, getServices, getSettings } from "@/lib/data";
 import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
 import { displayPhone, telHref, whatsappHref } from "@/lib/utils";
 import { safeImageSrc } from "@/lib/images";
@@ -41,11 +41,12 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 
 export default async function ServiceDetailPage({ params }: Params) {
   const { slug } = await params;
-  const [service, services, settings, areas] = await Promise.all([
+  const [service, services, settings, areas, gallery] = await Promise.all([
     getServiceBySlug(slug),
     getServices(),
     getSettings(),
     getAreas(),
+    getGallery(),
   ]);
   if (!service) notFound();
 
@@ -159,7 +160,7 @@ export default async function ServiceDetailPage({ params }: Params) {
                   مشاهده گالری کامل
                 </Link>
               </div>
-              <PhotoGallery limit={4} />
+              <PhotoGallery photos={gallery} limit={4} />
             </div>
 
             <div className="mt-10">

@@ -21,7 +21,7 @@ import LeadForm from "@/components/LeadForm";
 import PhotoGallery from "@/components/PhotoGallery";
 import CoverageMap from "@/components/CoverageMap";
 import ServiceCard from "@/components/ServiceCard";
-import { getAreas, getFaqs, getPosts, getServices, getSettings } from "@/lib/data";
+import { getAreas, getFaqs, getGallery, getPosts, getServices, getSettings } from "@/lib/data";
 import { readingTime } from "@/lib/article";
 import { faqSchema } from "@/lib/schema";
 import { displayPhone, formatDate, telHref, toPersianDigits, whatsappHref } from "@/lib/utils";
@@ -32,12 +32,13 @@ import PersianPhone from "@/components/PersianPhone";
 export const revalidate = 300;
 
 export default async function HomePage() {
-  const [settings, services, areas, faqs, posts] = await Promise.all([
+  const [settings, services, areas, faqs, posts, gallery] = await Promise.all([
     getSettings(),
     getServices(),
     getAreas(),
     getFaqs(),
     getPosts(),
+    getGallery(),
   ]);
 
   return (
@@ -340,7 +341,7 @@ export default async function HomePage() {
               <ArrowLeft size={17} />
             </Link>
           </div>
-          <PhotoGallery limit={8} />
+          <PhotoGallery photos={gallery} limit={8} />
         </div>
       </section>
 

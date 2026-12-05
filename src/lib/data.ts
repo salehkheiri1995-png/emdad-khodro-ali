@@ -5,6 +5,7 @@ import type {
   CollectionName,
   Database,
   Faq,
+  GalleryPhoto,
   Lead,
   Package,
   Post,
@@ -86,6 +87,7 @@ function getAllItems(): Database {
     faqs: read<Faq>("faqs"),
     areas: read<Area>("areas"),
     packages: read<Package>("packages"),
+    gallery: read<GalleryPhoto>("gallery"),
     leads: read<Lead>("leads"),
     payments: read<Database["payments"][number]>("payments"),
   };
@@ -141,6 +143,13 @@ export async function getAreaBySlug(slug: string): Promise<Area | undefined> {
 
 export async function getPackages(): Promise<Package[]> {
   return rowsFor("packages").map((row) => parseRow<Package>(row)).filter(isPublishable);
+}
+
+export async function getGallery(includeUnpublished = false): Promise<GalleryPhoto[]> {
+  const items = rowsFor("gallery").map((row) => parseRow<GalleryPhoto>(row));
+  return (includeUnpublished ? items : items.filter(isPublishable)).sort(
+    (a, b) => a.order - b.order,
+  );
 }
 
 export async function getLeads(): Promise<Lead[]> {

@@ -12,6 +12,7 @@ const TITLES: Array<[string, string]> = [
   ["/admin/leads", "درخواست‌ها"],
   ["/admin/services", "خدمات"],
   ["/admin/areas", "مناطق"],
+  ["/admin/gallery", "گالری تصاویر"],
   ["/admin/posts", "مقالات"],
   ["/admin/faqs", "سوالات متداول"],
   ["/admin/packages", "پکیج‌ها"],
@@ -28,11 +29,13 @@ export default function AdminShell({
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const title =
-    TITLES.find(([prefix]) => pathname === prefix || pathname.startsWith(prefix + "/"))?.[1] ??
+    [...TITLES]
+      .sort((a, b) => b[0].length - a[0].length)
+      .find(([prefix]) => pathname === prefix || pathname.startsWith(prefix + "/"))?.[1] ??
     "پنل مدیریت";
 
   return (
-    <div className="min-h-screen bg-[#f1f4f8]">
+    <div className="min-h-screen bg-[#f1f4f8] bg-gradient-to-b from-[#f7f9fc] to-[#eef2f7]">
       <a
         href="#admin-main"
         className="sr-only focus:not-sr-only focus:fixed focus:right-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-amber focus:px-4 focus:py-2 focus:font-bold"
@@ -87,7 +90,7 @@ export default function AdminShell({
                 <Menu size={19} />
               </button>
               <div className="min-w-0">
-                <h1 className="truncate text-base font-black text-ink">{title}</h1>
+                <p className="truncate text-base font-black text-ink">{title}</p>
                 <p className="text-[11px] font-medium text-ink/50">{settings.businessName} — پنل مدیریت</p>
               </div>
             </div>
