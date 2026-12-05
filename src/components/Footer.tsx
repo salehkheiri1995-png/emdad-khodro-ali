@@ -86,6 +86,11 @@ export default function Footer({ settings }: { settings: Settings }) {
               </li>
             ))}
             <li>
+              <Link href="/gallery" className="transition-colors hover:text-amber">
+                گالری تصاویر
+              </Link>
+            </li>
+            <li>
               <Link href="/privacy" className="transition-colors hover:text-amber">
                 حریم خصوصی
               </Link>
@@ -147,7 +152,7 @@ export default function Footer({ settings }: { settings: Settings }) {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-x flex flex-col gap-2 py-5 text-xs sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-x flex flex-col gap-2 py-5 pb-24 text-xs sm:flex-row sm:items-center sm:justify-between lg:pb-5">
           <p>© {new Date().getFullYear()} {settings.businessName}. تمامی حقوق محفوظ است.</p>
           <p>سایت رسمی {settings.businessName} — هشترود و مسیرهای اطراف</p>
         </div>

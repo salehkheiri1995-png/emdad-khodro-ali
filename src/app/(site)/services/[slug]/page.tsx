@@ -6,6 +6,7 @@ import { ArrowLeft, CheckCircle2, PhoneCall } from "lucide-react";
 import IconBadge from "@/components/IconBadge";
 import JsonLd from "@/components/JsonLd";
 import LeadForm from "@/components/LeadForm";
+import PhotoGallery from "@/components/PhotoGallery";
 import { getAreas, getServiceBySlug, getServices, getSettings } from "@/lib/data";
 import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
 import { displayPhone, telHref, whatsappHref } from "@/lib/utils";
@@ -131,6 +132,34 @@ export default async function ServiceDetailPage({ params }: Params) {
                 <PhoneCall size={17} />
                 درخواست امداد فوری
               </a>
+            </div>
+
+            <div className="mt-10 rounded-2xl border border-ink/10 bg-white p-6 shadow-card">
+              <h3 className="text-lg font-black text-ink">مناطق تحت پوشش {service.title}</h3>
+              <p className="mt-2 text-sm leading-7 text-ink/65">
+                این خدمت در تمام مناطق زیر و مسیرهای بین آن‌ها به‌صورت شبانه‌روزی ارائه می‌شود:
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {areas.map((area) => (
+                  <Link
+                    key={area.id}
+                    href={`/areas/${area.slug}`}
+                    className="rounded-lg border border-amber/25 bg-cream px-3 py-1.5 text-xs font-bold text-ink transition-colors hover:border-amber hover:bg-amber/20"
+                  >
+                    امداد خودرو {area.name}
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-10">
+              <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+                <h3 className="text-xl font-black text-ink">تصاویر واقعی از عملیات امداد</h3>
+                <Link href="/gallery" className="text-sm font-bold text-royal hover:underline">
+                  مشاهده گالری کامل
+                </Link>
+              </div>
+              <PhotoGallery limit={4} />
             </div>
 
             <div className="mt-10">

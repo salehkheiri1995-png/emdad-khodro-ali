@@ -10,7 +10,8 @@ export type IconName =
   | "phone"
   | "map"
   | "fuel"
-  | "key";
+  | "key"
+  | "search";
 
 export interface Service {
   id: string;

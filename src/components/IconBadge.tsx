@@ -8,6 +8,7 @@ import {
   MapPin,
   PhoneCall,
   Route,
+  Search,
   ShieldCheck,
   Truck,
   Wrench,
@@ -28,6 +29,7 @@ const icons: Record<IconName, LucideIcon> = {
   map: MapPin,
   fuel: Fuel,
   key: KeyRound,
+  search: Search,
 };
 
 export default function IconBadge({

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, MapPin, PhoneCall } from "lucide-react";
+import CoverageMap from "@/components/CoverageMap";
 import JsonLd from "@/components/JsonLd";
 import PersianPhone from "@/components/PersianPhone";
 import { getAreas, getSettings } from "@/lib/data";
@@ -12,7 +13,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: "مناطق تحت پوشش امداد خودرو در هشترود و اطراف",
   description:
-    "امداد خودرو در هشترود، قره‌آغاج، نظرکهریزی، تیکمه‌داش، بستان‌آباد، قره چمن، مراغه و آزادراه پیامبر اعظم خدمات خودروبر، یدک‌کش و مکانیک سیار ارائه می‌دهد.",
+    "امداد خودرو در هشترود، آزادراه پیامبر اعظم، میانه، مراغه، نظرکهریزی، چارایماق، بستان‌آباد و قره چمن؛ خدمات خودروبر، یدک‌کش و مکانیک سیار شبانه‌روزی.",
   alternates: { canonical: "/areas" },
 };
 
@@ -86,6 +87,14 @@ export default async function AreasPage() {
               <PhoneCall size={17} />
               تماس با امداد
             </a>
+          </div>
+
+          <div className="mt-8">
+            <CoverageMap
+              latitude={settings.latitude}
+              longitude={settings.longitude}
+              label="هشترود، میانه، مراغه و مسیرهای اطراف"
+            />
           </div>
         </div>
       </section>

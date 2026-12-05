@@ -18,6 +18,8 @@ import {
 import FaqAccordion from "@/components/FaqAccordion";
 import JsonLd from "@/components/JsonLd";
 import LeadForm from "@/components/LeadForm";
+import PhotoGallery from "@/components/PhotoGallery";
+import CoverageMap from "@/components/CoverageMap";
 import ServiceCard from "@/components/ServiceCard";
 import { getAreas, getFaqs, getPosts, getServices, getSettings } from "@/lib/data";
 import { readingTime } from "@/lib/article";
@@ -61,19 +63,19 @@ export default async function HomePage() {
         />
 
         <div className="container-x relative py-14 sm:py-20 lg:py-24">
-          <div className="max-w-2xl rounded-3xl border border-white/70 bg-white/80 p-6 shadow-[0_30px_80px_-40px_rgba(11,27,43,0.45)] backdrop-blur-md sm:p-8">
+          <div className="max-w-2xl rounded-3xl border border-white/70 bg-white/90 p-6 shadow-[0_30px_80px_-40px_rgba(11,27,43,0.45)] backdrop-blur-sm sm:bg-white/80 sm:p-8 sm:backdrop-blur-md">
             <span className="inline-flex items-center gap-2 rounded-full border border-amber/40 bg-white/90 px-4 py-2 text-xs font-bold text-ink shadow-sm">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-amber" />
               </span>
-              {settings.businessName} — پاسخگویی ۲۴ ساعته
+              {settings.businessName} — شبانه‌روزی در کنار شما
             </span>
 
             <h1 className="mt-6 font-display text-[2.1rem] font-black leading-[1.45] tracking-tight text-ink sm:text-5xl sm:leading-[1.35] lg:text-[3.35rem]">
               هر کجای جاده که بمانید،
               <span className="relative mt-2 block w-fit text-amber">
-                همان‌جا به دادتان می‌رسیم
+                ما کنار شما هستیم!
                 <span
                   className="absolute inset-x-0 -bottom-1 h-2 -skew-x-6 rounded-full bg-amber/40 sm:h-2.5"
                   aria-hidden="true"
@@ -85,8 +87,12 @@ export default async function HomePage() {
               {settings.heroText}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href={telHref(settings.phonePrimary)} className="btn-royal text-base">
+            <p className="mt-3 max-w-xl text-sm font-semibold leading-7 text-ink/60">
+              پوشش خدمات: هشترود، آزادراه پیامبر اعظم، میانه، مراغه، نظرکهریزی، چارایماق، بستان‌آباد و قره چمن.
+            </p>
+
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <a href={telHref(settings.phonePrimary)} className="btn-primary text-base">
                 <PhoneCall size={19} />
                 تماس فوری با <PersianPhone value={settings.phonePrimary} />
               </a>
@@ -96,7 +102,7 @@ export default async function HomePage() {
               </a>
             </div>
 
-            <ul className="mt-9 flex flex-wrap gap-x-7 gap-y-3 text-sm font-semibold text-ink/70">
+            <ul className="mt-8 flex flex-wrap gap-x-7 gap-y-3 text-sm font-semibold text-ink/70">
               {["اعزام سریع به محل", "حمل ایمن و اصولی", "پوشش شهری و بین‌شهری"].map((item) => (
                 <li key={item} className="inline-flex items-center gap-2">
                   <CheckCircle2 size={17} className="text-amber" />
@@ -116,7 +122,7 @@ export default async function HomePage() {
               شماره امداد خودرو {settings.city}
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-ink/65 sm:text-base">
-              برای دریافت خدمات فوری امداد خودرو در {settings.city}، قره چمن، مراغه و مسیرهای اطراف، همین حالا تماس بگیرید.
+              برای دریافت خدمات فوری امداد خودرو در {settings.city}، میانه، مراغه، چارایماق، قره چمن و مسیرهای اطراف، همین حالا تماس بگیرید.
             </p>
             <a
               href={telHref(settings.phonePrimary)}
@@ -292,7 +298,7 @@ export default async function HomePage() {
             </span>
             <h2 className="text-3xl font-black tracking-tight text-ink sm:text-4xl">همیشه نزدیک شما</h2>
             <p className="mx-auto mt-4 max-w-2xl text-ink/70">
-              اعزام شبانه‌روزی در هشترود، قره چمن، مراغه، آزادراه پیامبر اعظم و مسیرهای اطراف.
+              اعزام شبانه‌روزی در هشترود، میانه، مراغه، چارایماق، قره چمن، آزادراه پیامبر اعظم و مسیرهای اطراف.
             </p>
           </div>
           <div className="mt-9 flex flex-wrap justify-center gap-3">
@@ -307,10 +313,37 @@ export default async function HomePage() {
               </Link>
             ))}
           </div>
+          <div className="mt-12">
+            <CoverageMap latitude={settings.latitude} longitude={settings.longitude} label="هشترود، میانه، مراغه و مسیرهای اطراف" />
+          </div>
         </div>
       </section>
 
-      {/* ── فرایند درخواست ──────────────────────────────────────── */}
+      {/* ── گالری تصاویر واقعی ──────────────────────────────────── */}
+      <section className="section bg-white">
+        <div className="container-x">
+          <div className="mb-9 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <span className="eyebrow">
+                <span className="h-px w-7 bg-amber" />
+                تصاویر واقعی
+              </span>
+              <h2 className="text-3xl font-black tracking-tight text-ink sm:text-4xl">
+                نگاهی به عملیات امداد ما
+              </h2>
+              <p className="mt-3 max-w-2xl text-ink/65">
+                تصاویر واقعی خودروبر، یدک‌کش، مکانیک سیار و تجهیزات امداد در مسیرهای هشترود و جاده‌های اطراف.
+              </p>
+            </div>
+            <Link href="/gallery" className="btn-outline w-fit">
+              مشاهده همه تصاویر
+              <ArrowLeft size={17} />
+            </Link>
+          </div>
+          <PhotoGallery limit={8} />
+        </div>
+      </section>
+
       <section className="section bg-white">
         <div className="container-x">
           <div className="text-center">
@@ -448,7 +481,7 @@ export default async function HomePage() {
                   <div className="h-px bg-white/10" />
                   <div className="flex items-center justify-between gap-4">
                     <span className="text-sm text-white/60">محدوده خدمت رسانی</span>
-                    <span className="text-left text-sm font-bold">هشترود، قره چمن، مراغه و مسیرهای اطراف</span>
+                    <span className="text-left text-sm font-bold">هشترود، میانه، مراغه، چارایماق، قره چمن و مسیرهای اطراف</span>
                   </div>
                   <div className="h-px bg-white/10" />
                   <a href={telHref(settings.phonePrimary)} className="flex items-center gap-3 text-2xl font-black text-amber" dir="ltr">

@@ -64,20 +64,20 @@ export default function Header({ settings }: { settings: Settings }) {
       </div>
 
       <div className="border-b border-ink/5 bg-white/95 backdrop-blur-lg">
-        <div className="container-x flex h-[72px] items-center justify-between gap-4">
-          <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-            <span className="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl bg-ink text-amber shadow-md">
+        <div className="container-x flex h-[78px] items-center justify-between gap-3 sm:h-[84px] sm:gap-4">
+          <Link href="/" className="flex shrink-0 items-center gap-2.5 sm:gap-3" onClick={() => setOpen(false)}>
+            <span className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-ink text-amber shadow-md ring-1 ring-amber/30 sm:h-16 sm:w-16">
               {settings.logo ? (
                 <Image
                   src={safeImageSrc(settings.logo, "/images/logo-round.webp")}
                   alt={settings.businessName}
-                  width={44}
-                  height={44}
-                  className="h-full w-full object-contain p-1"
+                  width={64}
+                  height={64}
+                  className="h-full w-full object-contain p-1.5"
                   priority
                 />
               ) : (
-                <svg viewBox="0 0 40 40" className="h-7 w-7" aria-hidden="true">
+                <svg viewBox="0 0 40 40" className="h-8 w-8" aria-hidden="true">
                   <path
                     d="M8 27h24M11 27l2-8h14l2 8M13 19l3-5h8l3 5"
                     fill="none"
@@ -92,8 +92,12 @@ export default function Header({ settings }: { settings: Settings }) {
               )}
             </span>
             <span className="leading-tight">
-              <span className="block text-base font-black text-ink">{settings.businessName}</span>
-              <span className="block text-[11px] font-medium text-ink/65">{settings.tagline}</span>
+              <span className="block text-[15px] font-black text-ink sm:text-lg lg:text-xl">
+                {settings.businessName}
+              </span>
+              <span className="mt-0.5 block text-[10px] font-semibold text-ink/60 sm:text-[11px]">
+                {settings.tagline}
+              </span>
             </span>
           </Link>
 
