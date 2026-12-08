@@ -216,7 +216,7 @@ export default function LeadForm({ services, compact = false }: { services: Serv
         )}
         {locationError && <p className="mt-2 text-[11px] leading-5 text-danger">{locationError}</p>}
         {!location && !locationError && (
-          <p className="mt-2 text-[11px] leading-5 text-ink/55">
+          <p className="mt-2 text-[11px] leading-5 text-ink/75">
             با ثبت موقعیت، اعزام امدادگر سریع‌تر و دقیق‌تر انجام می‌شود.
           </p>
         )}

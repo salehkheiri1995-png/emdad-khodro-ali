@@ -46,7 +46,7 @@ export default async function ContactPage() {
           <div className="space-y-5">
             <div className="card p-6">
               <h2 className="flex items-center gap-2 text-lg font-black text-ink">
-                <PhoneCall size={20} className="text-amber" />
+                <PhoneCall size={20} className="text-amber-700" />
                 شماره تماس امداد
               </h2>
               <div className="mt-4 space-y-2">
@@ -79,18 +79,18 @@ export default async function ContactPage() {
               <h2 className="text-lg font-black text-ink">اطلاعات تماس</h2>
               <ul className="mt-4 space-y-4 text-sm">
                 <li className="flex gap-3">
-                  <MapPin size={18} className="mt-0.5 shrink-0 text-amber" />
+                  <MapPin size={18} className="mt-0.5 shrink-0 text-amber-700" />
                   <a href={settings.mapUrl} target="_blank" rel="noopener noreferrer" className="leading-6 text-ink/65 hover:text-ink">
                     {settings.address}
                   </a>
                 </li>
                 <li className="flex gap-3">
-                  <Clock3 size={18} className="mt-0.5 shrink-0 text-amber" />
+                  <Clock3 size={18} className="mt-0.5 shrink-0 text-amber-700" />
                   <span className="leading-6 text-ink/65">{settings.hours}</span>
                 </li>
                 {settings.email && (
                   <li className="flex gap-3">
-                    <Mail size={18} className="mt-0.5 shrink-0 text-amber" />
+                    <Mail size={18} className="mt-0.5 shrink-0 text-amber-700" />
                     <a href={`mailto:${settings.email}`} dir="ltr" className="leading-6 text-ink/65 hover:text-ink">
                       {settings.email}
                     </a>

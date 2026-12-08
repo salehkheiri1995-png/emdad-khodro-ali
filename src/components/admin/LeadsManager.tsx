@@ -7,7 +7,7 @@ import { cn, displayPhone, formatDate, telHref } from "@/lib/utils";
 import type { Lead, LeadStatus } from "@/lib/types";
 
 const statuses: Array<{ value: LeadStatus; label: string; className: string }> = [
-  { value: "new", label: "جدید", className: "bg-amber/15 text-amber" },
+  { value: "new", label: "جدید", className: "bg-amber/15 text-amber-700" },
   { value: "contacted", label: "تماس گرفته شد", className: "bg-navy/10 text-navy" },
   { value: "done", label: "انجام شد", className: "bg-teal/10 text-teal" },
 ];

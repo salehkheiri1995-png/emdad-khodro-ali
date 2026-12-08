@@ -19,7 +19,7 @@ export default function CoverageMap({
     <div className="overflow-hidden rounded-3xl border-2 border-amber/30 bg-white shadow-card">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/10 px-5 py-4">
         <span className="inline-flex items-center gap-2 text-sm font-black text-ink">
-          <MapPin size={17} className="text-amber" />
+          <MapPin size={17} className="text-amber-700" />
           محدوده خدمات‌رسانی — {label}
         </span>
         <a

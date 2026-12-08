@@ -14,7 +14,7 @@ export default function ServiceCard({ service }: { service: Service }) {
         aria-hidden="true"
       />
       <span
-        className="absolute left-4 top-4 flex h-8 w-8 items-center justify-center rounded-full border border-amber/25 bg-white text-amber opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        className="absolute left-4 top-4 flex h-8 w-8 items-center justify-center rounded-full border border-amber/25 bg-white text-amber-700 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
         aria-hidden="true"
       >
         <ArrowLeft size={15} />
@@ -24,7 +24,7 @@ export default function ServiceCard({ service }: { service: Service }) {
       </span>
       <h3 className="relative text-lg font-extrabold text-ink">{service.title}</h3>
       <p className="relative mt-2 flex-1 text-sm leading-7 text-ink/65">{service.summary}</p>
-      <span className="relative mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-amber transition-colors group-hover:text-ink">
+      <span className="relative mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-amber-700 transition-colors group-hover:text-ink">
         مشاهده جزئیات
         <ArrowLeft size={16} className="transition-transform group-hover:-translate-x-1" />
       </span>

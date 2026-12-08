@@ -176,7 +176,7 @@ export default async function ServiceDetailPage({ params }: Params) {
                 {settings.phones.map((phone) => (
                   <a key={phone} href={telHref(phone)} className="flex items-center justify-between rounded-xl bg-mist px-4 py-3 text-sm font-bold text-ink hover:bg-amber/15" dir="ltr">
                     <span>{displayPhone(phone)}</span>
-                    <PhoneCall size={16} className="text-amber" />
+                    <PhoneCall size={16} className="text-amber-700" />
                   </a>
                 ))}
               </div>

@@ -98,11 +98,11 @@ export default function TrackForm({
 
         <dl className="mt-6 grid gap-3 rounded-xl bg-mist p-4 text-xs sm:grid-cols-2">
           <div>
-            <dt className="font-bold text-ink/55">خدمت درخواستی</dt>
+            <dt className="font-bold text-ink/75">خدمت درخواستی</dt>
             <dd className="mt-1 font-bold text-ink">{result.service || "نامشخص"}</dd>
           </div>
           <div>
-            <dt className="font-bold text-ink/55">تاریخ ثبت</dt>
+            <dt className="font-bold text-ink/75">تاریخ ثبت</dt>
             <dd className="mt-1 font-bold text-ink">{formatDate(result.createdAt)}</dd>
           </div>
         </dl>

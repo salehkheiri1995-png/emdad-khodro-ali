@@ -10,13 +10,13 @@ export default async function AdminDashboardPage() {
   const newLeads = db.leads.filter((lead) => lead.status === "new").length;
 
   const stats = [
-    { label: "درخواست جدید", value: newLeads, icon: Users, color: "bg-amber/15 text-amber" },
+    { label: "درخواست جدید", value: newLeads, icon: Users, color: "bg-amber/15 text-amber-700" },
     { label: "کل درخواستها", value: db.leads.length, icon: Phone, color: "bg-navy/10 text-navy" },
     { label: "خدمات", value: db.services.length, icon: Truck, color: "bg-teal/10 text-teal" },
     { label: "مناطق", value: db.areas.length, icon: MapPin, color: "bg-navy/10 text-navy" },
-    { label: "تصاویر گالری", value: db.gallery.length, icon: Images, color: "bg-amber/15 text-amber" },
+    { label: "تصاویر گالری", value: db.gallery.length, icon: Images, color: "bg-amber/15 text-amber-700" },
     { label: "مقالات", value: db.posts.length, icon: FileText, color: "bg-navy/10 text-navy" },
-    { label: "سوالات متداول", value: db.faqs.length, icon: HelpCircle, color: "bg-amber/15 text-amber" },
+    { label: "سوالات متداول", value: db.faqs.length, icon: HelpCircle, color: "bg-amber/15 text-amber-700" },
     { label: "پکیجها", value: db.packages.length, icon: Package, color: "bg-teal/10 text-teal" },
   ];
 

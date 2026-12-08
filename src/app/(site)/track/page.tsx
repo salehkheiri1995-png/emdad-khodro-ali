@@ -69,7 +69,7 @@ export default async function TrackPage({ searchParams }: Props) {
 
             <div className="card p-6">
               <h2 className="flex items-center gap-2 text-lg font-black text-ink">
-                <MapPin size={19} className="text-amber" />
+                <MapPin size={19} className="text-amber-700" />
                 تماس مستقیم
               </h2>
               <p className="mt-3 text-sm leading-7 text-ink/65">

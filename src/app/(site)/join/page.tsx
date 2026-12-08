@@ -58,7 +58,7 @@ export default function JoinPage() {
             <div className="grid gap-4 sm:grid-cols-2">
               {benefits.map((item) => (
                 <div key={item.title} className="card p-5">
-                  <item.icon size={22} className="text-amber" />
+                  <item.icon size={22} className="text-amber-700" />
                   <h2 className="mt-3 text-sm font-black text-ink">{item.title}</h2>
                   <p className="mt-1 text-xs leading-6 text-ink/65">{item.text}</p>
                 </div>

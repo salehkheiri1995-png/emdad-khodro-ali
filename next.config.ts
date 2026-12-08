@@ -95,6 +95,11 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
   output: "standalone",
+  experimental: {
+    // Inline the compiled Tailwind CSS into the rendered HTML so the
+    // stylesheet no longer blocks the first paint (App Router).
+    inlineCss: true,
+  },
   // Trailing slashes are normalised in middleware so legacy WordPress URLs
   // reach their new destination in a single redirect.
   skipTrailingSlashRedirect: true,

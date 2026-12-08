@@ -126,7 +126,7 @@ export default async function AreaPage({ params }: Params) {
                     <ul className="mt-3 space-y-2 text-sm leading-6 text-ink/70">
                       {area.landmarks.map((landmark) => (
                         <li key={landmark} className="flex items-start gap-2">
-                          <MapPin size={16} className="mt-1 shrink-0 text-amber" />
+                          <MapPin size={16} className="mt-1 shrink-0 text-amber-700" />
                           {landmark}
                         </li>
                       ))}
@@ -153,7 +153,7 @@ export default async function AreaPage({ params }: Params) {
                 {settings.phones.slice(0, 3).map((phone) => (
                   <a key={phone} href={telHref(phone)} className="flex items-center justify-between rounded-xl bg-mist px-4 py-3 text-sm font-bold text-ink hover:bg-amber/15" dir="ltr">
                     {displayPhone(phone)}
-                    <PhoneCall size={16} className="text-amber" />
+                    <PhoneCall size={16} className="text-amber-700" />
                   </a>
                 ))}
               </div>

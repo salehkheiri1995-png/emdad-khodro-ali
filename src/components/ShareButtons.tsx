@@ -25,7 +25,7 @@ export default function ShareButtons({ title }: { title: string }) {
 
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-ink/55">
+      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-ink/75">
         <Share2 size={14} />
         اشتراک‌گذاری:
       </span>

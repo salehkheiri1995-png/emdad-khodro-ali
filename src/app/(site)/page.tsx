@@ -50,6 +50,8 @@ export default async function HomePage() {
           alt={`${settings.businessName} — ${settings.tagline}`}
           fill
           priority
+          fetchPriority="high"
+          loading="eager"
           sizes="100vw"
           className="object-cover object-center"
         />
@@ -75,7 +77,7 @@ export default async function HomePage() {
 
             <h1 className="mt-6 font-display text-[2.1rem] font-black leading-[1.45] tracking-tight text-ink sm:text-5xl sm:leading-[1.35] lg:text-[3.35rem]">
               هر کجای جاده که بمانید،
-              <span className="relative mt-2 block w-fit text-amber">
+              <span className="relative mt-2 block w-fit text-amber-800">
                 ما کنار شما هستیم!
                 <span
                   className="absolute inset-x-0 -bottom-1 h-2 -skew-x-6 rounded-full bg-amber/40 sm:h-2.5"
@@ -106,7 +108,7 @@ export default async function HomePage() {
             <ul className="mt-8 flex flex-wrap gap-x-7 gap-y-3 text-sm font-semibold text-ink/70">
               {["اعزام سریع به محل", "حمل ایمن و اصولی", "پوشش شهری و بین‌شهری"].map((item) => (
                 <li key={item} className="inline-flex items-center gap-2">
-                  <CheckCircle2 size={17} className="text-amber" />
+                  <CheckCircle2 size={17} className="text-amber-700" />
                   {item}
                 </li>
               ))}
@@ -119,7 +121,7 @@ export default async function HomePage() {
       <section className="bg-white pb-2 pt-10 sm:pt-14">
         <div className="container-x">
           <div className="gold-frame mx-auto max-w-3xl px-6 py-9 text-center sm:px-10 sm:py-10">
-            <h2 className="text-2xl font-black text-amber sm:text-3xl">
+            <h2 className="text-2xl font-black text-amber-800 sm:text-3xl">
               شماره امداد خودرو {settings.city}
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-ink/65 sm:text-base">
@@ -148,7 +150,7 @@ export default async function HomePage() {
             { value: toPersianDigits(String(areas.length)), label: "منطقه و مسیر تحت پوشش" },
           ].map((stat) => (
             <div key={stat.label} className="flex items-center justify-center gap-4 px-2 sm:justify-start">
-              <span className="text-3xl font-black text-amber">{stat.value}</span>
+              <span className="text-3xl font-black text-amber-800">{stat.value}</span>
               <span className="text-sm font-semibold leading-6 text-ink/65">{stat.label}</span>
             </div>
           ))}
@@ -158,7 +160,7 @@ export default async function HomePage() {
       {/* ── دسترسی سریع ─────────────────────────────────────────── */}
       <section className="bg-white py-8">
         <div className="container-x">
-          <p className="mb-4 text-xs font-black text-ink/55">دسترسی سریع</p>
+          <p className="mb-4 text-xs font-black text-ink/75">دسترسی سریع</p>
           <div className="grid gap-4 sm:grid-cols-3">
             {[
               {
@@ -190,7 +192,7 @@ export default async function HomePage() {
                   href={item.href}
                   className="group flex items-center gap-4 rounded-2xl border border-amber/25 bg-white p-5 transition-colors hover:border-amber hover:bg-cream"
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber/15 text-amber transition-colors group-hover:bg-amber group-hover:text-ink">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber/15 text-amber-700 transition-colors group-hover:bg-amber group-hover:text-ink">
                     <item.icon size={20} />
                   </span>
                   <span>
@@ -248,7 +250,7 @@ export default async function HomePage() {
                 { icon: ShieldCheck, title: "ایمنی", text: "رعایت اصول امداد جاده‌ای" },
               ].map((item) => (
                 <div key={item.title} className="rounded-xl border border-amber/25 bg-white p-4">
-                  <item.icon size={22} className="mb-3 text-amber" />
+                  <item.icon size={22} className="mb-3 text-amber-700" />
                   <h3 className="text-sm font-black text-ink">{item.title}</h3>
                   <p className="mt-1 text-xs leading-5 text-ink/65">{item.text}</p>
                 </div>
@@ -263,7 +265,7 @@ export default async function HomePage() {
           <div className="relative overflow-hidden rounded-3xl border-2 border-amber/40 bg-cream p-8 text-ink sm:p-10">
             <div className="absolute -left-16 -top-16 h-48 w-48 rounded-full bg-amber/15 blur-2xl" aria-hidden="true" />
             <div className="relative">
-              <Truck size={54} strokeWidth={1.2} className="mb-8 text-amber" />
+              <Truck size={54} strokeWidth={1.2} className="mb-8 text-amber-700" />
               <h3 className="text-2xl font-black">برای هر شرایطی، یک راه‌حل مطمئن</h3>
               <p className="mt-3 text-sm leading-7 text-ink/65">
                 خودرو روشن نمی‌شود؟ در جاده متوقف شده‌اید؟ نیاز به حمل ایمن خودرو دارید؟ تیم {settings.businessName} با تجهیزات مناسب به محل شما اعزام می‌شود.
@@ -275,7 +277,7 @@ export default async function HomePage() {
                   "هماهنگی شفاف هزینه پیش از حرکت",
                 ].map((item) => (
                   <div key={item} className="flex items-start gap-3 text-sm font-medium text-ink/80">
-                    <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-amber" />
+                    <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-amber-700" />
                     {item}
                   </div>
                 ))}
@@ -309,7 +311,7 @@ export default async function HomePage() {
                 href={`/areas/${area.slug}`}
                 className="inline-flex items-center gap-2 rounded-xl border border-amber/30 bg-white px-4 py-3 text-sm font-bold text-ink transition-all hover:-translate-y-0.5 hover:border-amber hover:bg-cream hover:shadow-card"
               >
-                <MapPin size={16} className="text-amber" />
+                <MapPin size={16} className="text-amber-700" />
                 {area.name}
               </Link>
             ))}
@@ -389,7 +391,7 @@ export default async function HomePage() {
               پاسخ سوالاتی که پیش از درخواست امداد برای رانندگان پیش می‌آید.
             </p>
             <div className="mt-8 rounded-2xl border-2 border-amber/40 bg-cream p-6">
-              <PhoneCall size={26} className="mb-4 text-amber" />
+              <PhoneCall size={26} className="mb-4 text-amber-700" />
               <p className="text-sm leading-7 text-ink/70">سوال دیگری دارید؟ با امداد تماس بگیرید.</p>
               <a href={telHref(settings.phonePrimary)} className="mt-4 inline-block text-xl font-black text-ink" dir="ltr">
                 {displayPhone(settings.phonePrimary)}

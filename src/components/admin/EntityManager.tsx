@@ -257,7 +257,7 @@ export default function EntityManager({
       <div className="card overflow-hidden">
         {sorted.length === 0 ? (
           <div className="flex flex-col items-center px-6 py-14 text-center">
-            <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-amber/15 text-amber">
+            <span className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-amber/15 text-amber-700">
               <Plus size={24} />
             </span>
             <p className="text-sm font-bold text-ink">هنوز موردی ثبت نشده است.</p>

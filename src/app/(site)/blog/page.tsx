@@ -81,7 +81,7 @@ export default async function BlogPage() {
                       )}
                     </div>
                     <div className="flex flex-1 flex-col p-5">
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-ink/55">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-semibold text-ink/75">
                         <span>{formatDate(post.date)}</span>
                         <span className="inline-flex items-center gap-1">
                           <Clock3 size={12} />

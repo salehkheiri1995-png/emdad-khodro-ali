@@ -61,7 +61,7 @@ export default async function AboutPage() {
                 { icon: BadgeCheck, title: "شفافیت", text: "اعلام هزینه پیش از اعزام" },
               ].map((item) => (
                 <div key={item.title} className="card p-5">
-                  <item.icon size={24} className="mb-3 text-amber" />
+                  <item.icon size={24} className="mb-3 text-amber-700" />
                   <h3 className="text-base font-black text-ink">{item.title}</h3>
                   <p className="mt-1 text-xs leading-5 text-ink/65">{item.text}</p>
                 </div>

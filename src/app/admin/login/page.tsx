@@ -41,7 +41,7 @@ export default async function AdminLoginPage() {
           <LoginForm />
         </div>
         <p className="mt-5 text-center text-xs text-white/60">
-          <Link href="/" className="hover:text-amber">بازگشت به سایت</Link>
+          <Link href="/" className="hover:text-amber-700">بازگشت به سایت</Link>
         </p>
       </div>
     </div>

@@ -51,12 +51,12 @@ export default function Header({ settings }: { settings: Settings }) {
               <Link
                 key={link.href}
                 href={link.href}
-                className="hidden transition-colors hover:text-amber lg:inline"
+                className="hidden transition-colors hover:text-amber-700 lg:inline"
               >
                 {link.label}
               </Link>
             ))}
-            <a href={telHref(settings.phonePrimary)} className="font-bold text-ink transition-colors hover:text-amber">
+            <a href={telHref(settings.phonePrimary)} className="font-bold text-ink transition-colors hover:text-amber-700">
               تماس فوری: <PersianPhone value={settings.phonePrimary} />
             </a>
           </div>

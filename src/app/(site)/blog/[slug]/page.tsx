@@ -201,7 +201,7 @@ export default async function BlogPostPage({ params }: Params) {
                       </span>
                     )}
                     <span className="min-w-0">
-                      <span className="block text-[11px] font-semibold text-ink/55">{formatDate(item.date)}</span>
+                      <span className="block text-[11px] font-semibold text-ink/75">{formatDate(item.date)}</span>
                       <span className="mt-1 line-clamp-2 block text-sm font-bold leading-6 text-ink group-hover:text-navy">
                         {item.title}
                       </span>
