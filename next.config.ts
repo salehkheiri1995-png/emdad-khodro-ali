@@ -8,12 +8,12 @@ const csp = [
   "form-action 'self'",
   "frame-ancestors 'none'",
   "object-src 'none'",
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com" +
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com" +
     (isDev ? " 'unsafe-eval'" : ""),
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com" +
+  "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://cloudflareinsights.com" +
     (isDev ? " ws: wss:" : ""),
   "frame-src 'self' https://www.google.com https://maps.google.com",
   "manifest-src 'self'",
@@ -29,6 +29,11 @@ const securityHeaders = [
     key: "Permissions-Policy",
     value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
   },
+  // Disable the legacy Flash/PDF cross-domain policy lookup (IE/Edge legacy).
+  { key: "X-Permitted-Cross-Domain-Policies", value: "none" },
+  // The old XSS auditor is removed from modern browsers and its heuristic mode
+  // can introduce new XSS vectors; "0" is the OWASP-recommended value.
+  { key: "X-XSS-Protection", value: "0" },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
   { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
   { key: "Origin-Agent-Cluster", value: "?1" },
