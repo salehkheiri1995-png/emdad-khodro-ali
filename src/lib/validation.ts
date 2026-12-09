@@ -75,6 +75,7 @@ export const paymentCreateSchema = z.object({
 
 export const serviceSchema = z.object({
   title: requiredText(2, 120),
+  h1: text(200).default(""),
   slug: slugSchema,
   summary: text(500).default(""),
   details: text(8000).default(""),
@@ -121,6 +122,9 @@ export const areaSchema = z.object({
   name: requiredText(2, 120),
   slug: slugSchema,
   description: text(3000).default(""),
+  h1: text(200).default(""),
+  content: text(20000).default(""),
+  seoDescription: text(400).default(""),
   routes: z.array(z.string().trim().min(1).max(200)).max(20).default([]),
   landmarks: z.array(z.string().trim().min(1).max(200)).max(20).default([]),
   published: z.boolean().default(true),

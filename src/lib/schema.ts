@@ -1,5 +1,5 @@
 import { siteUrl } from "./utils";
-import type { Area, Faq, Post, Service, Settings } from "./types";
+import type { Area, Post, Service, Settings } from "./types";
 
 function absolute(path: string): string {
   if (!path) return `${siteUrl()}/og.png`;
@@ -8,7 +8,11 @@ function absolute(path: string): string {
 }
 
 function areaServed(areas: Area[] = []) {
-  return areas.map((area) => ({ "@type": "City", name: area.name }));
+  return areas.map((area) => ({
+    "@type": "City",
+    name: area.name,
+    containedInPlace: { "@type": "AdministrativeArea", name: "آذربایجان شرقی" },
+  }));
 }
 
 export function localBusinessSchema(settings: Settings, areas: Area[] = []) {
@@ -21,10 +25,10 @@ export function localBusinessSchema(settings: Settings, areas: Area[] = []) {
 
   return {
     "@context": "https://schema.org",
-    "@type": "AutoRepair",
+    "@type": ["AutoRepair", "LocalBusiness"],
     "@id": `${siteUrl()}/#organization`,
     name: settings.businessName,
-    alternateName: "امداد خودرو شبانه‌روزی هشترود",
+    alternateName: ["امداد افشین", "امداد خودرو شبانه‌روزی هشترود"],
     description: settings.description,
     url: siteUrl(),
     telephone: settings.phonePrimary,
@@ -130,7 +134,7 @@ export function serviceSchema(service: Service, settings: Settings, areas: Area[
   };
 }
 
-export function faqSchema(items: Faq[]) {
+export function faqSchema(items: Array<{ question: string; answer: string }>) {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",

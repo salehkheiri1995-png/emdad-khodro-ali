@@ -301,7 +301,27 @@ export default async function HomePage() {
             </span>
             <h2 className="text-3xl font-black tracking-tight text-ink sm:text-4xl">همیشه نزدیک شما</h2>
             <p className="mx-auto mt-4 max-w-2xl text-ink/70">
-              اعزام شبانه‌روزی در هشترود، میانه، مراغه، چارایماق، قره چمن، آزادراه پیامبر اعظم و مسیرهای اطراف.
+              اعزام شبانه‌روزی در{" "}
+              {[
+                ["hashtrod", "هشترود"],
+                ["mianeh", "میانه"],
+                ["maragheh", "مراغه"],
+                ["bostanabad", "بستان‌آباد"],
+                ["charaimaq", "چارایماق"],
+                ["ghareh-chaman", "قره چمن"],
+                ["payambar-azam-highway", "آزادراه پیامبر اعظم"],
+              ].map(([slug, name], index) => (
+                <span key={slug}>
+                  {index > 0 ? "، " : ""}
+                  <Link
+                    href={`/areas/${slug}`}
+                    className="font-bold text-navy underline underline-offset-4 hover:text-ink"
+                  >
+                    {name}
+                  </Link>
+                </span>
+              ))}{" "}
+              و مسیرهای اطراف.
             </p>
           </div>
           <div className="mt-9 flex flex-wrap justify-center gap-3">

@@ -5,11 +5,15 @@ import { ArrowLeft, CheckCircle2, MapPin, PhoneCall } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
 import ServiceCard from "@/components/ServiceCard";
 import { getAreaBySlug, getAreas, getServices, getSettings } from "@/lib/data";
-import { breadcrumbSchema } from "@/lib/schema";
+import { breadcrumbSchema, faqSchema } from "@/lib/schema";
 import { displayPhone, telHref, whatsappHref } from "@/lib/utils";
 import PersianPhone from "@/components/PersianPhone";
 
 export const revalidate = 300;
+
+function serviceLabel(title: string): string {
+  return title.replace(/هشترود/g, "").replace(/\s{2,}/g, " ").trim();
+}
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -22,15 +26,19 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const area = await getAreaBySlug(slug);
   if (!area) return { title: "منطقه پیدا نشد" };
+  const title = area.h1 || `امداد خودرو و یدک کش در ${area.name}`;
+  const description =
+    area.seoDescription ||
+    `امداد خودرو شبانه‌روزی در ${area.name}: خودروبر، یدک‌کش، مکانیک سیار، باتری به باتری و پنچرگیری. ${area.description}`;
   return {
-    title: `امداد خودرو در ${area.name} | خودروبر و مکانیک سیار`,
-    description: `امداد خودرو شبانه‌روزی در ${area.name}: خودروبر، یدک‌کش، مکانیک سیار، باتری به باتری و پنچرگیری. ${area.description}`,
+    title: { absolute: `${title} | خودروبر و مکانیک سیار` },
+    description,
     alternates: { canonical: `/areas/${area.slug}` },
     openGraph: {
-      title: `امداد خودرو در ${area.name}`,
-      description: `خودروبر، یدک‌کش و مکانیک سیار شبانه‌روزی در ${area.name}.`,
+      title,
+      description: area.seoDescription || `خودروبر، یدک‌کش و مکانیک سیار شبانه‌روزی در ${area.name}.`,
       url: `/areas/${area.slug}`,
-      images: [{ url: "/og.png", width: 1200, height: 630, alt: `امداد خودرو در ${area.name}` }],
+      images: [{ url: "/og.png", width: 1200, height: 630, alt: title }],
     },
   };
 }
@@ -56,6 +64,7 @@ export default async function AreaPage({ params }: Params) {
           { name: area.name, path: `/areas/${area.slug}` },
         ])}
       />
+      {area.faqs?.length ? <JsonLd data={faqSchema(area.faqs)} /> : null}
       <section className="relative overflow-hidden bg-ink py-16 text-white sm:py-20">
         <div className="grid-pattern absolute inset-0 opacity-60" aria-hidden="true" />
         <div className="container-x relative">
@@ -70,7 +79,9 @@ export default async function AreaPage({ params }: Params) {
             <MapPin size={14} />
             منطقه تحت پوشش
           </span>
-          <h1 className="mt-5 text-4xl font-black tracking-tight sm:text-5xl">امداد خودرو در {area.name}</h1>
+          <h1 className="mt-5 text-4xl font-black tracking-tight sm:text-5xl">
+            {area.h1 || `امداد خودرو و یدک کش در ${area.name}`}
+          </h1>
           <p className="mt-5 max-w-2xl leading-8 text-white/65">{area.description}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a href={telHref(settings.phonePrimary)} className="btn-primary">
@@ -88,10 +99,17 @@ export default async function AreaPage({ params }: Params) {
         <div className="container-x">
           <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
             <div>
-              <h2 className="text-2xl font-black text-ink">خدمات امداد خودرو در {area.name}</h2>
+              <h2 className="text-2xl font-black text-ink">خدمات امداد خودرو و یدک کش در {area.name}</h2>
               <p className="mt-4 leading-8 text-ink/65">
                 اگر خودرو شما در {area.name} یا مسیرهای منتهی به آن دچار نقص فنی، پنچری یا نیاز به حمل داشته باشد، تیم امداد خودرو هشترود با هماهنگی تلفنی به محل اعزام میشود. نوع خدمت بر اساس شرایط خودرو و موقعیت شما انتخاب میشود.
               </p>
+              {area.content ? (
+                <div className="mt-4 space-y-4 text-base leading-8 text-ink/75">
+                  {area.content.split("\n\n").map((paragraph, index) => (
+                    <p key={index}>{paragraph}</p>
+                  ))}
+                </div>
+              ) : null}
               <ul className="mt-6 grid gap-3 sm:grid-cols-2">
                 {[
                   "اعزام شبانه‌روزی و بدون تعطیلی",
@@ -133,6 +151,37 @@ export default async function AreaPage({ params }: Params) {
                     </ul>
                   </div>
                 ) : null}
+              </div>
+
+              {area.faqs?.length ? (
+                <div className="mt-10">
+                  <h2 className="text-2xl font-black text-ink">
+                    سؤالات متداول امداد خودرو در {area.name}
+                  </h2>
+                  <div className="mt-5 space-y-4">
+                    {area.faqs.map((faq) => (
+                      <div key={faq.question} className="rounded-xl bg-white p-5 shadow-card">
+                        <h3 className="text-sm font-black text-ink">{faq.question}</h3>
+                        <p className="mt-2 text-sm leading-7 text-ink/75">{faq.answer}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+
+              <div className="mt-10">
+                <h2 className="text-2xl font-black text-ink">خدمات مرتبط در {area.name}</h2>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {services.map((service) => (
+                    <Link
+                      key={service.id}
+                      href={`/services/${service.slug}`}
+                      className="rounded-lg border border-ink/10 bg-white px-3 py-2 text-xs font-bold text-ink/70 hover:border-amber hover:text-ink"
+                    >
+                      {serviceLabel(service.title)} در {area.name}
+                    </Link>
+                  ))}
+                </div>
               </div>
 
               <h2 className="mt-10 text-2xl font-black text-ink">سایر مناطق تحت پوشش</h2>

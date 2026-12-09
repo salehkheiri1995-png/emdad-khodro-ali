@@ -16,6 +16,7 @@ export type IconName =
 export interface Service {
   id: string;
   title: string;
+  h1?: string;
   slug: string;
   summary: string;
   details: string;
@@ -62,6 +63,11 @@ export interface Area {
   name: string;
   slug: string;
   description: string;
+  content?: string;
+  h1?: string;
+  seoDescription?: string;
+  faqs?: Array<{ question: string; answer: string }>;
+  kind?: "city" | "route";
   routes?: string[];
   landmarks?: string[];
   published: boolean;

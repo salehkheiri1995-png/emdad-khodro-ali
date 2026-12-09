@@ -27,11 +27,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const service = await getServiceBySlug(slug);
   if (!service) return { title: "خدمت پیدا نشد" };
   return {
-    title: service.seoTitle || service.title,
+    title: service.seoTitle || service.h1 || service.title,
     description: service.seoDescription || service.summary,
     alternates: { canonical: `/services/${service.slug}` },
     openGraph: {
-      title: service.seoTitle || service.title,
+      title: service.seoTitle || service.h1 || service.title,
       description: service.seoDescription || service.summary,
       url: `/services/${service.slug}`,
       images: [{ url: "/og.png", width: 1200, height: 630, alt: service.title }],
@@ -51,6 +51,10 @@ export default async function ServiceDetailPage({ params }: Params) {
   if (!service) notFound();
 
   const others = services.filter((item) => item.id !== service.id).slice(0, 3);
+  const serviceShort = service.title.replace(/هشترود/g, "").replace(/\s{2,}/g, " ").trim();
+  const keyAreas = areas.filter((area) =>
+    ["hashtrod", "mianeh", "maragheh", "bostanabad"].includes(area.slug),
+  );
 
   return (
     <>
@@ -88,7 +92,9 @@ export default async function ServiceDetailPage({ params }: Params) {
               <IconBadge name={service.icon} size={30} />
             </span>
             <div>
-              <h1 className="text-3xl font-black tracking-tight sm:text-5xl">{service.title}</h1>
+              <h1 className="text-3xl font-black tracking-tight sm:text-5xl">
+                {service.h1 || service.title}
+              </h1>
               <p className="mt-4 max-w-2xl leading-8 text-white/65">{service.summary}</p>
             </div>
           </div>
@@ -134,6 +140,22 @@ export default async function ServiceDetailPage({ params }: Params) {
                 درخواست امداد فوری
               </a>
             </div>
+
+            <p className="mt-8 text-sm leading-7 text-ink/70">
+              {serviceShort} فقط به شهر هشترود محدود نیست؛ این خدمت در{" "}
+              {keyAreas.map((area, index) => (
+                <span key={area.id}>
+                  {index > 0 ? "، " : ""}
+                  <Link
+                    href={`/areas/${area.slug}`}
+                    className="font-bold text-navy underline underline-offset-4 hover:text-ink"
+                  >
+                    {area.name}
+                  </Link>
+                </span>
+              ))}{" "}
+              و سایر مناطق و مسیرهای اطراف نیز به‌صورت شبانه‌روزی ارائه می‌شود.
+            </p>
 
             <div className="mt-10 rounded-2xl border border-ink/10 bg-white p-6 shadow-card">
               <h3 className="text-lg font-black text-ink">مناطق تحت پوشش {service.title}</h3>
