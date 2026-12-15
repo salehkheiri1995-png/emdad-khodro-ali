@@ -115,8 +115,8 @@ const nextConfig: NextConfig = {
     deviceSizes: [360, 420, 640, 768, 1024, 1280, 1536, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     remotePatterns: [
-      { protocol: "https", hostname: "emdadkhodroali.ir" },
-      { protocol: "https", hostname: "www.emdadkhodroali.ir" },
+      { protocol: "https", hostname: "emdadafshin.ir" },
+      { protocol: "https", hostname: "www.emdadafshin.ir" },
     ],
   },
   async headers() {

@@ -9,13 +9,13 @@
 رکورد `A` دامنه را به IP سرور تغییر دهید:
 
 ```
-emdadkhodroali.ir        A    62.60.194.43
-www.emdadkhodroali.ir    A    62.60.194.43
+emdadafshin.ir        A    62.60.194.43
+www.emdadafshin.ir    A    62.60.194.43
 ```
 
 بررسی:
 ```bash
-dig +short emdadkhodroali.ir
+dig +short emdadafshin.ir
 ```
 
 ## ۲. تنظیم Nginx برای دامنه
@@ -25,7 +25,7 @@ dig +short emdadkhodroali.ir
 ```nginx
 server {
     listen 80;
-    server_name emdadkhodroali.ir www.emdadkhodroali.ir;
+    server_name emdadafshin.ir www.emdadafshin.ir;
 
     location /.well-known/acme-challenge/ { root /var/www/certbot; }
     location / { return 301 https://$host$request_uri; }
@@ -36,7 +36,7 @@ server {
 ```bash
 apt-get update && apt-get install -y certbot python3-certbot-nginx
 mkdir -p /var/www/certbot
-certbot --nginx -d emdadkhodroali.ir -d www.emdadkhodroali.ir
+certbot --nginx -d emdadafshin.ir -d www.emdadafshin.ir
 ```
 
 گواهی به‌صورت خودکار تمدید می‌شود (`certbot renew --dry-run` را تست کنید).
@@ -45,7 +45,7 @@ certbot --nginx -d emdadkhodroali.ir -d www.emdadkhodroali.ir
 در `/var/www/emdad-khodro-ali/.env`:
 
 ```
-NEXT_PUBLIC_SITE_URL=https://emdadkhodroali.ir
+NEXT_PUBLIC_SITE_URL=https://emdadafshin.ir
 ```
 
 سپس:
@@ -56,10 +56,10 @@ pm2 restart emdad-khodro-ali --update-env
 ```
 
 ## ۵. بررسی نهایی
-- `https://emdadkhodroali.ir` بدون هشدار باز شود
+- `https://emdadafshin.ir` بدون هشدار باز شود
 - `http://` به `https://` ریدایرکت شود
 - canonical و sitemap با `https` تولید شوند
-- پنل `https://emdadkhodroali.ir/admin` باز شود
+- پنل `https://emdadafshin.ir/admin` باز شود
 
 > تا زمانی که DNS دامنه به این سرور منتقل نشود، گواهی برای دامنه صادر نمی‌شود.
 > در این فاصله می‌توانید نسخهٔ HTTPS سایت را روی

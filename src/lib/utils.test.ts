@@ -35,8 +35,8 @@ describe("safeImageSrc", () => {
 
   it("allows the production domain", () => {
     expect(
-      safeImageSrc("https://emdadkhodroali.ir/wp-content/uploads/a.webp", "/fallback.webp"),
-    ).toBe("https://emdadkhodroali.ir/wp-content/uploads/a.webp");
+      safeImageSrc("https://emdadafshin.ir/wp-content/uploads/a.webp", "/fallback.webp"),
+    ).toBe("https://emdadafshin.ir/wp-content/uploads/a.webp");
   });
 
   it("falls back for unknown hosts and invalid values", () => {

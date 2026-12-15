@@ -1,4 +1,4 @@
-const ALLOWED_HOSTS = new Set(["emdadkhodroali.ir", "www.emdadkhodroali.ir"]);
+const ALLOWED_HOSTS = new Set(["emdadafshin.ir", "www.emdadafshin.ir"]);
 
 /**
  * Keep image fields safe for next/image:

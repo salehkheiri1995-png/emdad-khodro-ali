@@ -53,7 +53,7 @@ chmod 600 .env
 
 ```env
 NODE_ENV=production
-NEXT_PUBLIC_SITE_URL=https://emdadkhodroali.ir
+NEXT_PUBLIC_SITE_URL=https://emdadafshin.ir
 
 AUTH_SECRET=<خروجی openssl rand -hex 32>
 ADMIN_PASSWORD_HASH=<خروجی npm run auth:hash -- "یک-رمز-قوی">
@@ -141,7 +141,7 @@ systemctl reload nginx
 بعد از اینکه رکورد DNS دامنه به IP سرور اشاره کرد:
 
 ```bash
-certbot --nginx -d emdadkhodroali.ir -d www.emdadkhodroali.ir
+certbot --nginx -d emdadafshin.ir -d www.emdadafshin.ir
 ```
 
 ### حالت موقت با IP (بدون دامنه)

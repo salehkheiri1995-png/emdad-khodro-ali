@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      NEXT_PUBLIC_SITE_URL: https://emdadkhodroali.ir
+      NEXT_PUBLIC_SITE_URL: https://emdadafshin.ir
       AUTH_SECRET: ci-only-secret-that-is-long-enough-123456
       ADMIN_PASSWORD: ci-only-password
       DB_PATH: ./data/ci.db

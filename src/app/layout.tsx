@@ -42,7 +42,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       type: "website",
       locale: "fa_IR",
-      url: siteUrl(),
+      url: "./",
       siteName: settings.businessName,
       title: settings.seoTitle,
       description: settings.seoDescription,

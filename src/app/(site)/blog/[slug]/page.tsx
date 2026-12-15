@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     description,
     keywords: post.tags?.length ? post.tags : undefined,
     authors: [{ name: post.author || settings.manager || settings.businessName }],
-    alternates: { canonical: post.canonical || `/blog/${post.slug}` },
+    alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       type: "article",
       title,

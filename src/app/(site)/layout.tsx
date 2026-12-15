@@ -11,7 +11,7 @@ import { localBusinessSchema, websiteSchema } from "@/lib/schema";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/" },
+  alternates: { canonical: "./" },
   robots: { index: true, follow: true },
 };
 
