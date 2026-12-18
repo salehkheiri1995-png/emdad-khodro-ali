@@ -59,6 +59,22 @@ function legacyDestination(pathname: string): string | undefined {
   return undefined;
 }
 
+/**
+ * Build a redirect target on the public origin. Next's standalone server
+ * derives `request.url` from its internal bind address (e.g.
+ * `https://localhost:3000`), so use the Host/X-Forwarded-Proto headers set by
+ * the reverse proxy instead of leaking that internal origin in Location.
+ */
+function redirectUrl(request: NextRequest, pathname: string): URL {
+  const forwardedHost = request.headers.get("x-forwarded-host")?.split(",")[0]?.trim();
+  const host = forwardedHost || request.headers.get("host") || request.nextUrl.host;
+  const forwardedProto = request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim();
+  const protocol = forwardedProto || request.nextUrl.protocol.replace(/:$/, "");
+  const url = new URL(pathname, `${protocol}://${host}`);
+  url.search = request.nextUrl.search;
+  return url;
+}
+
 export function middleware(request: NextRequest) {
   if (request.method !== "GET" && request.method !== "HEAD") {
     return NextResponse.next();
@@ -80,23 +96,17 @@ export function middleware(request: NextRequest) {
   // Single-hop 301 for the mistyped Mianeh area slug (with or without slash).
   const permanentDestination = permanentPathDestination(clean);
   if (permanentDestination) {
-    const url = new URL(permanentDestination, request.url);
-    url.search = request.nextUrl.search;
-    return NextResponse.redirect(url, 301);
+    return NextResponse.redirect(redirectUrl(request, permanentDestination), 301);
   }
 
   const destination = legacyDestination(clean);
 
   if (destination) {
-    const url = new URL(destination, request.url);
-    url.search = request.nextUrl.search;
-    return NextResponse.redirect(url, 308);
+    return NextResponse.redirect(redirectUrl(request, destination), 308);
   }
 
   if (clean !== decoded) {
-    const url = new URL(clean, request.url);
-    url.search = request.nextUrl.search;
-    return NextResponse.redirect(url, 308);
+    return NextResponse.redirect(redirectUrl(request, clean), 308);
   }
 
   return NextResponse.next();
