@@ -34,6 +34,19 @@ const legacyRedirects: Record<string, string> = {
   "/feed": "/rss.xml",
 };
 
+/**
+ * Permanent (301) redirects for invalid paths that were shared/indexed
+ * externally. Kept separate from the legacy 308 table so the exact status
+ * code requested for these clean-up redirects is preserved.
+ */
+const permanentPathRedirects: Record<string, string> = {
+  "/areas/miane": "/areas/mianeh",
+};
+
+function permanentPathDestination(pathname: string): string | undefined {
+  return permanentPathRedirects[pathname];
+}
+
 function legacyDestination(pathname: string): string | undefined {
   const exact = legacyRedirects[pathname];
   if (exact) return exact;
@@ -63,6 +76,15 @@ export function middleware(request: NextRequest) {
   // Normalise trailing slashes here so legacy URLs arrive at their final
   // destination in a single redirect instead of `.../ -> ... -> destination`.
   const clean = decoded.length > 1 ? decoded.replace(/\/+$/, "") : decoded;
+
+  // Single-hop 301 for the mistyped Mianeh area slug (with or without slash).
+  const permanentDestination = permanentPathDestination(clean);
+  if (permanentDestination) {
+    const url = new URL(permanentDestination, request.url);
+    url.search = request.nextUrl.search;
+    return NextResponse.redirect(url, 301);
+  }
+
   const destination = legacyDestination(clean);
 
   if (destination) {
