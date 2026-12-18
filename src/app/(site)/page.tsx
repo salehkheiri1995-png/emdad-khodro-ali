@@ -76,9 +76,9 @@ export default async function HomePage() {
             </span>
 
             <h1 className="mt-6 font-display text-[2.1rem] font-black leading-[1.45] tracking-tight text-ink sm:text-5xl sm:leading-[1.35] lg:text-[3.35rem]">
-              هر کجای جاده که بمانید،
+              امداد خودرو شبانه‌روزی هشترود
               <span className="relative mt-2 block w-fit text-amber-800">
-                ما کنار شما هستیم!
+                امداد افشین؛ همیشه کنار شما!
                 <span
                   className="absolute inset-x-0 -bottom-1 h-2 -skew-x-6 rounded-full bg-amber/40 sm:h-2.5"
                   aria-hidden="true"

@@ -8,6 +8,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [services, posts, areas] = await Promise.all([getServices(), getPosts(), getAreas()]);
   const base = siteUrl();
 
+  // Use the most recent content change as lastModified for the static routes
+  // (avoids a changing timestamp on every request, which Google ignores).
+  const modified = [
+    ...services.map((item) => item.updatedAt),
+    ...posts.map((item) => item.updatedAt || item.date),
+    ...areas.map((item) => item.updatedAt),
+  ]
+    .filter((value): value is string => Boolean(value))
+    .map((value) => new Date(value).getTime())
+    .filter((value) => Number.isFinite(value));
+  const lastModified = modified.length ? new Date(Math.max(...modified)) : undefined;
+
   const staticRoutes: Array<{
     path: string;
     changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
@@ -29,6 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...staticRoutes.map((route) => ({
       url: `${base}${route.path === "/" ? "/" : route.path}`,
+      lastModified,
       changeFrequency: route.changeFrequency,
       priority: route.priority,
     })),
